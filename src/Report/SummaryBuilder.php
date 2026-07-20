@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ExtScan\Report;
+
+use ExtScan\Model\CallSite;
+
+final class SummaryBuilder
+{
+    /**
+     * @param list<CallSite> $callSites
+     * @param list<string> $extensions
+     * @return list<array{
+     *   extension: string,
+     *   status: string,
+     *   production_calls: int,
+     *   test_calls: int,
+     *   production_files: int,
+     *   test_files: int,
+     *   unique_symbols: int,
+     *   calls_per_kloc: float,
+     *   exact_calls: int,
+     *   local_inferred_calls: int
+     * }>
+     */
+    public function build(array $callSites, array $extensions, int $productionPhysicalLoc): array
+    {
+        $grouped = [];
+        foreach ($extensions as $extension) {
+            $grouped[strtolower($extension)] = [];
+        }
+
+        foreach ($callSites as $callSite) {
+            $grouped[$callSite->extension][] = $callSite;
+        }
+
+        ksort($grouped);
+        $rows = [];
+
+        foreach ($grouped as $extension => $items) {
+            $productionCalls = 0;
+            $testCalls = 0;
+            $productionFiles = [];
+            $testFiles = [];
+            $symbols = [];
+            $exactCalls = 0;
+            $localInferredCalls = 0;
+
+            foreach ($items as $callSite) {
+                if (!$callSite instanceof CallSite) {
+                    continue;
+                }
+
+                $symbols[$callSite->symbol] = true;
+                if ($callSite->confidence === 'exact') {
+                    $exactCalls++;
+                }
+                if ($callSite->confidence === 'local-inferred') {
+                    $localInferredCalls++;
+                }
+
+                if ($callSite->scope === 'test') {
+                    $testCalls++;
+                    $testFiles[CallSite::normalizePath($callSite->file)] = true;
+                    continue;
+                }
+
+                $productionCalls++;
+                $productionFiles[CallSite::normalizePath($callSite->file)] = true;
+            }
+
+            $status = 'NOT_OBSERVED';
+            if ($productionCalls > 0) {
+                $status = 'USED';
+            } elseif ($testCalls > 0) {
+                $status = 'TEST_ONLY';
+            }
+
+            $callsPerKloc = 0.0;
+            if ($productionPhysicalLoc > 0) {
+                $callsPerKloc = (float) ($productionCalls / ($productionPhysicalLoc / 1000));
+            }
+
+            $rows[] = [
+                'extension' => $extension,
+                'status' => $status,
+                'production_calls' => $productionCalls,
+                'test_calls' => $testCalls,
+                'production_files' => count($productionFiles),
+                'test_files' => count($testFiles),
+                'unique_symbols' => count($symbols),
+                'calls_per_kloc' => $callsPerKloc,
+                'exact_calls' => $exactCalls,
+                'local_inferred_calls' => $localInferredCalls,
+            ];
+        }
+
+        return $rows;
+    }
+}

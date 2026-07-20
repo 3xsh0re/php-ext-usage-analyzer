@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "generator_php_version": "8.2.32",
+    "generated_at": "2026-07-20T12:00:00+00:00"
+  },
+  "extensions": {
+    "curl": {
+      "version": "8.2.32",
+      "functions": [
+        "curl_exec",
+        "curl_init"
+      ],
+      "classes": {
+        "CurlHandle": {
+          "methods": []
+        }
+      }
+    },
+    "intl": {
+      "version": "8.2.32",
+      "functions": [],
+      "classes": {
+        "Normalizer": {
+          "methods": [
+            "normalize"
+          ]
+        }
+      }
+    },
+    "redis": {
+      "version": "6.0.0",
+      "functions": [],
+      "classes": {
+        "Redis": {
+          "methods": [
+            "get",
+            "set"
+          ]
+        }
+      }
+    }
+  }
+}

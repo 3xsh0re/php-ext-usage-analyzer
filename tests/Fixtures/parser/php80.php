@@ -1,0 +1,6 @@
+<?php
+
+#[Example]
+class Demo
+{
+}

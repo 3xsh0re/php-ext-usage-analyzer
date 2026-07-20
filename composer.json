@@ -1,0 +1,29 @@
+{
+  "name": "research/php-ext-usage-analyzer",
+  "description": "Static analyzer for measuring PHP extension usage in GitHub projects.",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.1",
+    "nikic/php-parser": "^5.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0 || ^11.0"
+  },
+  "scripts": {
+    "test": "vendor/bin/phpunit"
+  },
+  "autoload": {
+    "psr-4": {
+      "ExtScan\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "ExtScan\\Tests\\": "tests/"
+    }
+  },
+  "bin": [
+    "bin/extscan"
+  ]
+}

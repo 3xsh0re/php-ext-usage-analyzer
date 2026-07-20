@@ -1,0 +1,20 @@
+{
+  "file_extensions": [
+    "php",
+    "phpt"
+  ],
+  "exclude_directories": [
+    "vendor",
+    "build"
+  ],
+  "test_path_patterns": [
+    "/tests/",
+    "/integration/"
+  ],
+  "ignored_php_extensions": [
+    "redis",
+    "xdebug"
+  ],
+  "count_object_creation": true,
+  "count_method_calls": true
+}

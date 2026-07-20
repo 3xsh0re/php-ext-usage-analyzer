@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "generator_php_version": "8.2.32",
+    "generated_at": "2026-07-20T12:00:00+00:00"
+  },
+  "extensions": {
+    "alpha": {
+      "version": "1.0.0",
+      "functions": [
+        "dup_fn"
+      ],
+      "classes": {
+        "DupClass": {
+          "methods": [
+            "run"
+          ]
+        }
+      }
+    },
+    "beta": {
+      "version": "1.0.0",
+      "functions": [
+        "dup_fn"
+      ],
+      "classes": {
+        "DupClass": {
+          "methods": [
+            "run"
+          ]
+        }
+      }
+    }
+  }
+}

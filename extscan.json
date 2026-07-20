@@ -1,0 +1,30 @@
+{
+  "file_extensions": [
+    "php",
+    "inc",
+    "phtml",
+    "module"
+  ],
+  "exclude_directories": [
+    ".git",
+    "vendor",
+    "node_modules",
+    "cache",
+    "var/cache",
+    "storage",
+    "generated"
+  ],
+  "test_path_patterns": [
+    "/tests/",
+    "/test/",
+    "/spec/"
+  ],
+  "ignored_php_extensions": [
+    "core",
+    "standard",
+    "spl",
+    "reflection"
+  ],
+  "count_object_creation": true,
+  "count_method_calls": true
+}

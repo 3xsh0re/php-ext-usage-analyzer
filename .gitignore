@@ -1,0 +1,7 @@
+/vendor/
+/.composer-cache/
+/.composer-home/
+/.phpunit.cache/
+/output/
+/php.ini
+/composer.phar

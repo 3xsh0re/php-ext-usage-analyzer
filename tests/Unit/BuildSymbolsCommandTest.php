@@ -37,6 +37,26 @@ final class BuildSymbolsCommandTest extends TestCase
             }
         }
     }
+    public function testBuildSymbolsAcceptsSeparatedOutputArgument(): void
+    {
+        $outputPath = sys_get_temp_dir() . '/extscan-symbols-' . uniqid('', true) . '.json';
+
+        try {
+            $exitCode = Application::main([
+                'bin/extscan',
+                'build-symbols',
+                '--output',
+                $outputPath,
+            ]);
+
+            self::assertSame(Application::EXIT_SUCCESS, $exitCode);
+            self::assertFileExists($outputPath);
+        } finally {
+            if (is_file($outputPath)) {
+                unlink($outputPath);
+            }
+        }
+    }
 
     public function testBuildSymbolsRequiresOutputArgument(): void
     {

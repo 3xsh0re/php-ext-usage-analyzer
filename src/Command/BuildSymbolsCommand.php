@@ -23,14 +23,28 @@ final class BuildSymbolsCommand
         $outputPath = null;
         $configPath = null;
 
-        foreach ($args as $arg) {
+        $argumentCount = count($args);
+
+        for ($index = 0; $index < $argumentCount; $index++) {
+            $arg = $args[$index];
+
             if (str_starts_with($arg, '--output=')) {
                 $outputPath = substr($arg, strlen('--output='));
                 continue;
             }
 
+            if ($arg === '--output' && isset($args[$index + 1])) {
+                $outputPath = $args[++$index];
+                continue;
+            }
+
             if (str_starts_with($arg, '--config=')) {
                 $configPath = substr($arg, strlen('--config='));
+                continue;
+            }
+
+            if ($arg === '--config' && isset($args[$index + 1])) {
+                $configPath = $args[++$index];
             }
         }
 

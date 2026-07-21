@@ -60,9 +60,18 @@ final class ScanCommand
         $outputPath = 'output';
         $symbolsPath = null;
 
-        foreach ($args as $arg) {
+        $argumentCount = count($args);
+
+        for ($index = 0; $index < $argumentCount; $index++) {
+            $arg = $args[$index];
+
             if (str_starts_with($arg, '--project=')) {
                 $projectPath = substr($arg, strlen('--project='));
+                continue;
+            }
+
+            if ($arg === '--project' && isset($args[$index + 1])) {
+                $projectPath = $args[++$index];
                 continue;
             }
 
@@ -71,8 +80,18 @@ final class ScanCommand
                 continue;
             }
 
+            if ($arg === '--config' && isset($args[$index + 1])) {
+                $configPath = $args[++$index];
+                continue;
+            }
+
             if (str_starts_with($arg, '--target-php=')) {
                 $explicitTargetPhp = substr($arg, strlen('--target-php='));
+                continue;
+            }
+
+            if ($arg === '--target-php' && isset($args[$index + 1])) {
+                $explicitTargetPhp = $args[++$index];
                 continue;
             }
 
@@ -81,8 +100,18 @@ final class ScanCommand
                 continue;
             }
 
+            if ($arg === '--output' && isset($args[$index + 1])) {
+                $outputPath = $args[++$index];
+                continue;
+            }
+
             if (str_starts_with($arg, '--symbols=')) {
                 $symbolsPath = substr($arg, strlen('--symbols='));
+                continue;
+            }
+
+            if ($arg === '--symbols' && isset($args[$index + 1])) {
+                $symbolsPath = $args[++$index];
             }
         }
 
@@ -544,3 +573,4 @@ final class ScanCommand
         return $normalizedFile;
     }
 }
+

@@ -112,6 +112,32 @@ final class ScanCommandTest extends TestCase
             $this->deleteDirectory($outputDir);
         }
     }
+    public function testScanCommandAcceptsSeparatedOptions(): void
+    {
+        $outputDir = sys_get_temp_dir() . '/extscan-output-' . uniqid('', true);
+
+        try {
+            ob_start();
+            $exitCode = Application::main([
+                'bin/extscan',
+                'scan',
+                '--project',
+                (__DIR__ . '/../Fixtures/projects/project-with-composer'),
+                '--symbols',
+                (__DIR__ . '/../Fixtures/symbols/sample-symbols.json'),
+                '--output',
+                $outputDir,
+            ]);
+            $output = (string) ob_get_clean();
+
+            self::assertSame(Application::EXIT_SUCCESS, $exitCode);
+            self::assertStringContainsString('Target PHP version: 8.5', $output);
+            self::assertFileExists($outputDir . '/summary.csv');
+            self::assertFileExists($outputDir . '/composer-extensions.csv');
+        } finally {
+            $this->deleteDirectory($outputDir);
+        }
+    }
 
     public function testScanCommandContinuesAfterParseError(): void
     {
@@ -241,6 +267,7 @@ final class ScanCommandTest extends TestCase
         rmdir($path);
     }
 }
+
 
 
 

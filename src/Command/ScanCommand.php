@@ -33,6 +33,7 @@ use PhpParser\NodeTraverser;
 final class ScanCommand
 {
     private const UNCLASSIFIED_SUPPLEMENT_PATH = 'resources/classification/ext-unclassified.json';
+    private const DEFAULT_SYMBOL_CATALOG_PATH = 'resources/symbols/ext-symbols.json';
 
     public function __construct(
         private readonly ConfigLoader $configLoader = new ConfigLoader(),
@@ -128,8 +129,9 @@ final class ScanCommand
             $parserService = new ParserService($targetPhp['version']);
             $resolver = new NameResolutionService();
             $files = $this->fileCollector->collect($normalizedProjectPath, $config);
-            $symbolIndex = $this->loadSymbolIndex($symbolsPath);
-            $extensions = $this->loadExtensionsFromSymbols($symbolsPath);
+            $symbolCatalog = $this->loadSymbolCatalog($symbolsPath);
+            $symbolIndex = $symbolCatalog['index'];
+            $extensions = $symbolCatalog['extensions'];
             $composerStats = $this->composerExtensionAnalyzer->analyze($normalizedProjectPath);
             $classificationCatalog = $this->loadClassificationCatalog();
         } catch (\Throwable $throwable) {
@@ -246,7 +248,9 @@ final class ScanCommand
             'php_parser_version' => '5.x',
             'target_php_version' => $targetPhp['version'],
             'target_php_source' => $targetPhp['source'],
-            'symbol_dictionary' => $symbolsPath !== null ? str_replace('\\', '/', ConfigLoader::normalizeAbsolutePath($symbolsPath)) : null,
+            'symbol_dictionary' => $symbolCatalog['active_symbol_dictionary'],
+            'builtin_symbol_dictionary' => $symbolCatalog['builtin_symbol_dictionary'],
+            'symbol_dictionary_sources' => $symbolCatalog['symbol_dictionary_sources'],
             'files_discovered' => count($files),
             'files_parsed' => $filesParsed,
             'parse_errors' => count($parseFailures),
@@ -349,17 +353,18 @@ final class ScanCommand
                 'node_type' => $callSite->nodeType,
                 'scope' => $callSite->scope,
                 'confidence' => $callSite->confidence,
+                'evidence_source' => $callSite->evidenceSource,
             ],
             $callSites
         );
 
         $this->csvReporter->write($outputPath . '/call-sites.csv', [
-            'extension', 'symbol', 'file', 'line', 'file_position', 'node_type', 'scope', 'confidence',
+            'extension', 'symbol', 'file', 'line', 'file_position', 'node_type', 'scope', 'confidence', 'evidence_source',
         ], $callSiteRows);
 
         $this->csvReporter->write($outputPath . '/summary.csv', [
             'extension', 'channel', 'category', 'boundary_class', 'peer_type', 'external_component', 'impl_lang',
-            'invocation_surface', 'status', 'production_calls', 'test_calls', 'production_files', 'test_files',
+            'invocation_surface', 'evidence_sources', 'status', 'production_calls', 'test_calls', 'production_files', 'test_files',
             'unique_symbols', 'calls_per_kloc', 'exact_calls', 'local_inferred_calls',
         ], $summary);
 
@@ -378,33 +383,54 @@ final class ScanCommand
         $this->jsonReporter->write($outputPath . '/metadata.json', $metadata);
     }
 
-    private function loadSymbolIndex(?string $symbolsPath): ExtensionIndex
+    /**
+     * @return array{index: ExtensionIndex, extensions: list<string>, active_symbol_dictionary: string, builtin_symbol_dictionary: string, symbol_dictionary_sources: list<string>}
+     */
+    private function loadSymbolCatalog(?string $symbolsPath): array
     {
-        if ($symbolsPath === null || trim($symbolsPath) === '') {
-            return ExtensionIndex::fromSymbolData(['extensions' => []]);
+        $builtinPath = ConfigLoader::normalizeAbsolutePath(dirname(__DIR__, 2) . '/' . self::DEFAULT_SYMBOL_CATALOG_PATH);
+        $paths = [$builtinPath];
+
+        if ($symbolsPath !== null && trim($symbolsPath) !== '') {
+            $paths[] = ConfigLoader::normalizeAbsolutePath($symbolsPath);
         }
 
-        return $this->symbolFileLoader->load(ConfigLoader::normalizeAbsolutePath($symbolsPath));
+        $index = $this->symbolFileLoader->loadMerged($paths);
+        $extensions = $this->loadExtensionsFromCatalogPaths($paths);
+        $activePath = end($paths);
+
+        return [
+            'index' => $index,
+            'extensions' => $extensions,
+            'active_symbol_dictionary' => str_replace('\\', '/', is_string($activePath) ? $activePath : $builtinPath),
+            'builtin_symbol_dictionary' => str_replace('\\', '/', $builtinPath),
+            'symbol_dictionary_sources' => array_map(static fn (string $path): string => str_replace('\\', '/', $path), $paths),
+        ];
     }
 
     /**
+     * @param list<string> $paths
      * @return list<string>
      */
-    private function loadExtensionsFromSymbols(?string $symbolsPath): array
+    private function loadExtensionsFromCatalogPaths(array $paths): array
     {
-        if ($symbolsPath === null || trim($symbolsPath) === '') {
-            return [];
+        $extensions = [];
+
+        foreach ($paths as $path) {
+            $payload = $this->symbolFileLoader->loadPayload($path);
+            if (!is_array($payload['extensions'] ?? null)) {
+                continue;
+            }
+
+            foreach (array_keys($payload['extensions']) as $extension) {
+                $extensions[strtolower((string) $extension)] = true;
+            }
         }
 
-        $payload = json_decode((string) file_get_contents(ConfigLoader::normalizeAbsolutePath($symbolsPath)), true);
-        if (!is_array($payload) || !is_array($payload['extensions'] ?? null)) {
-            return [];
-        }
+        $names = array_keys($extensions);
+        sort($names);
 
-        $extensions = array_keys($payload['extensions']);
-        sort($extensions);
-
-        return $extensions;
+        return $names;
     }
 
     private function loadClassificationCatalog(): ExtensionClassificationCatalog
@@ -573,4 +599,5 @@ final class ScanCommand
         return $normalizedFile;
     }
 }
+
 

@@ -21,6 +21,7 @@ final class SummaryBuilder
      *   external_component: string|int|float|bool|null,
      *   impl_lang: string|int|float|bool|null,
      *   invocation_surface: string|int|float|bool|null,
+     *   evidence_sources: string,
      *   status: string,
      *   production_calls: int,
      *   test_calls: int,
@@ -58,6 +59,7 @@ final class SummaryBuilder
             $symbols = [];
             $exactCalls = 0;
             $localInferredCalls = 0;
+            $evidenceSources = [];
 
             foreach ($items as $callSite) {
                 if (!$callSite instanceof CallSite) {
@@ -65,6 +67,7 @@ final class SummaryBuilder
                 }
 
                 $symbols[$callSite->symbol] = true;
+                $evidenceSources[$callSite->evidenceSource] = true;
                 if ($callSite->confidence === 'exact') {
                     $exactCalls++;
                 }
@@ -104,6 +107,9 @@ final class SummaryBuilder
                 'invocation_surface' => null,
             ];
 
+            $sources = array_keys($evidenceSources);
+            sort($sources);
+
             $rows[] = [
                 'extension' => $extension,
                 'channel' => $classification['channel'],
@@ -113,6 +119,7 @@ final class SummaryBuilder
                 'external_component' => $classification['external_component'],
                 'impl_lang' => $classification['impl_lang'],
                 'invocation_surface' => $classification['invocation_surface'],
+                'evidence_sources' => implode('|', $sources),
                 'status' => $status,
                 'production_calls' => $productionCalls,
                 'test_calls' => $testCalls,

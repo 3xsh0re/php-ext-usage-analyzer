@@ -24,6 +24,7 @@ final class ModelTest extends TestCase
             nodeType: 'FuncCall',
             scope: 'production',
             confidence: 'exact',
+            evidenceSource: 'function_call',
         );
 
         self::assertSame('src/Client.php:234:FuncCall:curl_exec', $callSite->uniqueKey());
@@ -33,7 +34,14 @@ final class ModelTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        new CallSite('curl', 'curl_exec', 'a.php', 1, 0, 'FuncCall', 'production', 'guess');
+        new CallSite('curl', 'curl_exec', 'a.php', 1, 0, 'FuncCall', 'production', 'guess', 'function_call');
+    }
+
+    public function testCallSiteRejectsInvalidEvidenceSource(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        new CallSite('curl', 'curl_exec', 'a.php', 1, 0, 'FuncCall', 'production', 'exact', 'guess');
     }
 
     public function testUnresolvedCallNormalizesPath(): void

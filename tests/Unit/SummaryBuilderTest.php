@@ -14,10 +14,10 @@ final class SummaryBuilderTest extends TestCase
     {
         $builder = new SummaryBuilder();
         $rows = $builder->build([
-            new CallSite('curl', 'curl_exec', 'src/A.php', 10, 10, 'FuncCall', 'production', 'exact'),
-            new CallSite('curl', 'curl_init', 'src/B.php', 15, 20, 'FuncCall', 'production', 'exact'),
-            new CallSite('curl', 'curl_exec', 'tests/A.php', 5, 5, 'FuncCall', 'test', 'exact'),
-            new CallSite('redis', 'Redis::get', 'tests/B.php', 7, 7, 'MethodCall', 'test', 'local-inferred'),
+            new CallSite('curl', 'curl_exec', 'src/A.php', 10, 10, 'FuncCall', 'production', 'exact', 'function_call'),
+            new CallSite('curl', 'curl_init', 'src/B.php', 15, 20, 'FuncCall', 'production', 'exact', 'function_call'),
+            new CallSite('curl', 'curl_exec', 'tests/A.php', 5, 5, 'FuncCall', 'test', 'exact', 'function_call'),
+            new CallSite('redis', 'Redis::get', 'tests/B.php', 7, 7, 'MethodCall', 'test', 'local-inferred', 'inferred_method_call'),
         ], ['curl', 'redis', 'imagick'], 2000);
 
         self::assertSame([
@@ -30,6 +30,7 @@ final class SummaryBuilderTest extends TestCase
                 'external_component' => null,
                 'impl_lang' => null,
                 'invocation_surface' => null,
+                'evidence_sources' => 'function_call',
                 'status' => 'USED',
                 'production_calls' => 2,
                 'test_calls' => 1,
@@ -49,6 +50,7 @@ final class SummaryBuilderTest extends TestCase
                 'external_component' => null,
                 'impl_lang' => null,
                 'invocation_surface' => null,
+                'evidence_sources' => '',
                 'status' => 'NOT_OBSERVED',
                 'production_calls' => 0,
                 'test_calls' => 0,
@@ -68,6 +70,7 @@ final class SummaryBuilderTest extends TestCase
                 'external_component' => null,
                 'impl_lang' => null,
                 'invocation_surface' => null,
+                'evidence_sources' => 'inferred_method_call',
                 'status' => 'TEST_ONLY',
                 'production_calls' => 0,
                 'test_calls' => 1,

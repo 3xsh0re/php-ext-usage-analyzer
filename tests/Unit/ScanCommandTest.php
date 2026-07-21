@@ -9,6 +9,43 @@ use PHPUnit\Framework\TestCase;
 
 final class ScanCommandTest extends TestCase
 {
+    public function testScanCommandUsesBuiltinOfflineCatalogByDefault(): void
+    {
+        $outputDir = sys_get_temp_dir() . '/extscan-output-' . uniqid('builtin-', true);
+
+        try {
+            ob_start();
+            $exitCode = Application::main([
+                'bin/extscan',
+                'scan',
+                '--project=' . (__DIR__ . '/../Fixtures/projects/sample-project'),
+                '--output=' . $outputDir,
+            ]);
+            $output = (string) ob_get_clean();
+
+            self::assertSame(Application::EXIT_SUCCESS, $exitCode);
+            self::assertStringContainsString('Call sites: 3', $output);
+            self::assertStringContainsString('Extensions observed: 1', $output);
+
+            $callSites = (string) file_get_contents($outputDir . '/call-sites.csv');
+            self::assertStringContainsString('evidence_source', $callSites);
+            self::assertStringContainsString('curl,curl_exec', $callSites);
+            self::assertStringContainsString('curl,curl_init', $callSites);
+            self::assertStringNotContainsString('redis,', $callSites);
+            self::assertStringNotContainsString('intl,', $callSites);
+
+            $summary = (string) file_get_contents($outputDir . '/summary.csv');
+            self::assertStringContainsString('curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2', $summary);
+
+            $metadata = json_decode((string) file_get_contents($outputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);
+            self::assertStringEndsWith('/resources/symbols/ext-symbols.json', (string) $metadata['symbol_dictionary']);
+            self::assertStringEndsWith('/resources/symbols/ext-symbols.json', (string) $metadata['builtin_symbol_dictionary']);
+            self::assertCount(1, $metadata['symbol_dictionary_sources']);
+        } finally {
+            $this->deleteDirectory($outputDir);
+        }
+    }
+
     public function testScanCommandProcessesProjectFiles(): void
     {
         $outputDir = sys_get_temp_dir() . '/extscan-output-' . uniqid('', true);
@@ -45,6 +82,7 @@ final class ScanCommandTest extends TestCase
             self::assertFileExists($outputDir . '/metadata.json');
 
             $callSites = (string) file_get_contents($outputDir . '/call-sites.csv');
+            self::assertStringContainsString('evidence_source', $callSites);
             self::assertStringContainsString('curl,curl_exec', $callSites);
             self::assertStringContainsString('curl,curl_init', $callSites);
             self::assertStringContainsString('intl,Normalizer::normalize', $callSites);
@@ -56,9 +94,9 @@ final class ScanCommandTest extends TestCase
             self::assertSame("source_file,section,scope,extension,constraint,package_name,package_version\n", $composerRows);
 
             $summary = (string) file_get_contents($outputDir . '/summary.csv');
-            self::assertStringContainsString("curl,bundled,http-client,CLIB,,libcurl,C,direct_call,USED,2,1,1,1,2", $summary);
-            self::assertStringContainsString("intl,bundled,string-text-encoding,CLIB,,ICU,C,direct_call,USED,1,0,1,0,1", $summary);
-            self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,USED,3,0,1,0,3', $summary);
+            self::assertStringContainsString("curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2", $summary);
+            self::assertStringContainsString("intl,bundled,string-text-encoding,CLIB,,ICU,C,direct_call,static_call,USED,1,0,1,0,1", $summary);
+            self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,inferred_method_call|object_instantiation,USED,3,0,1,0,3', $summary);
 
             $metadata = json_decode((string) file_get_contents($outputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);
             self::assertSame(4, $metadata['files_discovered']);
@@ -70,6 +108,9 @@ final class ScanCommandTest extends TestCase
             self::assertSame([], $metadata['composer_declared_extensions']);
             self::assertSame([], $metadata['composer_declared_dev_extensions']);
             self::assertSame([], $metadata['composer_locked_extensions']);
+            self::assertStringEndsWith('/tests/Fixtures/symbols/sample-symbols.json', (string) $metadata['symbol_dictionary']);
+            self::assertStringEndsWith('/resources/symbols/ext-symbols.json', (string) $metadata['builtin_symbol_dictionary']);
+            self::assertCount(2, $metadata['symbol_dictionary_sources']);
             self::assertStringContainsString('/ext统计/ext_classified_wxc.xlsx', (string) $metadata['classification_source_workbook']);
         } finally {
             $this->deleteDirectory($outputDir);
@@ -112,6 +153,7 @@ final class ScanCommandTest extends TestCase
             $this->deleteDirectory($outputDir);
         }
     }
+
     public function testScanCommandAcceptsSeparatedOptions(): void
     {
         $outputDir = sys_get_temp_dir() . '/extscan-output-' . uniqid('', true);
@@ -267,8 +309,3 @@ final class ScanCommandTest extends TestCase
         rmdir($path);
     }
 }
-
-
-
-
-

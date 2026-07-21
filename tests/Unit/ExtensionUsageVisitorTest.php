@@ -76,6 +76,16 @@ final class ExtensionUsageVisitorTest extends TestCase
         self::assertSame('unknown_receiver_type', $unknownReceiver['unresolved'][0]->reason);
     }
 
+    public function testRecognizesPharStreamWrapperLiterals(): void
+    {
+        $result = $this->analyzeFixture('phar_stream.php');
+
+        self::assertCount(1, $result['callSites']);
+        self::assertSame('phar', $result['callSites'][0]->extension);
+        self::assertSame('phar://', $result['callSites'][0]->symbol);
+        self::assertCount(0, $result['unresolved']);
+    }
+
     /**
      * @return array{callSites: list<\ExtScan\Model\CallSite>, unresolved: list<\ExtScan\Model\UnresolvedCall>}
      */

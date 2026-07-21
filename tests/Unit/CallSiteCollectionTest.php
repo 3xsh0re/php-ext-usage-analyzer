@@ -13,12 +13,12 @@ final class CallSiteCollectionTest extends TestCase
     public function testDeduplicatesAndSortsCallSites(): void
     {
         $collection = new CallSiteCollection();
-        $duplicate = new CallSite('curl', 'curl_exec', 'src/B.php', 10, 100, 'FuncCall', 'production', 'exact');
+        $duplicate = new CallSite('curl', 'curl_exec', 'src/B.php', 10, 100, 'FuncCall', 'production', 'exact', 'function_call');
 
         $collection->addAll([
-            new CallSite('redis', 'Redis::get', 'tests/A.php', 8, 90, 'MethodCall', 'test', 'local-inferred'),
+            new CallSite('redis', 'Redis::get', 'tests/A.php', 8, 90, 'MethodCall', 'test', 'local-inferred', 'inferred_method_call'),
             $duplicate,
-            new CallSite('curl', 'curl_exec', 'src/A.php', 5, 50, 'FuncCall', 'production', 'exact'),
+            new CallSite('curl', 'curl_exec', 'src/A.php', 5, 50, 'FuncCall', 'production', 'exact', 'function_call'),
             $duplicate,
         ]);
 

@@ -97,46 +97,60 @@ php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json 
 `summary.csv` 主要字段：
 
 - `extension`：扩展名
-- `status`：`USED` 表示被源码调用或被运行条件检测命中；`DECLARED_ONLY` 表示仅在 Composer 中声明
-- `call_sites`：命中的调用点数量
-- `composer_declared`：是否在 Composer 中声明
-- `composer_json`：是否出现在 `composer.json`
-- `composer_lock`：是否出现在 `composer.lock`
-- `files`：命中该扩展的文件数
-- `share_of_files`：命中文件数占全部已解析文件的比例
 - `channel`：来源平台，如 `bundled`、`pecl`、`pie`、`unclassified`
 - `category`：能力分类，如网络、数据库、加密、存储等
-- `boundary_class`：边界属性，如是否直接接触外部输入、网络、文件系统、原生库
+- `boundary_class`：边界属性，如 `COMPUTE`、`CLIB`、`PEER`、`UNKNOWN`
 - `peer_type`：对端或依赖类型
 - `external_component`：相关外部组件或库名
 - `impl_lang`：主要实现语言
 - `invocation_surface`：典型调用面，如 `direct_call`、`class_const`、`extension_check`
+- `status`：扩展在本次扫描中的观察状态。`USED` 表示生产代码命中；`TEST_ONLY` 表示仅测试代码命中；`NOT_OBSERVED` 表示扩展存在于符号库或分类表中，但本次项目扫描没有命中任何调用点
+- `production_calls`：生产代码中的命中次数
+- `test_calls`：测试代码中的命中次数
+- `production_files`：命中该扩展的生产文件数
+- `test_files`：命中该扩展的测试文件数
+- `unique_symbols`：命中的不同符号数量
+- `calls_per_kloc`：每千行生产代码的命中次数
+- `exact_calls`：高置信度精确命中次数
+- `local_inferred_calls`：通过局部类型推断得到的命中次数
 
 `call-sites.csv` 主要字段：
 
 - `extension`：命中的扩展
-- `symbol`：命中的函数、类、常量或检查目标
-- `kind`：命中类型
+- `symbol`：命中的函数、类、方法、类常量或扩展检查目标
 - `file`：文件路径
 - `line`：行号
+- `file_position`：文件内字符位置
+- `node_type`：AST 节点类型
+- `scope`：`production` 或 `test`
+- `confidence`：如 `exact`、`local-inferred`
 
 `composer-extensions.csv` 主要字段：
 
+- `source_file`：来源文件，如 `composer.json`、`composer.lock`
+- `section`：来源段，如 `require`、`require-dev`、`packages`、`packages-dev`
+- `scope`：`production` 或 `dev`
 - `extension`：Composer 声明的扩展名
-- `source`：来源于 `composer.json`、`composer.lock` 或两者
 - `constraint`：版本约束或声明值
+- `package_name`：若来自 lock 文件，对应包名
+- `package_version`：若来自 lock 文件，对应包版本
 
 `unresolved.csv` 主要字段：
 
-- 未能可靠归属到扩展的调用信息，用于人工复核漏报
+- `file`、`line`、`node_type`、`scope`：未解析调用的位置和范围
+- `reason`：未能归属到扩展的原因
+- `expression`：对应表达式文本
 
 `parse-errors.csv` 主要字段：
 
-- 解析失败文件及错误信息
+- `file`：解析失败文件
+- `line`：错误行号
+- `message`：错误信息
+- `target_php_version`：扫描时采用的目标 PHP 版本
 
 `metadata.json` 主要字段：
 
-- 扫描时间、目标项目、文件统计、PHP 目标版本、分类表来源、未分类扩展列表等
+- 扫描时间、目标项目、文件统计、PHP 目标版本、符号库路径、Composer 扩展统计、分类表来源、未分类扩展列表等
 
 ## 可靠性分析
 
@@ -167,5 +181,6 @@ php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json 
 - 先看 `summary.csv` 做总体分布统计
 - 再结合 `call-sites.csv` 抽样复核高频扩展
 - 对 `DECLARED_ONLY` 和 `unresolved.csv` 单独分析，以补足源码面未命中的情况
+
 
 

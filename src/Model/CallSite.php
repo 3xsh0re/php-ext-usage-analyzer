@@ -17,6 +17,7 @@ final readonly class CallSite
         public string $nodeType,
         public string $scope,
         public string $confidence,
+        public string $evidenceSource,
     ) {
         if ($line < 1) {
             throw new InvalidArgumentException('Line must be greater than or equal to 1.');
@@ -32,6 +33,18 @@ final readonly class CallSite
 
         if (!in_array($confidence, ['exact', 'local-inferred'], true)) {
             throw new InvalidArgumentException('Confidence must be "exact" or "local-inferred".');
+        }
+
+        if (!in_array($evidenceSource, [
+            'function_call',
+            'extension_check',
+            'object_instantiation',
+            'static_call',
+            'class_constant',
+            'inferred_method_call',
+            'stream_wrapper',
+        ], true)) {
+            throw new InvalidArgumentException('Evidence source is not supported.');
         }
     }
 

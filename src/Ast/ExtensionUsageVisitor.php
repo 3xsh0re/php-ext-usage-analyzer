@@ -114,6 +114,10 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             $this->handleMethodCall($node);
         }
 
+        if ($node instanceof Scalar\String_) {
+            $this->handleStringLiteral($node);
+        }
+
         return null;
     }
 
@@ -245,6 +249,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             nodeType: 'FuncCall',
             scope: $this->scope,
             confidence: 'exact',
+            evidenceSource: 'function_call',
         );
     }
 
@@ -274,6 +279,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
                 nodeType: 'FuncCall',
                 scope: $this->scope,
                 confidence: 'exact',
+                evidenceSource: 'extension_check',
             );
         }
     }
@@ -309,6 +315,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             nodeType: 'New',
             scope: $this->scope,
             confidence: 'exact',
+            evidenceSource: 'object_instantiation',
         );
     }
 
@@ -352,6 +359,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             nodeType: 'StaticCall',
             scope: $this->scope,
             confidence: 'exact',
+            evidenceSource: 'static_call',
         );
     }
 
@@ -390,6 +398,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             nodeType: 'ClassConstFetch',
             scope: $this->scope,
             confidence: 'exact',
+            evidenceSource: 'class_constant',
         );
     }
 
@@ -424,6 +433,26 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             nodeType: 'MethodCall',
             scope: $this->scope,
             confidence: 'local-inferred',
+            evidenceSource: 'inferred_method_call',
+        );
+    }
+
+    private function handleStringLiteral(Scalar\String_ $node): void
+    {
+        if (stripos($node->value, 'phar://') !== 0) {
+            return;
+        }
+
+        $this->callSites[] = new CallSite(
+            extension: 'phar',
+            symbol: 'phar://',
+            file: $this->file,
+            line: $node->getStartLine(),
+            filePosition: max(0, $node->getStartFilePos()),
+            nodeType: 'StringLiteral',
+            scope: $this->scope,
+            confidence: 'exact',
+            evidenceSource: 'stream_wrapper',
         );
     }
 

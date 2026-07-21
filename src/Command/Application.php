@@ -38,6 +38,7 @@ final class Application
         return match ($command) {
             'help', '--help', '-h' => $this->renderHelp(),
             'build-symbols' => $this->runBuildSymbolsCommand($args),
+            'import-repos' => $this->runImportRepositoriesCommand($args),
             'scan' => $this->runScanCommand($args),
             default => $this->handleUnknownCommand($command),
         };
@@ -72,6 +73,7 @@ Usage:
 Commands:
   help           Show this help message
   build-symbols  Build an extension symbol dictionary
+  import-repos   Import extension symbols from source repositories
   scan           Scan a PHP project for extension usage
 
 Exit codes:
@@ -100,6 +102,16 @@ TEXT;
     private function runBuildSymbolsCommand(array $args): int
     {
         $command = new BuildSymbolsCommand();
+
+        return $command->run($args);
+    }
+
+    /**
+     * @param list<string> $args
+     */
+    private function runImportRepositoriesCommand(array $args): int
+    {
+        $command = new ImportRepositoriesCommand();
 
         return $command->run($args);
     }

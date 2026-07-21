@@ -23,6 +23,13 @@ final class ApplicationTest extends TestCase
         self::assertSame(Application::EXIT_INVALID_ARGUMENT, $application->run(['bin/extscan', 'build-symbols']));
     }
 
+    public function testImportReposCommandWithoutRepositoriesReturnsInvalidArgument(): void
+    {
+        $application = new Application();
+
+        self::assertSame(Application::EXIT_INVALID_ARGUMENT, $application->run(['bin/extscan', 'import-repos']));
+    }
+
     public function testUnknownCommandReturnsInvalidArgumentExitCode(): void
     {
         $application = new Application();

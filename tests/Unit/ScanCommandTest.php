@@ -76,10 +76,12 @@ final class ScanCommandTest extends TestCase
             self::assertStringContainsString('Test files: 2', $output);
             self::assertFileExists($outputDir . '/call-sites.csv');
             self::assertFileExists($outputDir . '/summary.csv');
-            self::assertFileExists($outputDir . '/composer-extensions.csv');
-            self::assertFileExists($outputDir . '/unresolved.csv');
-            self::assertFileExists($outputDir . '/parse-errors.csv');
             self::assertFileExists($outputDir . '/metadata.json');
+            self::assertFileDoesNotExist($outputDir . '/composer-extensions.csv');
+            self::assertFileDoesNotExist($outputDir . '/unresolved.csv');
+            self::assertFileDoesNotExist($outputDir . '/parse-errors.csv');
+            self::assertFileDoesNotExist($outputDir . '/symbol-warnings.txt');
+            self::assertFileDoesNotExist($outputDir . '/symbol-warning-suppressed-pairs.csv');
 
             $callSites = (string) file_get_contents($outputDir . '/call-sites.csv');
             self::assertStringContainsString('evidence_source', $callSites);
@@ -90,12 +92,9 @@ final class ScanCommandTest extends TestCase
             self::assertStringContainsString('redis,Redis::set', $callSites);
             self::assertStringContainsString('redis,Redis::get', $callSites);
 
-            $composerRows = (string) file_get_contents($outputDir . '/composer-extensions.csv');
-            self::assertSame("source_file,section,scope,extension,constraint,package_name,package_version\n", $composerRows);
-
             $summary = (string) file_get_contents($outputDir . '/summary.csv');
-            self::assertStringContainsString("curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2", $summary);
-            self::assertStringContainsString("intl,bundled,string-text-encoding,CLIB,,ICU,C,direct_call,static_call,USED,1,0,1,0,1", $summary);
+            self::assertStringContainsString('curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2', $summary);
+            self::assertStringContainsString('intl,bundled,string-text-encoding,CLIB,,ICU,C,direct_call,static_call,USED,1,0,1,0,1', $summary);
             self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,inferred_method_call|object_instantiation,USED,3,0,1,0,3', $summary);
 
             $metadata = json_decode((string) file_get_contents($outputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);
@@ -108,6 +107,10 @@ final class ScanCommandTest extends TestCase
             self::assertSame([], $metadata['composer_declared_extensions']);
             self::assertSame([], $metadata['composer_declared_dev_extensions']);
             self::assertSame([], $metadata['composer_locked_extensions']);
+            self::assertNull($metadata['composer_report_path']);
+            self::assertNull($metadata['parse_errors_report_path']);
+            self::assertNull($metadata['unresolved_report_path']);
+            self::assertFalse($metadata['diagnostic_reports_written']);
             self::assertStringEndsWith('/tests/Fixtures/symbols/sample-symbols.json', (string) $metadata['symbol_dictionary']);
             self::assertStringEndsWith('/resources/symbols/ext-symbols.json', (string) $metadata['builtin_symbol_dictionary']);
             self::assertCount(2, $metadata['symbol_dictionary_sources']);
@@ -137,6 +140,7 @@ final class ScanCommandTest extends TestCase
             self::assertStringContainsString('Target PHP source: composer', $output);
             self::assertStringContainsString('Composer declared extensions: 3', $output);
             self::assertStringContainsString('Composer locked extensions: 5', $output);
+            self::assertFileExists($outputDir . '/composer-extensions.csv');
 
             $composerRows = (string) file_get_contents($outputDir . '/composer-extensions.csv');
             self::assertStringContainsString('composer.json,require,production,curl,*', $composerRows);
@@ -149,6 +153,7 @@ final class ScanCommandTest extends TestCase
             self::assertSame(['curl', 'intl'], $metadata['composer_declared_extensions']);
             self::assertSame(['xdebug'], $metadata['composer_declared_dev_extensions']);
             self::assertSame(['curl', 'intl', 'mbstring', 'pcntl', 'xdebug'], $metadata['composer_locked_extensions']);
+            self::assertNotNull($metadata['composer_report_path']);
         } finally {
             $this->deleteDirectory($outputDir);
         }
@@ -199,9 +204,49 @@ final class ScanCommandTest extends TestCase
             self::assertStringContainsString('Files discovered: 3', $output);
             self::assertStringContainsString('Files parsed: 2', $output);
             self::assertStringContainsString('Parse errors: 1', $output);
+            self::assertFileExists($outputDir . '/parse-errors.csv');
 
             $parseErrors = (string) file_get_contents($outputDir . '/parse-errors.csv');
             self::assertStringContainsString('Bad.php', $parseErrors);
+        } finally {
+            $this->deleteDirectory($outputDir);
+        }
+    }
+
+    public function testScanCommandRemovesStaleOptionalReportsWhenReusingOutputDirectory(): void
+    {
+        $outputDir = sys_get_temp_dir() . '/extscan-output-' . uniqid('reuse-', true);
+
+        try {
+            ob_start();
+            $firstExitCode = Application::main([
+                'bin/extscan',
+                'scan',
+                '--project=' . (__DIR__ . '/../Fixtures/projects/project-with-composer'),
+                '--symbols=' . (__DIR__ . '/../Fixtures/symbols/sample-symbols.json'),
+                '--output=' . $outputDir,
+            ]);
+            ob_end_clean();
+
+            self::assertSame(Application::EXIT_SUCCESS, $firstExitCode);
+            self::assertFileExists($outputDir . '/composer-extensions.csv');
+
+            ob_start();
+            $secondExitCode = Application::main([
+                'bin/extscan',
+                'scan',
+                '--project=' . (__DIR__ . '/../Fixtures/projects/sample-project'),
+                '--symbols=' . (__DIR__ . '/../Fixtures/symbols/sample-symbols.json'),
+                '--output=' . $outputDir,
+            ]);
+            ob_end_clean();
+
+            self::assertSame(Application::EXIT_SUCCESS, $secondExitCode);
+            self::assertFileDoesNotExist($outputDir . '/composer-extensions.csv');
+            self::assertFileDoesNotExist($outputDir . '/parse-errors.csv');
+            self::assertFileDoesNotExist($outputDir . '/unresolved.csv');
+            self::assertFileDoesNotExist($outputDir . '/symbol-warnings.txt');
+            self::assertFileDoesNotExist($outputDir . '/symbol-warning-suppressed-pairs.csv');
         } finally {
             $this->deleteDirectory($outputDir);
         }
@@ -224,10 +269,8 @@ final class ScanCommandTest extends TestCase
                 (string) file_get_contents($firstOutputDir . '/summary.csv'),
                 (string) file_get_contents($secondOutputDir . '/summary.csv')
             );
-            self::assertSame(
-                (string) file_get_contents($firstOutputDir . '/composer-extensions.csv'),
-                (string) file_get_contents($secondOutputDir . '/composer-extensions.csv')
-            );
+            self::assertFileDoesNotExist($firstOutputDir . '/composer-extensions.csv');
+            self::assertFileDoesNotExist($secondOutputDir . '/composer-extensions.csv');
 
             $firstMetadata = json_decode((string) file_get_contents($firstOutputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);
             $secondMetadata = json_decode((string) file_get_contents($secondOutputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);

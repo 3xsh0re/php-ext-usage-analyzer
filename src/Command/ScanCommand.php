@@ -27,6 +27,7 @@ use ExtScan\Report\JsonReporter;
 use ExtScan\Report\SummaryBuilder;
 use ExtScan\Symbol\ExtensionIndex;
 use ExtScan\Symbol\SymbolFileLoader;
+use ExtScan\Symbol\SymbolWarningFilter;
 use PhpParser\Node;
 use PhpParser\NodeTraverser;
 
@@ -60,6 +61,7 @@ final class ScanCommand
         $explicitTargetPhp = null;
         $outputPath = 'output';
         $symbolsPath = null;
+        $withDiagnostics = false;
 
         $argumentCount = count($args);
 
@@ -113,6 +115,11 @@ final class ScanCommand
 
             if ($arg === '--symbols' && isset($args[$index + 1])) {
                 $symbolsPath = $args[++$index];
+                continue;
+            }
+
+            if ($arg === '--with-diagnostics') {
+                $withDiagnostics = true;
             }
         }
 
@@ -240,6 +247,11 @@ final class ScanCommand
             array_values($parseFailures)
         );
 
+        $warningPartition = (new SymbolWarningFilter())->partition($symbolIndex->getWarnings());
+        $symbolWarnings = $warningPartition['emitted'];
+        $suppressedSymbolWarnings = $warningPartition['suppressed'];
+        $suppressedSymbolWarningPairs = $warningPartition['suppressed_pairs'];
+
         $metadata = [
             'project' => str_replace('\\', '/', $normalizedProjectPath),
             'git_commit' => null,
@@ -259,6 +271,15 @@ final class ScanCommand
             'call_sites' => count($callSites),
             'extensions_observed' => count(array_filter($summary, static fn (array $row): bool => $row['status'] !== 'NOT_OBSERVED')),
             'unresolved_calls' => count($unresolvedRows),
+            'symbol_ambiguity_warnings' => count($symbolWarnings),
+            'symbol_ambiguity_warnings_total' => count($symbolWarnings) + count($suppressedSymbolWarnings),
+            'symbol_ambiguity_warnings_suppressed' => count($suppressedSymbolWarnings),
+            'diagnostic_reports_written' => $withDiagnostics,
+            'composer_report_path' => $composerStats['rows'] !== [] ? str_replace('\\', '/', $normalizedOutputPath . '/composer-extensions.csv') : null,
+            'parse_errors_report_path' => $parseFailureRows !== [] ? str_replace('\\', '/', $normalizedOutputPath . '/parse-errors.csv') : null,
+            'unresolved_report_path' => $withDiagnostics && $unresolvedRows !== [] ? str_replace('\\', '/', $normalizedOutputPath . '/unresolved.csv') : null,
+            'symbol_ambiguity_warnings_path' => $withDiagnostics && $symbolWarnings !== [] ? str_replace('\\', '/', $normalizedOutputPath . '/symbol-warnings.txt') : null,
+            'symbol_ambiguity_suppressed_pairs_path' => $withDiagnostics && $suppressedSymbolWarningPairs !== [] ? str_replace('\\', '/', $normalizedOutputPath . '/symbol-warning-suppressed-pairs.csv') : null,
             'excluded_directories' => $config->excludeDirectories,
             'composer_json_path' => $composerStats['composer_json_path'],
             'composer_lock_path' => $composerStats['composer_lock_path'],
@@ -279,6 +300,9 @@ final class ScanCommand
                 parseFailureRows: $parseFailureRows,
                 metadata: $metadata,
                 composerRows: $composerStats['rows'],
+                symbolWarnings: $symbolWarnings,
+                suppressedSymbolWarningPairs: $suppressedSymbolWarningPairs,
+                withDiagnostics: $withDiagnostics,
             );
         } catch (\Throwable $throwable) {
             fwrite(STDERR, $throwable->getMessage() . PHP_EOL);
@@ -299,6 +323,9 @@ final class ScanCommand
         echo sprintf("Composer locked extensions: %d\n", count($composerStats['locked_extensions']));
         echo sprintf("Auto-unclassified extensions: %d\n", count($autoUnclassifiedExtensions));
         echo sprintf("Unresolved nodes: %d\n", count($unresolvedRows));
+        echo sprintf("Raw symbol ambiguity warnings: %d\n", count($symbolWarnings) + count($suppressedSymbolWarnings));
+        echo sprintf("Symbol ambiguity warnings: %d\n", count($symbolWarnings));
+        echo sprintf("Suppressed common ambiguity warnings: %d\n", count($suppressedSymbolWarnings));
         echo sprintf("Production files: %d\n", $productionFiles);
         echo sprintf("Test files: %d\n", $testFiles);
         echo sprintf("Production physical LOC: %d\n", $productionLoc);
@@ -315,8 +342,38 @@ final class ScanCommand
             ));
         }
 
-        foreach ($symbolIndex->getWarnings() as $warning) {
-            fwrite(STDERR, $warning . PHP_EOL);
+        if ($symbolWarnings !== []) {
+            if ($withDiagnostics) {
+                fwrite(STDERR, sprintf(
+                    "Detected %d non-suppressed ambiguous symbol definitions. See %s%s",
+                    count($symbolWarnings),
+                    str_replace('\\', '/', $normalizedOutputPath . '/symbol-warnings.txt'),
+                    PHP_EOL,
+                ));
+            } else {
+                fwrite(STDERR, sprintf(
+                    "Detected %d non-suppressed ambiguous symbol definitions. Re-run with --with-diagnostics to export details.%s",
+                    count($symbolWarnings),
+                    PHP_EOL,
+                ));
+            }
+        }
+
+        if ($suppressedSymbolWarnings !== []) {
+            if ($withDiagnostics) {
+                fwrite(STDERR, sprintf(
+                    "Suppressed %d common-pair ambiguity warnings. See %s%s",
+                    count($suppressedSymbolWarnings),
+                    str_replace('\\', '/', $normalizedOutputPath . '/symbol-warning-suppressed-pairs.csv'),
+                    PHP_EOL,
+                ));
+            } else {
+                fwrite(STDERR, sprintf(
+                    "Suppressed %d common-pair ambiguity warnings. Re-run with --with-diagnostics to export pair stats.%s",
+                    count($suppressedSymbolWarnings),
+                    PHP_EOL,
+                ));
+            }
         }
 
         foreach ($this->fileCollector->getErrors() as $error) {
@@ -333,6 +390,8 @@ final class ScanCommand
      * @param list<array<string, scalar|null>> $parseFailureRows
      * @param array<string, mixed> $metadata
      * @param list<array<string, scalar|null>> $composerRows
+     * @param list<string> $symbolWarnings
+     * @param list<array{pair: string, count: int}> $suppressedSymbolWarningPairs
      */
     private function writeReports(
         string $outputPath,
@@ -342,6 +401,9 @@ final class ScanCommand
         array $parseFailureRows,
         array $metadata,
         array $composerRows,
+        array $symbolWarnings,
+        array $suppressedSymbolWarningPairs,
+        bool $withDiagnostics,
     ): void {
         $callSiteRows = array_map(
             static fn ($callSite): array => [
@@ -368,21 +430,54 @@ final class ScanCommand
             'unique_symbols', 'calls_per_kloc', 'exact_calls', 'local_inferred_calls',
         ], $summary);
 
-        $this->csvReporter->write($outputPath . '/composer-extensions.csv', [
-            'source_file', 'section', 'scope', 'extension', 'constraint', 'package_name', 'package_version',
-        ], $composerRows);
+        if ($composerRows !== []) {
+            $this->csvReporter->write($outputPath . '/composer-extensions.csv', [
+                'source_file', 'section', 'scope', 'extension', 'constraint', 'package_name', 'package_version',
+            ], $composerRows);
+        } else {
+            $this->deleteReportIfExists($outputPath . '/composer-extensions.csv');
+        }
 
-        $this->csvReporter->write($outputPath . '/unresolved.csv', [
-            'file', 'line', 'node_type', 'scope', 'reason', 'expression',
-        ], $unresolvedRows);
-
-        $this->csvReporter->write($outputPath . '/parse-errors.csv', [
-            'file', 'line', 'message', 'target_php_version',
-        ], $parseFailureRows);
+        if ($parseFailureRows !== []) {
+            $this->csvReporter->write($outputPath . '/parse-errors.csv', [
+                'file', 'line', 'message', 'target_php_version',
+            ], $parseFailureRows);
+        } else {
+            $this->deleteReportIfExists($outputPath . '/parse-errors.csv');
+        }
 
         $this->jsonReporter->write($outputPath . '/metadata.json', $metadata);
+
+        if ($withDiagnostics && $unresolvedRows !== []) {
+            $this->csvReporter->write($outputPath . '/unresolved.csv', [
+                'file', 'line', 'node_type', 'scope', 'reason', 'expression',
+            ], $unresolvedRows);
+        } else {
+            $this->deleteReportIfExists($outputPath . '/unresolved.csv');
+        }
+
+        if ($withDiagnostics && $symbolWarnings !== []) {
+            file_put_contents($outputPath . '/symbol-warnings.txt', implode(PHP_EOL, $symbolWarnings) . PHP_EOL);
+        } else {
+            $this->deleteReportIfExists($outputPath . '/symbol-warnings.txt');
+        }
+
+        if ($withDiagnostics && $suppressedSymbolWarningPairs !== []) {
+            $this->csvReporter->write($outputPath . '/symbol-warning-suppressed-pairs.csv', [
+                'pair', 'count',
+            ], $suppressedSymbolWarningPairs);
+        } else {
+            $this->deleteReportIfExists($outputPath . '/symbol-warning-suppressed-pairs.csv');
+        }
     }
 
+
+    private function deleteReportIfExists(string $path): void
+    {
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
     /**
      * @return array{index: ExtensionIndex, extensions: list<string>, active_symbol_dictionary: string, builtin_symbol_dictionary: string, symbol_dictionary_sources: list<string>}
      */

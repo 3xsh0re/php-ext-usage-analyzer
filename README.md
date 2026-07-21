@@ -83,14 +83,25 @@ php bin/extscan build-symbols --config extscan.json --output output/symbols.json
 php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json --output output/result
 ```
 
-输出目录通常包括：
+需要额外诊断信息时：
+
+```bash
+php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json --output output/result --with-diagnostics
+```
+
+默认输出目录只保留核心结果：
 
 - `summary.csv`
 - `call-sites.csv`
-- `composer-extensions.csv`
-- `unresolved.csv`
-- `parse-errors.csv`
 - `metadata.json`
+
+按需输出：
+
+- `composer-extensions.csv`：仅当项目存在 Composer 扩展声明或 lock 记录时生成
+- `parse-errors.csv`：仅当存在解析失败文件时生成
+- `unresolved.csv`：仅在启用 `--with-diagnostics` 且存在未解析节点时生成
+- `symbol-warnings.txt`：仅在启用 `--with-diagnostics` 且存在未抑制符号歧义时生成
+- `symbol-warning-suppressed-pairs.csv`：仅在启用 `--with-diagnostics` 且存在已抑制常见冲突对时生成
 
 ## 结果字段
 
@@ -150,7 +161,7 @@ php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json 
 
 `metadata.json` 主要字段：
 
-- 扫描时间、目标项目、文件统计、PHP 目标版本、符号库路径、Composer 扩展统计、分类表来源、未分类扩展列表等
+- 扫描时间、目标项目、文件统计、PHP 目标版本、符号库路径、Composer 扩展统计、分类表来源、未分类扩展列表、是否输出诊断文件及各报告路径等
 
 ## 可靠性分析
 
@@ -180,7 +191,7 @@ php bin/extscan scan --project D:\path\to\project --symbols output/symbols.json 
 
 - 先看 `summary.csv` 做总体分布统计
 - 再结合 `call-sites.csv` 抽样复核高频扩展
-- 对 `DECLARED_ONLY` 和 `unresolved.csv` 单独分析，以补足源码面未命中的情况
+- 再结合 `composer-extensions.csv` 与 `unresolved.csv`（如有导出）补足“声明依赖”和“未解析节点”视角
 
 
 

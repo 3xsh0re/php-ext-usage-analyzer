@@ -40,11 +40,12 @@ final class SummaryBuilder
         ?ExtensionClassificationCatalog $classificationCatalog = null,
     ): array {
         $grouped = [];
-        foreach ($extensions as $extension) {
-            $grouped[strtolower($extension)] = [];
-        }
 
         foreach ($callSites as $callSite) {
+            if (!$callSite instanceof CallSite) {
+                continue;
+            }
+
             $grouped[$callSite->extension][] = $callSite;
         }
 
@@ -62,10 +63,6 @@ final class SummaryBuilder
             $evidenceSources = [];
 
             foreach ($items as $callSite) {
-                if (!$callSite instanceof CallSite) {
-                    continue;
-                }
-
                 $symbols[$callSite->symbol] = true;
                 $evidenceSources[$callSite->evidenceSource] = true;
                 if ($callSite->confidence === 'exact') {

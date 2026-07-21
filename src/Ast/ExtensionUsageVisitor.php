@@ -12,6 +12,7 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
+use PhpParser\Node\Scalar;
 use PhpParser\Node\Stmt;
 use PhpParser\NodeVisitorAbstract;
 
@@ -34,6 +35,11 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
      */
     private array $classStack = [];
 
+    /**
+     * @var list<array<string, list<string>>>
+     */
+    private array $literalStringScopes = [];
+
     private int $branchDepth = 0;
 
     public function __construct(
@@ -49,6 +55,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
     public function beforeTraverse(array $nodes)
     {
         $this->typeStack->push(new TypeEnvironment());
+        $this->literalStringScopes[] = [];
 
         return null;
     }
@@ -70,6 +77,12 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             $environment = new TypeEnvironment();
             $this->seedParameterTypes($environment, $node);
             $this->typeStack->push($environment);
+            $this->literalStringScopes[] = [];
+        }
+
+        if ($node instanceof Stmt\Foreach_) {
+            $this->handleForeach($node);
+            return null;
         }
 
         if ($node instanceof Expr\Assign) {
@@ -92,6 +105,11 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             return null;
         }
 
+        if ($node instanceof Expr\ClassConstFetch) {
+            $this->handleClassConstFetch($node);
+            return null;
+        }
+
         if ($node instanceof Expr\MethodCall) {
             $this->handleMethodCall($node);
         }
@@ -103,6 +121,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
     {
         if ($this->startsTypeScope($node)) {
             $this->typeStack->pop();
+            array_pop($this->literalStringScopes);
         }
 
         if ($this->startsClassScope($node) && $this->classStack !== []) {
@@ -119,6 +138,7 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
     public function afterTraverse(array $nodes)
     {
         $this->typeStack->pop();
+        array_pop($this->literalStringScopes);
 
         return null;
     }
@@ -139,6 +159,21 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
         return $this->unresolvedCalls;
     }
 
+    private function handleForeach(Stmt\Foreach_ $node): void
+    {
+        if (!$node->valueVar instanceof Expr\Variable || !is_string($node->valueVar->name)) {
+            return;
+        }
+
+        $values = $this->inferLiteralStrings($node->expr);
+        if ($values === null) {
+            $this->removeLiteralStrings($node->valueVar->name);
+            return;
+        }
+
+        $this->setLiteralStrings($node->valueVar->name, $values);
+    }
+
     private function handleAssignment(Expr\Assign $node): void
     {
         $environment = $this->typeStack->current();
@@ -153,10 +188,17 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
         $inferredType = $this->inferClassFromExpression($node->expr);
         if ($inferredType === null) {
             $environment->removeVariableType($node->var->name);
+        } else {
+            $environment->setVariableType($node->var->name, $inferredType);
+        }
+
+        $literalValues = $this->inferLiteralStrings($node->expr);
+        if ($literalValues === null) {
+            $this->removeLiteralStrings($node->var->name);
             return;
         }
 
-        $environment->setVariableType($node->var->name, $inferredType);
+        $this->setLiteralStrings($node->var->name, $literalValues);
     }
 
     private function handleFunctionCall(Expr\FuncCall $node): void
@@ -178,6 +220,12 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
         }
 
         $symbol = ExtensionIndex::normalizeName($node->name->toString());
+
+        if ($symbol === 'extension_loaded') {
+            $this->handleExtensionLoadedCall($node);
+            return;
+        }
+
         if ($this->extensionIndex->isAmbiguousFunction($symbol)) {
             $this->recordUnresolved($node, 'ambiguous_symbol', $symbol);
             return;
@@ -198,6 +246,36 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             scope: $this->scope,
             confidence: 'exact',
         );
+    }
+
+    private function handleExtensionLoadedCall(Expr\FuncCall $node): void
+    {
+        if (!isset($node->args[0])) {
+            return;
+        }
+
+        $extensions = $this->inferLiteralStrings($node->args[0]->value);
+        if ($extensions === null) {
+            return;
+        }
+
+        foreach ($extensions as $extensionName) {
+            $normalizedExtension = strtolower($extensionName);
+            if ($normalizedExtension === '') {
+                continue;
+            }
+
+            $this->callSites[] = new CallSite(
+                extension: $normalizedExtension,
+                symbol: 'extension_loaded(' . $normalizedExtension . ')',
+                file: $this->file,
+                line: $node->getStartLine(),
+                filePosition: max(0, $node->getStartFilePos()),
+                nodeType: 'FuncCall',
+                scope: $this->scope,
+                confidence: 'exact',
+            );
+        }
     }
 
     private function handleNewExpression(Expr\New_ $node): void
@@ -277,6 +355,44 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
         );
     }
 
+    private function handleClassConstFetch(Expr\ClassConstFetch $node): void
+    {
+        if (!$node->class instanceof Name) {
+            $this->recordUnresolved($node, 'dynamic_class', $this->describeNode($node->class));
+            return;
+        }
+
+        if (!$node->name instanceof Identifier) {
+            return;
+        }
+
+        $className = ltrim($node->class->toString(), '\\');
+        if ($this->projectDefinitions->hasClassLike($className)) {
+            return;
+        }
+
+        if ($this->extensionIndex->isAmbiguousClass($className)) {
+            $this->recordUnresolved($node, 'ambiguous_symbol', $className . '::' . $node->name->toString());
+            return;
+        }
+
+        $extension = $this->extensionIndex->extensionForClass($className);
+        if ($extension === null) {
+            return;
+        }
+
+        $this->callSites[] = new CallSite(
+            extension: $extension,
+            symbol: $className . '::' . $node->name->toString(),
+            file: $this->file,
+            line: $node->getStartLine(),
+            filePosition: max(0, $node->getStartFilePos()),
+            nodeType: 'ClassConstFetch',
+            scope: $this->scope,
+            confidence: 'exact',
+        );
+    }
+
     private function handleMethodCall(Expr\MethodCall $node): void
     {
         if (!$node->name instanceof Identifier) {
@@ -347,6 +463,46 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
 
         if ($expression instanceof Expr\Variable && is_string($expression->name)) {
             return $this->typeStack->current()?->getVariableType($expression->name);
+        }
+
+        return null;
+    }
+
+    /**
+     * @return list<string>|null
+     */
+    private function inferLiteralStrings(Node $expression): ?array
+    {
+        if ($expression instanceof Scalar\String_) {
+            return [$expression->value];
+        }
+
+        if ($expression instanceof Expr\Variable && is_string($expression->name)) {
+            return $this->getLiteralStrings($expression->name);
+        }
+
+        if ($expression instanceof Expr\Array_) {
+            $values = [];
+            foreach ($expression->items as $item) {
+                if ($item === null) {
+                    continue;
+                }
+
+                $itemValues = $this->inferLiteralStrings($item->value);
+                if ($itemValues === null) {
+                    continue;
+                }
+
+                foreach ($itemValues as $itemValue) {
+                    $values[$itemValue] = true;
+                }
+            }
+
+            if ($values === []) {
+                return null;
+            }
+
+            return array_keys($values);
         }
 
         return null;
@@ -433,6 +589,43 @@ final class ExtensionUsageVisitor extends NodeVisitorAbstract
             reason: $reason,
             expression: $expression,
         );
+    }
+
+    private function setLiteralStrings(string $variableName, array $values): void
+    {
+        if ($this->literalStringScopes === []) {
+            return;
+        }
+
+        $normalized = [];
+        foreach ($values as $value) {
+            $normalized[$value] = true;
+        }
+
+        $this->literalStringScopes[array_key_last($this->literalStringScopes)][$variableName] = array_keys($normalized);
+    }
+
+    /**
+     * @return list<string>|null
+     */
+    private function getLiteralStrings(string $variableName): ?array
+    {
+        for ($index = array_key_last($this->literalStringScopes); $index !== null && $index >= 0; $index--) {
+            if (isset($this->literalStringScopes[$index][$variableName])) {
+                return $this->literalStringScopes[$index][$variableName];
+            }
+        }
+
+        return null;
+    }
+
+    private function removeLiteralStrings(string $variableName): void
+    {
+        if ($this->literalStringScopes === []) {
+            return;
+        }
+
+        unset($this->literalStringScopes[array_key_last($this->literalStringScopes)][$variableName]);
     }
 
     private function describeNode(Node|string|null $value): string

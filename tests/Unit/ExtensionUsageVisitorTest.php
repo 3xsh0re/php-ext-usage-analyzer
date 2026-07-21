@@ -47,6 +47,23 @@ final class ExtensionUsageVisitorTest extends TestCase
         self::assertSame('dynamic_static_method', $result['unresolved'][2]->reason);
     }
 
+    public function testRecognizesExtensionLoadedChecksAndClassConstants(): void
+    {
+        $result = $this->analyzeFixture('extension_checks.php');
+
+        $symbols = array_map(static fn ($callSite): string => $callSite->symbol, $result['callSites']);
+        sort($symbols);
+
+        self::assertSame([
+            'PDO::MYSQL_ATTR_SSL_CA',
+            'extension_loaded(curl)',
+            'extension_loaded(openssl)',
+            'extension_loaded(pdo_mysql)',
+        ], array_values(array_unique($symbols)));
+        self::assertCount(5, $result['callSites']);
+        self::assertCount(0, $result['unresolved']);
+    }
+
     public function testRecordsDynamicMethodAndUnknownReceiverType(): void
     {
         $dynamicMethod = $this->analyzeFixture('dynamic_method.php');

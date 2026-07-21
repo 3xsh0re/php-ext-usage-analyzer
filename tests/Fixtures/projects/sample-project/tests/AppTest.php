@@ -1,5 +1,4 @@
 <?php
 
-test("app", function (): void {
-    expect(true)->toBeTrue();
-});
+$initialized = curl_init();
+$ok = $initialized !== false;

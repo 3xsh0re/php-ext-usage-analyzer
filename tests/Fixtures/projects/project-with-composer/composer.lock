@@ -1,0 +1,33 @@
+{
+  "_readme": [
+    "This is a minimal fixture lock file for tests.",
+    "The structure mirrors Composer lock data used by the analyzer."
+  ],
+  "platform": {
+    "ext-curl": "*",
+    "ext-intl": "^1.1"
+  },
+  "platform-dev": {
+    "ext-xdebug": "*"
+  },
+  "packages": [
+    {
+      "name": "vendor/runtime-package",
+      "version": "1.2.3",
+      "require": {
+        "php": "^8.1",
+        "ext-mbstring": "*",
+        "ext-curl": "*"
+      }
+    }
+  ],
+  "packages-dev": [
+    {
+      "name": "vendor/dev-package",
+      "version": "2.0.0",
+      "require": {
+        "ext-pcntl": "*"
+      }
+    }
+  ]
+}

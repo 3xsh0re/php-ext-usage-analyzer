@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ExtScan\Report;
 
+use ExtScan\Classification\ExtensionClassificationCatalog;
 use ExtScan\Model\CallSite;
 
 final class SummaryBuilder
@@ -13,6 +14,13 @@ final class SummaryBuilder
      * @param list<string> $extensions
      * @return list<array{
      *   extension: string,
+     *   channel: string|int|float|bool|null,
+     *   category: string|int|float|bool|null,
+     *   boundary_class: string|int|float|bool|null,
+     *   peer_type: string|int|float|bool|null,
+     *   external_component: string|int|float|bool|null,
+     *   impl_lang: string|int|float|bool|null,
+     *   invocation_surface: string|int|float|bool|null,
      *   status: string,
      *   production_calls: int,
      *   test_calls: int,
@@ -24,8 +32,12 @@ final class SummaryBuilder
      *   local_inferred_calls: int
      * }>
      */
-    public function build(array $callSites, array $extensions, int $productionPhysicalLoc): array
-    {
+    public function build(
+        array $callSites,
+        array $extensions,
+        int $productionPhysicalLoc,
+        ?ExtensionClassificationCatalog $classificationCatalog = null,
+    ): array {
         $grouped = [];
         foreach ($extensions as $extension) {
             $grouped[strtolower($extension)] = [];
@@ -82,8 +94,25 @@ final class SummaryBuilder
                 $callsPerKloc = (float) ($productionCalls / ($productionPhysicalLoc / 1000));
             }
 
+            $classification = $classificationCatalog?->lookup($extension) ?? [
+                'channel' => null,
+                'category' => null,
+                'boundary_class' => null,
+                'peer_type' => null,
+                'external_component' => null,
+                'impl_lang' => null,
+                'invocation_surface' => null,
+            ];
+
             $rows[] = [
                 'extension' => $extension,
+                'channel' => $classification['channel'],
+                'category' => $classification['category'],
+                'boundary_class' => $classification['boundary_class'],
+                'peer_type' => $classification['peer_type'],
+                'external_component' => $classification['external_component'],
+                'impl_lang' => $classification['impl_lang'],
+                'invocation_surface' => $classification['invocation_surface'],
                 'status' => $status,
                 'production_calls' => $productionCalls,
                 'test_calls' => $testCalls,

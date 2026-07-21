@@ -2,6 +2,7 @@
 /.composer-cache/
 /.composer-home/
 /.phpunit.cache/
+/.tmp*/
 /output/
 /php.ini
 /composer.phar

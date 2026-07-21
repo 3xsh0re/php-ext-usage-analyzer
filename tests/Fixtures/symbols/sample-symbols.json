@@ -27,6 +27,19 @@
         }
       }
     },
+    "pdo": {
+      "version": "8.2.32",
+      "functions": [
+        "pdo_drivers"
+      ],
+      "classes": {
+        "PDO": {
+          "methods": [
+            "prepare"
+          ]
+        }
+      }
+    },
     "redis": {
       "version": "6.0.0",
       "functions": [],

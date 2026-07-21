@@ -1,0 +1,19 @@
+{
+    "source_workbook": null,
+    "generated_at": "2026-07-21",
+    "description": "Auto-recorded fallback classifications for observed extensions missing from the primary workbook.",
+    "extensions": {
+        "suhosin": {
+            "channel": "unclassified",
+            "name": "suhosin",
+            "category": "library-unannotated",
+            "boundary_class": "UNKNOWN",
+            "peer_type": "non-mainstream-or-unlabeled",
+            "external_component": null,
+            "impl_lang": null,
+            "invocation_surface": null,
+            "notes": "Auto-recorded from observed extension usage; not present in the primary classification workbook.",
+            "normalized_name": "suhosin"
+        }
+    }
+}

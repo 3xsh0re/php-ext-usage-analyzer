@@ -2,7 +2,7 @@
     "metadata": {
         "generator_php_version": "8.2.32",
         "generated_at": "2026-07-20T13:36:50+00:00",
-        "last_updated_at": "2026-07-22T08:19:09+00:00",
+        "last_updated_at": "2026-07-22T08:20:23+00:00",
         "last_updated_by": "repository-import"
     },
     "extensions": {
@@ -61833,6 +61833,62 @@
                 }
             }
         },
+        "xmldiff": {
+            "version": "f083b7c",
+            "functions": [],
+            "classes": {
+                "XMLDiffBase": {
+                    "methods": [
+                        "diff",
+                        "merge",
+                        "__construct"
+                    ]
+                },
+                "XMLDiffDOM": {
+                    "methods": [
+                        "diff",
+                        "merge"
+                    ]
+                },
+                "XMLDiffFile": {
+                    "methods": [
+                        "diff",
+                        "merge"
+                    ]
+                },
+                "XMLDiffMemory": {
+                    "methods": [
+                        "diff",
+                        "merge"
+                    ]
+                },
+                "XMLDiff\\Base": {
+                    "methods": []
+                },
+                "XMLDiff\\DOM": {
+                    "methods": []
+                },
+                "XMLDiff\\Exception": {
+                    "methods": []
+                },
+                "XMLDiff\\File": {
+                    "methods": []
+                },
+                "XMLDiff\\Memory": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/php/pecl-xml-xmldiff"
+            ],
+            "source_references": [
+                "f083b7c"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:19:11+00:00"
+        },
         "xmlreader": {
             "version": "8.2.32",
             "functions": [],
@@ -61868,8 +61924,43 @@
                 }
             }
         },
+        "xmlrpc": {
+            "version": "ea3c8b6",
+            "functions": [
+                "xmlrpc_decode",
+                "xmlrpc_decode_request",
+                "xmlrpc_encode",
+                "xmlrpc_encode_request",
+                "xmlrpc_get_type",
+                "xmlrpc_is_fault",
+                "xmlrpc_parse_method_descriptions",
+                "xmlrpc_server_add_introspection_data",
+                "xmlrpc_server_call_method",
+                "xmlrpc_server_create",
+                "xmlrpc_server_destroy",
+                "xmlrpc_server_register_introspection_callback",
+                "xmlrpc_server_register_method",
+                "xmlrpc_set_type"
+            ],
+            "classes": {
+                "XmlRpcServer": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/php/pecl-networking-xmlrpc"
+            ],
+            "source_references": [
+                "ea3c8b6"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:19:35+00:00"
+        },
         "xmlwriter": {
-            "version": "8.2.32",
+            "version": "b24f783",
             "functions": [
                 "xmlwriter_end_attribute",
                 "xmlwriter_end_cdata",
@@ -61961,7 +62052,36 @@
                         "writeraw"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/xmlwriter-2.0.4.tgz"
+            ],
+            "source_references": [
+                "b24f783"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:20:22+00:00"
+        },
+        "xpass": {
+            "version": "0c2cead",
+            "functions": [
+                "crypt_checksalt",
+                "crypt_gensalt",
+                "crypt_preferred_method"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/remicollet/php-xpass"
+            ],
+            "source_references": [
+                "0c2cead"
+            ],
+            "symbol_sources": [
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:20:23+00:00"
         },
         "zip": {
             "version": "1.21.1",

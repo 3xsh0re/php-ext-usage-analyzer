@@ -77,6 +77,21 @@ php bin/extscan help
 php bin/extscan build-symbols --config extscan.json --output output/symbols.json
 ```
 
+导入扩展源码到全局符号库：
+
+```bash
+php bin/extscan import-repos --repo https://github.com/phpolygon/php-vio.git
+php bin/extscan import-repos --repo https://pecl.php.net/get/amfext-0.9.2.tgz
+php bin/extscan import-repos --repo-file path/to/repository-list.txt
+```
+
+`import-repos` 同时支持：
+
+- Git 仓库 URL
+- 本地 Git 仓库目录
+- 本地源码压缩包，如 `.tgz`、`.tar.gz`、`.tar`、`.zip`
+- 远程源码压缩包 URL，如 `https://pecl.php.net/get/*.tgz`
+
 扫描项目：
 
 ```bash

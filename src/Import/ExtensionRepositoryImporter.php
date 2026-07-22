@@ -88,7 +88,7 @@ final class ExtensionRepositoryImporter implements ExtensionRepositoryImporterIn
     {
         $path = parse_url($repository, PHP_URL_PATH);
         $name = is_string($path) && $path !== '' ? basename($path) : basename($repository);
-        $name = preg_replace('/\.git$/i', '', $name) ?? 'repository';
+        $name = preg_replace('/(\\.tar\\.gz|\\.tgz|\\.tar|\\.zip|\\.git)$/i', '', $name) ?? 'repository';
         $name = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name) ?? 'repository';
         $name = trim($name, '-._');
 

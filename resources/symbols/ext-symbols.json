@@ -6,7 +6,7 @@
             "D:/0-WorkRecord/2026.07/php_extension\u7814\u7a76/php-ext-usage-analyzer/resources/symbols/php-current.json",
             "D:/0-WorkRecord/2026.07/php_extension\u7814\u7a76/php-ext-usage-analyzer/resources/symbols/php-current-linux.json"
         ],
-        "last_updated_at": "2026-07-21T15:11:18+00:00",
+        "last_updated_at": "2026-07-22T02:26:31+00:00",
         "last_updated_by": "repository-import"
     },
     "extensions": {
@@ -85,6 +85,34 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:44:17+00:00"
+        },
+        "amf": {
+            "version": "c5f188d",
+            "functions": [
+                "amf_decode",
+                "amf_encode",
+                "amf_join_test",
+                "amf_sb_append",
+                "amf_sb_append_move",
+                "amf_sb_as_string",
+                "amf_sb_echo",
+                "amf_sb_flat",
+                "amf_sb_length",
+                "amf_sb_memusage",
+                "amf_sb_new",
+                "amf_sb_write"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/amfext-0.9.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:05+00:00"
         },
         "amqp": {
             "version": "64fff28",
@@ -499,6 +527,30 @@
             ],
             "generated_at": "2026-07-21T14:44:30+00:00"
         },
+        "apd": {
+            "version": "c5f188d",
+            "functions": [
+                "apd_breakpoint",
+                "apd_continue",
+                "apd_echo",
+                "apd_set_browser_trace",
+                "apd_set_pprof_trace",
+                "apd_set_session_trace_socket",
+                "override_function",
+                "rename_function"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/apd-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:06+00:00"
+        },
         "apm_ext": {
             "version": "2.0.0",
             "functions": [
@@ -908,6 +960,29 @@
             ],
             "generated_at": "2026-07-21T14:45:10+00:00"
         },
+        "bbcode": {
+            "version": "c5f188d",
+            "functions": [
+                "bbcode_add_element",
+                "bbcode_add_smiley",
+                "bbcode_create",
+                "bbcode_destroy",
+                "bbcode_parse",
+                "bbcode_set_arg_parser",
+                "bbcode_set_flags"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/bbcode-1.0.3b1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:08+00:00"
+        },
         "bcmath": {
             "version": "8.2.32",
             "functions": [
@@ -923,6 +998,36 @@
                 "bcsub"
             ],
             "classes": []
+        },
+        "bcompiler": {
+            "version": "c5f188d",
+            "functions": [
+                "bcompiler_load",
+                "bcompiler_load_exe",
+                "bcompiler_parse_class",
+                "bcompiler_read",
+                "bcompiler_set_filename_handler",
+                "bcompiler_write_class",
+                "bcompiler_write_constant",
+                "bcompiler_write_exe_footer",
+                "bcompiler_write_file",
+                "bcompiler_write_footer",
+                "bcompiler_write_function",
+                "bcompiler_write_functions_from_file",
+                "bcompiler_write_header",
+                "bcompiler_write_included_filename"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/bcompiler-1.0.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:10+00:00"
         },
         "beast": {
             "version": "6ee9895",
@@ -1099,6 +1204,30 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:45:28+00:00"
+        },
+        "bloomy": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "BloomFilter": {
+                    "methods": [
+                        "add",
+                        "getinfo",
+                        "has",
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/bloomy-0.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:11+00:00"
         },
         "brotli": {
             "version": "54141d2",
@@ -2601,6 +2730,30 @@
             ],
             "generated_at": "2026-07-21T14:46:02+00:00"
         },
+        "classkit": {
+            "version": "c5f188d",
+            "functions": [
+                "classkit_aggregate_methods",
+                "classkit_doc_comments",
+                "classkit_import",
+                "classkit_method_add",
+                "classkit_method_copy",
+                "classkit_method_redefine",
+                "classkit_method_remove",
+                "classkit_method_rename"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/classkit-0.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:14+00:00"
+        },
         "cld": {
             "version": "7e5098d",
             "functions": [],
@@ -2746,6 +2899,119 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:46:11+00:00"
+        },
+        "clips": {
+            "version": "c5f188d",
+            "functions": [
+                "clips_assert",
+                "clips_batch",
+                "clips_bload",
+                "clips_bsave",
+                "clips_build",
+                "clips_class_abstract",
+                "clips_class_reactive",
+                "clips_class_slots",
+                "clips_class_subclasses",
+                "clips_class_superclasses",
+                "clips_clear",
+                "clips_clear_focus_stack",
+                "clips_create_instance",
+                "clips_defclass_module",
+                "clips_deffacts_module",
+                "clips_deffunction_module",
+                "clips_defgeneric_module",
+                "clips_defglobal_module",
+                "clips_defrule_has_breakpoint",
+                "clips_defrule_module",
+                "clips_deftemplate_module",
+                "clips_dribble_active",
+                "clips_dribble_off",
+                "clips_dribble_on",
+                "clips_eval",
+                "clips_focus",
+                "clips_function_call",
+                "clips_get_agenda_changed",
+                "clips_get_auto_float_dividend",
+                "clips_get_class_defaults_mode",
+                "clips_get_defclass_list",
+                "clips_get_deffacts_list",
+                "clips_get_deffunction_list",
+                "clips_get_defgeneric_list",
+                "clips_get_defglobal_value",
+                "clips_get_defmodule_list",
+                "clips_get_defrule_list",
+                "clips_get_deftemplate_list",
+                "clips_get_dynamic_constraint_checking",
+                "clips_get_fact_duplication",
+                "clips_get_fact_list",
+                "clips_get_fact_list_changed",
+                "clips_get_focus",
+                "clips_get_focus_stack",
+                "clips_get_globals_changed",
+                "clips_get_incremental_reset",
+                "clips_get_instances_changed",
+                "clips_get_instance_list",
+                "clips_get_reset_globals",
+                "clips_get_salience_evaluation",
+                "clips_get_sequence_operator_recognition",
+                "clips_get_static_constraint_checking",
+                "clips_get_strategy",
+                "clips_is_defclass_deletable",
+                "clips_is_deffacts_deletable",
+                "clips_is_deffunction_deletable",
+                "clips_is_defgeneric_deletable",
+                "clips_is_defglobal_deletable",
+                "clips_is_defrule_deletable",
+                "clips_is_deftemplate_deletable",
+                "clips_load",
+                "clips_load_facts",
+                "clips_load_facts_from_string",
+                "clips_make_instance",
+                "clips_pop_focus",
+                "clips_refresh",
+                "clips_refresh_agenda",
+                "clips_remove_break",
+                "clips_reorder_agenda",
+                "clips_reset",
+                "clips_run",
+                "clips_save",
+                "clips_save_facts",
+                "clips_set_agenda_changed",
+                "clips_set_auto_float_dividend",
+                "clips_set_break",
+                "clips_set_class_defaults_mode",
+                "clips_set_current_module",
+                "clips_set_defglobal_value",
+                "clips_set_dynamic_constraint_checking",
+                "clips_set_fact_duplication",
+                "clips_set_fact_list_changed",
+                "clips_set_incremental_reset",
+                "clips_set_instances_changed",
+                "clips_set_salience_evaluation",
+                "clips_set_sequence_operator_recognition",
+                "clips_set_static_constraint_checking",
+                "clips_set_strategy",
+                "clips_subclass",
+                "clips_superclass",
+                "clips_undefclass",
+                "clips_undeffacts",
+                "clips_undeffunction",
+                "clips_undefgeneric",
+                "clips_undefglobal",
+                "clips_undefrule",
+                "clips_undeftemplate"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/clips-0.5.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:17+00:00"
         },
         "cmark": {
             "version": "c71ebe2",
@@ -3201,6 +3467,26 @@
             ],
             "generated_at": "2026-07-21T14:46:34+00:00"
         },
+        "crack": {
+            "version": "c5f188d",
+            "functions": [
+                "crack_check",
+                "crack_closedict",
+                "crack_getlastmessage",
+                "crack_opendict"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/crack-0.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:18+00:00"
+        },
         "crc_fast": {
             "version": "a4c5a88",
             "functions": [
@@ -3334,6 +3620,117 @@
             ],
             "classes": []
         },
+        "cubrid": {
+            "version": "c5f188d",
+            "functions": [
+                "cubrid_affected_rows",
+                "cubrid_batch_execute",
+                "cubrid_bind",
+                "cubrid_client_encoding",
+                "cubrid_close",
+                "cubrid_close_prepare",
+                "cubrid_close_request",
+                "cubrid_column_names",
+                "cubrid_column_types",
+                "cubrid_col_get",
+                "cubrid_col_size",
+                "cubrid_commit",
+                "cubrid_connect",
+                "cubrid_connect_with_url",
+                "cubrid_current_oid",
+                "cubrid_data_seek",
+                "cubrid_db_name",
+                "cubrid_disconnect",
+                "cubrid_drop",
+                "cubrid_errno",
+                "cubrid_error",
+                "cubrid_error_code",
+                "cubrid_error_code_facility",
+                "cubrid_error_msg",
+                "cubrid_execute",
+                "cubrid_fetch",
+                "cubrid_fetch_array",
+                "cubrid_fetch_assoc",
+                "cubrid_fetch_field",
+                "cubrid_fetch_lengths",
+                "cubrid_fetch_object",
+                "cubrid_fetch_row",
+                "cubrid_field_flags",
+                "cubrid_field_len",
+                "cubrid_field_name",
+                "cubrid_field_seek",
+                "cubrid_field_table",
+                "cubrid_field_type",
+                "cubrid_free_result",
+                "cubrid_get",
+                "cubrid_get_autocommit",
+                "cubrid_get_charset",
+                "cubrid_get_class_name",
+                "cubrid_get_client_info",
+                "cubrid_get_db_parameter",
+                "cubrid_get_query_timeout",
+                "cubrid_get_server_info",
+                "cubrid_insert_id",
+                "cubrid_is_instance",
+                "cubrid_list_dbs",
+                "cubrid_lob2_bind",
+                "cubrid_lob2_close",
+                "cubrid_lob2_export",
+                "cubrid_lob2_import",
+                "cubrid_lob2_new",
+                "cubrid_lob2_read",
+                "cubrid_lob2_seek",
+                "cubrid_lob2_seek64",
+                "cubrid_lob2_size",
+                "cubrid_lob2_size64",
+                "cubrid_lob2_tell",
+                "cubrid_lob2_tell64",
+                "cubrid_lob2_write",
+                "cubrid_lob_close",
+                "cubrid_lob_export",
+                "cubrid_lob_get",
+                "cubrid_lob_send",
+                "cubrid_lob_size",
+                "cubrid_lock_read",
+                "cubrid_lock_write",
+                "cubrid_move_cursor",
+                "cubrid_next_result",
+                "cubrid_num_cols",
+                "cubrid_num_fields",
+                "cubrid_num_rows",
+                "cubrid_pconnect",
+                "cubrid_pconnect_with_url",
+                "cubrid_ping",
+                "cubrid_prepare",
+                "cubrid_put",
+                "cubrid_query",
+                "cubrid_real_escape_string",
+                "cubrid_result",
+                "cubrid_rollback",
+                "cubrid_schema",
+                "cubrid_seq_drop",
+                "cubrid_seq_insert",
+                "cubrid_seq_put",
+                "cubrid_set_add",
+                "cubrid_set_autocommit",
+                "cubrid_set_db_parameter",
+                "cubrid_set_drop",
+                "cubrid_set_query_timeout",
+                "cubrid_unbuffered_query",
+                "cubrid_version"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/CUBRID-10.1.0.0002.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:23+00:00"
+        },
         "curl": {
             "version": "8.2.32",
             "functions": [
@@ -3398,30 +3795,102 @@
                 }
             }
         },
+        "cvsclient": {
+            "version": "c5f188d",
+            "functions": [
+                "cvsclient_connect",
+                "cvsclient_log",
+                "cvsclient_login",
+                "cvsclient_retrieve"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/cvsclient-0.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:24+00:00"
+        },
         "date": {
-            "version": "8.2.32",
+            "version": "c5f188d",
             "functions": [
                 "checkdate",
                 "date",
                 "date_add",
+                "date_add_days",
+                "date_add_months",
+                "date_add_weeks",
+                "date_add_years",
+                "date_clamp",
+                "date_compare",
                 "date_create",
                 "date_create_from_format",
                 "date_create_immutable",
                 "date_create_immutable_from_format",
                 "date_date_set",
+                "date_days_between",
                 "date_default_timezone_get",
                 "date_default_timezone_set",
                 "date_diff",
                 "date_format",
+                "date_free",
+                "date_get_array",
+                "date_get_day",
+                "date_get_days_in_month",
+                "date_get_day_of_year",
+                "date_get_easter",
+                "date_get_first_dow",
+                "date_get_isoweek_of_year",
+                "date_get_julian",
+                "date_get_last_dow",
                 "date_get_last_errors",
+                "date_get_month",
+                "date_get_to_last_month_day",
+                "date_get_to_next_weekday",
+                "date_get_to_prev_week_day",
+                "date_get_to_week",
+                "date_get_to_weekday",
+                "date_get_to_weekday_in_same_week",
+                "date_get_weekday",
+                "date_get_weeks_of_year",
+                "date_get_week_of_year",
+                "date_get_year",
                 "date_interval_create_from_date_string",
                 "date_interval_format",
                 "date_isodate_set",
+                "date_is_leap_year",
                 "date_modify",
+                "date_new",
+                "date_new_dmy",
+                "date_new_julian",
+                "date_new_now",
                 "date_offset_get",
+                "date_order",
                 "date_parse",
                 "date_parse_from_format",
+                "date_set_day",
+                "date_set_dmy",
+                "date_set_first_dow",
+                "date_set_julian",
+                "date_set_last_dow",
+                "date_set_month",
+                "date_set_to_last_month_day",
+                "date_set_to_next_weekday",
+                "date_set_to_prev_week_day",
+                "date_set_to_week",
+                "date_set_to_weekday",
+                "date_set_to_weekday_in_same_week",
+                "date_set_year",
+                "date_strftime",
                 "date_sub",
+                "date_sub_days",
+                "date_sub_months",
+                "date_sub_weeks",
+                "date_sub_years",
                 "date_sunrise",
                 "date_sunset",
                 "date_sun_info",
@@ -3430,6 +3899,9 @@
                 "date_timezone_get",
                 "date_timezone_set",
                 "date_time_set",
+                "date_valid",
+                "date_valid_dmy",
+                "date_valid_julian",
                 "getdate",
                 "gmdate",
                 "gmmktime",
@@ -3451,6 +3923,9 @@
                 "timezone_version_get"
             ],
             "classes": {
+                "date": {
+                    "methods": []
+                },
                 "DateInterval": {
                     "methods": [
                         "createfromdatestring",
@@ -3555,7 +4030,17 @@
                         "__wakeup"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/date_time-0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:26+00:00"
         },
         "dbase": {
             "version": "09fe623",
@@ -3584,6 +4069,64 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:48:02+00:00"
+        },
+        "dbdo": {
+            "version": "c5f188d",
+            "functions": [
+                "__dbdocall"
+            ],
+            "classes": {
+                "dbdo": {
+                    "methods": [
+                        "assignfrom",
+                        "config",
+                        "count",
+                        "debuglevel",
+                        "delete",
+                        "factory",
+                        "fetch",
+                        "fetchall",
+                        "get",
+                        "groupby",
+                        "having",
+                        "info",
+                        "insert",
+                        "keys",
+                        "limit",
+                        "orderby",
+                        "query",
+                        "quoted",
+                        "reproduce",
+                        "schema",
+                        "selectadd",
+                        "sequencekey",
+                        "toarray",
+                        "update",
+                        "valueget",
+                        "valueset",
+                        "whereadd",
+                        "__call",
+                        "__construct",
+                        "__sleep"
+                    ]
+                },
+                "DBDO": {
+                    "methods": []
+                },
+                "DBDO_Exception": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/DBDO-0.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:27+00:00"
         },
         "dbus": {
             "version": "0.4.1",
@@ -3669,6 +4212,30 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:48:04+00:00"
+        },
+        "dbx": {
+            "version": "c5f188d",
+            "functions": [
+                "dbx_close",
+                "dbx_compare",
+                "dbx_connect",
+                "dbx_error",
+                "dbx_escape_string",
+                "dbx_fetch_row",
+                "dbx_query",
+                "dbx_sort"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/dbx-1.1.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:29+00:00"
         },
         "decimal": {
             "version": "8a682cb",
@@ -3806,6 +4373,24 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:56:28+00:00"
+        },
+        "docblock": {
+            "version": "c5f188d",
+            "functions": [
+                "docblock_tokenize",
+                "docblock_token_name"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/docblock-0.2.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:30+00:00"
         },
         "dom": {
             "version": "20031129",
@@ -4041,6 +4626,203 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:48:17+00:00"
+        },
+        "doublemetaphone": {
+            "version": "c5f188d",
+            "functions": [
+                "double_metaphone"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/doublemetaphone-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:32+00:00"
+        },
+        "drizzle": {
+            "version": "c5f188d",
+            "functions": [
+                "drizzle_add_options",
+                "drizzle_clone",
+                "drizzle_column_buffer",
+                "drizzle_column_catalog",
+                "drizzle_column_charset",
+                "drizzle_column_create",
+                "drizzle_column_current",
+                "drizzle_column_db",
+                "drizzle_column_decimals",
+                "drizzle_column_default_value",
+                "drizzle_column_drizzle_result",
+                "drizzle_column_flags",
+                "drizzle_column_free",
+                "drizzle_column_index",
+                "drizzle_column_max_size",
+                "drizzle_column_name",
+                "drizzle_column_next",
+                "drizzle_column_orig_name",
+                "drizzle_column_orig_table",
+                "drizzle_column_prev",
+                "drizzle_column_read",
+                "drizzle_column_return_code",
+                "drizzle_column_seek",
+                "drizzle_column_size",
+                "drizzle_column_skip",
+                "drizzle_column_table",
+                "drizzle_column_type",
+                "drizzle_column_type_drizzle",
+                "drizzle_con_add_options",
+                "drizzle_con_add_tcp",
+                "drizzle_con_add_uds",
+                "drizzle_con_capabilities",
+                "drizzle_con_charset",
+                "drizzle_con_clone",
+                "drizzle_con_close",
+                "drizzle_con_command_write",
+                "drizzle_con_connect",
+                "drizzle_con_context",
+                "drizzle_con_create",
+                "drizzle_con_db",
+                "drizzle_con_drizzle",
+                "drizzle_con_errno",
+                "drizzle_con_error",
+                "drizzle_con_error_code",
+                "drizzle_con_fd",
+                "drizzle_con_free",
+                "drizzle_con_host",
+                "drizzle_con_max_packet_size",
+                "drizzle_con_options",
+                "drizzle_con_password",
+                "drizzle_con_port",
+                "drizzle_con_protocol_version",
+                "drizzle_con_ready",
+                "drizzle_con_remove_options",
+                "drizzle_con_return_code",
+                "drizzle_con_scramble",
+                "drizzle_con_server_version",
+                "drizzle_con_server_version_number",
+                "drizzle_con_set_auth",
+                "drizzle_con_set_context",
+                "drizzle_con_set_db",
+                "drizzle_con_set_fd",
+                "drizzle_con_set_options",
+                "drizzle_con_set_tcp",
+                "drizzle_con_set_uds",
+                "drizzle_con_sqlstate",
+                "drizzle_con_status",
+                "drizzle_con_thread_id",
+                "drizzle_con_uds",
+                "drizzle_con_user",
+                "drizzle_con_wait",
+                "drizzle_create",
+                "drizzle_errno",
+                "drizzle_error",
+                "drizzle_error_code",
+                "drizzle_escape_string",
+                "drizzle_field_buffer",
+                "drizzle_field_read",
+                "drizzle_free",
+                "drizzle_handshake_client_write",
+                "drizzle_handshake_server_read",
+                "drizzle_hex_string",
+                "drizzle_options",
+                "drizzle_ping",
+                "drizzle_query",
+                "drizzle_query_add",
+                "drizzle_query_con",
+                "drizzle_query_context",
+                "drizzle_query_create",
+                "drizzle_query_free",
+                "drizzle_query_inc",
+                "drizzle_query_options",
+                "drizzle_query_result",
+                "drizzle_query_return_code",
+                "drizzle_query_run",
+                "drizzle_query_run_all",
+                "drizzle_query_set_con",
+                "drizzle_query_set_context",
+                "drizzle_query_set_options",
+                "drizzle_query_set_string",
+                "drizzle_query_string",
+                "drizzle_quit",
+                "drizzle_remove_options",
+                "drizzle_result_affected_rows",
+                "drizzle_result_buffer",
+                "drizzle_result_clone",
+                "drizzle_result_column_count",
+                "drizzle_result_create",
+                "drizzle_result_drizzle_con",
+                "drizzle_result_eof",
+                "drizzle_result_error",
+                "drizzle_result_error_code",
+                "drizzle_result_free",
+                "drizzle_result_info",
+                "drizzle_result_insert_id",
+                "drizzle_result_read",
+                "drizzle_result_return_code",
+                "drizzle_result_row_count",
+                "drizzle_result_row_size",
+                "drizzle_result_sqlstate",
+                "drizzle_result_warning_count",
+                "drizzle_return_code",
+                "drizzle_row_buffer",
+                "drizzle_row_current",
+                "drizzle_row_field_sizes",
+                "drizzle_row_index",
+                "drizzle_row_next",
+                "drizzle_row_prev",
+                "drizzle_row_read",
+                "drizzle_row_seek",
+                "drizzle_select_db",
+                "drizzle_set_options",
+                "drizzle_shutdown",
+                "drizzle_sqlstate",
+                "drizzle_version"
+            ],
+            "classes": {
+                "Drizzle": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "DrizzleColumn": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "DrizzleCon": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "DrizzleException": {
+                    "methods": []
+                },
+                "DrizzleQuery": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "DrizzleResult": {
+                    "methods": [
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/drizzle-0.4.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:33+00:00"
         },
         "druid": {
             "version": "d2fa899",
@@ -4423,6 +5205,43 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:48:31+00:00"
+        },
+        "enchant": {
+            "version": "c5f188d",
+            "functions": [
+                "enchant_broker_describe",
+                "enchant_broker_dict_exists",
+                "enchant_broker_free",
+                "enchant_broker_free_dict",
+                "enchant_broker_get_dict_path",
+                "enchant_broker_get_error",
+                "enchant_broker_init",
+                "enchant_broker_list_dicts",
+                "enchant_broker_request_dict",
+                "enchant_broker_request_pwl_dict",
+                "enchant_broker_set_dict_path",
+                "enchant_broker_set_ordering",
+                "enchant_dict_add_to_personal",
+                "enchant_dict_add_to_session",
+                "enchant_dict_check",
+                "enchant_dict_describe",
+                "enchant_dict_get_error",
+                "enchant_dict_is_in_session",
+                "enchant_dict_quick_check",
+                "enchant_dict_store_replacement",
+                "enchant_dict_suggest"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/enchant-1.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:36+00:00"
         },
         "ev": {
             "version": "1.2.3",
@@ -13155,6 +13974,33 @@
             ],
             "generated_at": "2026-07-21T15:09:54+00:00"
         },
+        "fam": {
+            "version": "c5f188d",
+            "functions": [
+                "fam_cancel_monitor",
+                "fam_close",
+                "fam_monitor_collection",
+                "fam_monitor_directory",
+                "fam_monitor_file",
+                "fam_next_event",
+                "fam_next_event_timeout",
+                "fam_open",
+                "fam_pending",
+                "fam_resume_monitor",
+                "fam_suspend_monitor"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/fam-5.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:37+00:00"
+        },
         "fann": {
             "version": "1.2.0",
             "functions": [
@@ -14437,8 +15283,50 @@
             ],
             "generated_at": "2026-07-21T14:49:22+00:00"
         },
+        "fileinfo": {
+            "version": "c5f188d",
+            "functions": [
+                "finfo_buffer",
+                "finfo_close",
+                "finfo_file",
+                "finfo_open",
+                "finfo_set_flags"
+            ],
+            "classes": {
+                "buffer": {
+                    "methods": [
+                        "finfo_buffer"
+                    ]
+                },
+                "file": {
+                    "methods": [
+                        "finfo_file"
+                    ]
+                },
+                "finfo": {
+                    "methods": [
+                        "finfo_open"
+                    ]
+                },
+                "set_flags": {
+                    "methods": [
+                        "finfo_set_flags"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/Fileinfo-1.0.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:38+00:00"
+        },
         "filter": {
-            "version": "8.2.32",
+            "version": "c5f188d",
             "functions": [
                 "filter_has_var",
                 "filter_id",
@@ -14448,7 +15336,17 @@
                 "filter_var",
                 "filter_var_array"
             ],
-            "classes": []
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/filter-0.11.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:40+00:00"
         },
         "firebird": {
             "version": "v13.0.1-rc.1",
@@ -14743,6 +15641,183 @@
             ],
             "generated_at": "2026-07-21T14:49:29+00:00"
         },
+        "framegrab": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "framegrabdevice": {
+                    "methods": [
+                        "grab",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "FrameGrabDevice": {
+                    "methods": []
+                },
+                "FrameGrabDeviceException": {
+                    "methods": []
+                },
+                "framegrabimage": {
+                    "methods": [
+                        "tostringaspng",
+                        "writeaspng",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "FrameGrabImage": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/framegrab-0.1.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:41+00:00"
+        },
+        "freeimage": {
+            "version": "c5f188d",
+            "functions": [
+                "appendpage",
+                "brightness",
+                "clone",
+                "closemultibitmap",
+                "colorquantize",
+                "composite",
+                "contrast",
+                "convertto8bits",
+                "convertto16bits555",
+                "convertto16bits565",
+                "convertto24bits",
+                "convertto32bits",
+                "copy",
+                "deletepage",
+                "dither",
+                "fifsupportsreading",
+                "fifsupportswriting",
+                "fliphorizontal",
+                "flipvertical",
+                "free",
+                "freeimage",
+                "freeimage_appendpage",
+                "freeimage_brightness",
+                "freeimage_clone",
+                "freeimage_closemultibitmap",
+                "freeimage_colorquantize",
+                "freeimage_composite",
+                "freeimage_contrast",
+                "freeimage_convertto8bits",
+                "freeimage_convertto16bits555",
+                "freeimage_convertto16bits565",
+                "freeimage_convertto24bits",
+                "freeimage_convertto32bits",
+                "freeimage_copy",
+                "freeimage_deletepage",
+                "freeimage_dither",
+                "freeimage_fifsupportsreading",
+                "freeimage_fifsupportswriting",
+                "freeimage_fliphorizontal",
+                "freeimage_flipvertical",
+                "freeimage_free",
+                "freeimage_gamma",
+                "freeimage_getbpp",
+                "freeimage_getcolorsused",
+                "freeimage_getcopyrightmessage",
+                "freeimage_getdibsize",
+                "freeimage_getfifcount",
+                "freeimage_getfifdescription",
+                "freeimage_getfifextensionlist",
+                "freeimage_getfiffromfilename",
+                "freeimage_getfiffromformat",
+                "freeimage_getfiffrommime",
+                "freeimage_getfifregexpr",
+                "freeimage_getfiletype",
+                "freeimage_getformatfromfif",
+                "freeimage_getheight",
+                "freeimage_getimagetype",
+                "freeimage_getlasterror",
+                "freeimage_getline",
+                "freeimage_getlockedpagenumbers",
+                "freeimage_getpagecount",
+                "freeimage_getpitch",
+                "freeimage_getversion",
+                "freeimage_getwidth",
+                "freeimage_insertpage",
+                "freeimage_invert",
+                "freeimage_ispluginenabled",
+                "freeimage_load",
+                "freeimage_lockpage",
+                "freeimage_movepage",
+                "freeimage_openmultibitmap",
+                "freeimage_paste",
+                "freeimage_rescale",
+                "freeimage_rotate",
+                "freeimage_rotateex",
+                "freeimage_save",
+                "freeimage_setpluginenabled",
+                "freeimage_threshold",
+                "freeimage_unlockpage",
+                "gamma",
+                "getbpp",
+                "getcolorsused",
+                "getcopyrightmessage",
+                "getdibsize",
+                "getfifcount",
+                "getfifdescription",
+                "getfifextensionlist",
+                "getfiffromfilename",
+                "getfiffromformat",
+                "getfiffrommime",
+                "getfifregexpr",
+                "getfiletype",
+                "getformatfromfif",
+                "getheight",
+                "getimagetype",
+                "getlasterror",
+                "getline",
+                "getlockedpagenumbers",
+                "getpagecount",
+                "getpitch",
+                "getversion",
+                "getwidth",
+                "insertpage",
+                "invert",
+                "ispluginenabled",
+                "load",
+                "lockpage",
+                "movepage",
+                "openmultibitmap",
+                "parse",
+                "rescale",
+                "rotate",
+                "rotateex",
+                "save",
+                "setpluginenabled",
+                "threshold",
+                "unlockpage"
+            ],
+            "classes": {
+                "freeimage": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/FreeImage-0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:43+00:00"
+        },
         "ftdi": {
             "version": "v0.5.0",
             "functions": [],
@@ -14855,6 +15930,45 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:49:34+00:00"
+        },
+        "fuse": {
+            "version": "c5f188d",
+            "functions": [
+                "fuse_main"
+            ],
+            "classes": {
+                "FuseFileInfo": {
+                    "methods": []
+                },
+                "FuseOperations": {
+                    "methods": []
+                },
+                "FuseStat": {
+                    "methods": []
+                },
+                "FuseWrapper": {
+                    "methods": [
+                        "fsgetattr",
+                        "fsopen",
+                        "fsread",
+                        "fsreaddir",
+                        "fsreadlink",
+                        "init",
+                        "notimpl",
+                        "printversion"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/fuse-0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:45+00:00"
         },
         "gearman": {
             "version": "a1b9481",
@@ -15084,6 +16198,36 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:49:43+00:00"
+        },
+        "gender": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "Gender": {
+                    "methods": [
+                        "connect",
+                        "country",
+                        "get",
+                        "isnick",
+                        "similarnames",
+                        "trace",
+                        "__construct"
+                    ]
+                },
+                "Gender\\Gender": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/gender-1.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:49+00:00"
         },
         "geoip": {
             "version": "e24c5e5",
@@ -17316,6 +18460,23 @@
             ],
             "generated_at": "2026-07-21T14:49:56+00:00"
         },
+        "gopher": {
+            "version": "c5f188d",
+            "functions": [
+                "gopher_parsedir"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/Net_Gopher-1.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:23+00:00"
+        },
         "gpio": {
             "version": "ee38f5b",
             "functions": [],
@@ -17547,6 +18708,61 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:50:07+00:00"
+        },
+        "gupnp": {
+            "version": "c5f188d",
+            "functions": [
+                "gupnp_context_get_host_ip",
+                "gupnp_context_get_port",
+                "gupnp_context_get_subscription_timeout",
+                "gupnp_context_host_path",
+                "gupnp_context_new",
+                "gupnp_context_set_subscription_timeout",
+                "gupnp_context_timeout_add",
+                "gupnp_context_unhost_path",
+                "gupnp_control_point_browse_start",
+                "gupnp_control_point_browse_stop",
+                "gupnp_control_point_callback_set",
+                "gupnp_control_point_new",
+                "gupnp_device_action_callback_set",
+                "gupnp_device_info_get",
+                "gupnp_device_info_get_service",
+                "gupnp_root_device_get_available",
+                "gupnp_root_device_get_relative_location",
+                "gupnp_root_device_new",
+                "gupnp_root_device_set_available",
+                "gupnp_root_device_start",
+                "gupnp_root_device_stop",
+                "gupnp_service_action_get",
+                "gupnp_service_action_return",
+                "gupnp_service_action_return_error",
+                "gupnp_service_action_set",
+                "gupnp_service_freeze_notify",
+                "gupnp_service_info_get",
+                "gupnp_service_info_get_introspection",
+                "gupnp_service_introspection_get_state_variable",
+                "gupnp_service_notify",
+                "gupnp_service_proxy_action_get",
+                "gupnp_service_proxy_action_set",
+                "gupnp_service_proxy_add_notify",
+                "gupnp_service_proxy_callback_set",
+                "gupnp_service_proxy_get_subscribed",
+                "gupnp_service_proxy_remove_notify",
+                "gupnp_service_proxy_send_action",
+                "gupnp_service_proxy_set_subscribed",
+                "gupnp_service_thaw_notify"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/gupnp-1.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:50+00:00"
         },
         "handlebars": {
             "version": "4d2421f",
@@ -17902,6 +19118,38 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:50:17+00:00"
+        },
+        "hidef": {
+            "version": "c5f188d",
+            "functions": [
+                "hidef_fetch",
+                "hidef_wrap"
+            ],
+            "classes": {
+                "FrozenArray": {
+                    "methods": [
+                        "count",
+                        "func",
+                        "offsetexists",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "thaw",
+                        "__construct",
+                        "__tostring"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/hidef-0.1.13.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:52+00:00"
         },
         "highlighter": {
             "version": "0675bbd",
@@ -18462,6 +19710,31 @@
             ],
             "classes": []
         },
+        "id3": {
+            "version": "c5f188d",
+            "functions": [
+                "id3_get_frame_long_name",
+                "id3_get_frame_short_name",
+                "id3_get_genre_id",
+                "id3_get_genre_list",
+                "id3_get_genre_name",
+                "id3_get_tag",
+                "id3_get_version",
+                "id3_remove_tag",
+                "id3_set_tag"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/id3-0.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:55+00:00"
+        },
         "identifier": {
             "version": "v0.4.0",
             "functions": [],
@@ -18689,6 +19962,25 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:51:02+00:00"
+        },
+        "idn": {
+            "version": "c5f188d",
+            "functions": [
+                "idn_strerror",
+                "idn_to_ascii",
+                "idn_to_utf8"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/idn-0.2.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:56+00:00"
         },
         "igbinary": {
             "version": "f708452",
@@ -19484,6 +20776,145 @@
             ],
             "generated_at": "2026-07-21T14:51:15+00:00"
         },
+        "ims_connect": {
+            "version": "c5f188d",
+            "functions": [
+                "ims_connect",
+                "ims_decode",
+                "ims_encode",
+                "ims_execute",
+                "ims_exec_log",
+                "ims_print_hexa",
+                "ims_unwrap_message",
+                "ims_wrap_message"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/IMS-0.1.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:58+00:00"
+        },
+        "inclued": {
+            "version": "c5f188d",
+            "functions": [
+                "inclued_get_data"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/inclued-0.1.3.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:24:59+00:00"
+        },
+        "ingres": {
+            "version": "c5f188d",
+            "functions": [
+                "ingres2_autocommit",
+                "ingres2_autocommit_state",
+                "ingres2_charset",
+                "ingres2_close",
+                "ingres2_commit",
+                "ingres2_connect",
+                "ingres2_conn_errno",
+                "ingres2_conn_error",
+                "ingres2_conn_errsqlstate",
+                "ingres2_cursor",
+                "ingres2_data_seek",
+                "ingres2_errno",
+                "ingres2_error",
+                "ingres2_errsqlstate",
+                "ingres2_escape_string",
+                "ingres2_execute",
+                "ingres2_fetch_array",
+                "ingres2_fetch_assoc",
+                "ingres2_fetch_object",
+                "ingres2_fetch_proc_return",
+                "ingres2_fetch_row",
+                "ingres2_field_length",
+                "ingres2_field_name",
+                "ingres2_field_nullable",
+                "ingres2_field_precision",
+                "ingres2_field_scale",
+                "ingres2_field_type",
+                "ingres2_free_result",
+                "ingres2_next_error",
+                "ingres2_num_fields",
+                "ingres2_num_rows",
+                "ingres2_pconnect",
+                "ingres2_prepare",
+                "ingres2_query",
+                "ingres2_result_seek",
+                "ingres2_rollback",
+                "ingres2_set_environment",
+                "ingres2_stmt_errno",
+                "ingres2_stmt_error",
+                "ingres2_stmt_errsqlstate",
+                "ingres2_unbuffered_query",
+                "ingres_autocommit",
+                "ingres_autocommit_state",
+                "ingres_charset",
+                "ingres_close",
+                "ingres_commit",
+                "ingres_connect",
+                "ingres_conn_errno",
+                "ingres_conn_error",
+                "ingres_conn_errsqlstate",
+                "ingres_cursor",
+                "ingres_data_seek",
+                "ingres_errno",
+                "ingres_error",
+                "ingres_errsqlstate",
+                "ingres_escape_string",
+                "ingres_execute",
+                "ingres_fetch_array",
+                "ingres_fetch_assoc",
+                "ingres_fetch_object",
+                "ingres_fetch_proc_return",
+                "ingres_fetch_row",
+                "ingres_field_length",
+                "ingres_field_name",
+                "ingres_field_nullable",
+                "ingres_field_precision",
+                "ingres_field_scale",
+                "ingres_field_type",
+                "ingres_free_result",
+                "ingres_next_error",
+                "ingres_num_fields",
+                "ingres_num_rows",
+                "ingres_pconnect",
+                "ingres_prepare",
+                "ingres_query",
+                "ingres_result_seek",
+                "ingres_rollback",
+                "ingres_set_environment",
+                "ingres_stmt_errno",
+                "ingres_stmt_error",
+                "ingres_stmt_errsqlstate",
+                "ingres_unbuffered_query"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/ingres-2.2.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:01+00:00"
+        },
         "inotify": {
             "version": "b115814",
             "functions": [
@@ -19504,6 +20935,23 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:51:21+00:00"
+        },
+        "intercept": {
+            "version": "c5f188d",
+            "functions": [
+                "intercept_add"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/intercept-0.4.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:02+00:00"
         },
         "intl": {
             "version": "8869e84",
@@ -20062,7 +21510,7 @@
             "generated_at": "2026-07-21T14:51:40+00:00"
         },
         "json": {
-            "version": "8.2.32",
+            "version": "c5f188d",
             "functions": [
                 "json_decode",
                 "json_encode",
@@ -20078,7 +21526,17 @@
                         "jsonserialize"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/json-1.2.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:03+00:00"
         },
         "jsonc": {
             "version": "1.3.10",
@@ -21923,6 +23381,146 @@
             ],
             "generated_at": "2026-07-21T14:52:47+00:00"
         },
+        "ktaglib": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "KTaglib_ID3v1_Tag": {
+                    "methods": []
+                },
+                "KTaglib_ID3v2_AttachedPictureFrame": {
+                    "methods": [
+                        "getdescription",
+                        "getmimetype",
+                        "gettype",
+                        "savepicture",
+                        "setmimetype",
+                        "setpicture",
+                        "settype",
+                        "__construct"
+                    ]
+                },
+                "KTaglib_ID3v2_CommentsFrame": {
+                    "methods": [
+                        "getdescription",
+                        "getlanguage",
+                        "gettext",
+                        "setdescription",
+                        "setlanguage",
+                        "settext",
+                        "__construct"
+                    ]
+                },
+                "KTaglib_ID3v2_Frame": {
+                    "methods": [
+                        "getsize",
+                        "__tostring"
+                    ]
+                },
+                "KTaglib_ID3v2_Tag": {
+                    "methods": [
+                        "addframe",
+                        "getframelist"
+                    ]
+                },
+                "KTaglib_MPEG_AudioProperties": {
+                    "methods": [
+                        "getbitrate",
+                        "getchannels",
+                        "getlayer",
+                        "getlength",
+                        "getsamplerate",
+                        "getversion",
+                        "isoriginal",
+                        "isprotectionenabled"
+                    ]
+                },
+                "KTaglib_MPEG_File": {
+                    "methods": [
+                        "getaudioproperties",
+                        "getid3v1tag",
+                        "getid3v2tag",
+                        "save",
+                        "__construct"
+                    ]
+                },
+                "KTaglib_MPEG_Header": {
+                    "methods": []
+                },
+                "KTaglib_Ogg_Tag": {
+                    "methods": [
+                        "addfield",
+                        "contains",
+                        "fieldcount",
+                        "getalbum",
+                        "getartist",
+                        "getcomment",
+                        "getfield",
+                        "getgenre",
+                        "gettaglist",
+                        "gettitle",
+                        "gettrack",
+                        "getvendorid",
+                        "getyear",
+                        "isempty",
+                        "removefield",
+                        "setalbum",
+                        "setartist",
+                        "setcomment",
+                        "setgenre",
+                        "settitle",
+                        "settrack",
+                        "setyear"
+                    ]
+                },
+                "KTaglib_Ogg_Vorbis_AudioProperties": {
+                    "methods": [
+                        "getbitrate",
+                        "getchannels",
+                        "getlength",
+                        "getsamplerate"
+                    ]
+                },
+                "KTaglib_Ogg_Vorbis_File": {
+                    "methods": [
+                        "getaudioproperties",
+                        "gettag",
+                        "save",
+                        "__construct"
+                    ]
+                },
+                "KTaglib_Tag": {
+                    "methods": [
+                        "getalbum",
+                        "getartist",
+                        "getcomment",
+                        "getgenre",
+                        "gettitle",
+                        "gettrack",
+                        "getyear",
+                        "isempty",
+                        "setalbum",
+                        "setartist",
+                        "setcomment",
+                        "setgenre",
+                        "settitle",
+                        "settrack",
+                        "setyear",
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/KTaglib-0.2.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:05+00:00"
+        },
         "lapack": {
             "version": "76207e7",
             "functions": [],
@@ -22363,6 +23961,187 @@
             ],
             "generated_at": "2026-07-21T14:56:26+00:00"
         },
+        "maxdb": {
+            "version": "c5f188d",
+            "functions": [
+                "attr_get",
+                "attr_set",
+                "autocommit",
+                "bind_param",
+                "bind_result",
+                "change_user",
+                "character_set_name",
+                "client_encoding",
+                "close",
+                "commit",
+                "connect",
+                "data_seek",
+                "debug",
+                "disable_reads_from_master",
+                "disable_rpl_parse",
+                "dump_debug_info",
+                "enable_reads_from_master",
+                "enable_rpl_parse",
+                "escape_string",
+                "execute",
+                "fetch",
+                "fetch_array",
+                "fetch_assoc",
+                "fetch_field",
+                "fetch_fields",
+                "fetch_field_direct",
+                "fetch_object",
+                "fetch_row",
+                "field_count",
+                "field_seek",
+                "free",
+                "free_result",
+                "get_client_info",
+                "get_server_info",
+                "init",
+                "kill",
+                "master_query",
+                "maxdb",
+                "maxdb_affected_rows",
+                "maxdb_autocommit",
+                "maxdb_bind_param",
+                "maxdb_bind_result",
+                "maxdb_change_user",
+                "maxdb_character_set_name",
+                "maxdb_client_encoding",
+                "maxdb_close",
+                "maxdb_close_long_data",
+                "maxdb_commit",
+                "maxdb_connect",
+                "maxdb_connect_errno",
+                "maxdb_connect_error",
+                "maxdb_data_seek",
+                "maxdb_debug",
+                "maxdb_disable_reads_from_master",
+                "maxdb_disable_rpl_parse",
+                "maxdb_dump_debug_info",
+                "maxdb_embedded_connect",
+                "maxdb_enable_reads_from_master",
+                "maxdb_enable_rpl_parse",
+                "maxdb_errno",
+                "maxdb_error",
+                "maxdb_escape_string",
+                "maxdb_execute",
+                "maxdb_fetch",
+                "maxdb_fetch_array",
+                "maxdb_fetch_assoc",
+                "maxdb_fetch_field",
+                "maxdb_fetch_fields",
+                "maxdb_fetch_field_direct",
+                "maxdb_fetch_lengths",
+                "maxdb_fetch_object",
+                "maxdb_fetch_row",
+                "maxdb_field_count",
+                "maxdb_field_seek",
+                "maxdb_field_tell",
+                "maxdb_free_result",
+                "maxdb_get_client_info",
+                "maxdb_get_client_version",
+                "maxdb_get_host_info",
+                "maxdb_get_metadata",
+                "maxdb_get_proto_info",
+                "maxdb_get_server_info",
+                "maxdb_get_server_version",
+                "maxdb_info",
+                "maxdb_init",
+                "maxdb_insert_id",
+                "maxdb_kill",
+                "maxdb_master_query",
+                "maxdb_more_results",
+                "maxdb_multi_query",
+                "maxdb_next_result",
+                "maxdb_num_fields",
+                "maxdb_num_rows",
+                "maxdb_options",
+                "maxdb_param_count",
+                "maxdb_ping",
+                "maxdb_prepare",
+                "maxdb_query",
+                "maxdb_real_connect",
+                "maxdb_real_escape_string",
+                "maxdb_real_query",
+                "maxdb_report",
+                "maxdb_rollback",
+                "maxdb_rpl_parse_enabled",
+                "maxdb_rpl_probe",
+                "maxdb_rpl_query_type",
+                "maxdb_select_db",
+                "maxdb_send_long_data",
+                "maxdb_send_query",
+                "maxdb_server_end",
+                "maxdb_server_init",
+                "maxdb_set_opt",
+                "maxdb_sqlstate",
+                "maxdb_ssl_set",
+                "maxdb_stat",
+                "maxdb_stmt_affected_rows",
+                "maxdb_stmt_bind_param",
+                "maxdb_stmt_bind_result",
+                "maxdb_stmt_close",
+                "maxdb_stmt_close_long_data",
+                "maxdb_stmt_data_seek",
+                "maxdb_stmt_errno",
+                "maxdb_stmt_error",
+                "maxdb_stmt_execute",
+                "maxdb_stmt_fetch",
+                "maxdb_stmt_free_result",
+                "maxdb_stmt_init",
+                "maxdb_stmt_num_rows",
+                "maxdb_stmt_param_count",
+                "maxdb_stmt_prepare",
+                "maxdb_stmt_reset",
+                "maxdb_stmt_result_metadata",
+                "maxdb_stmt_send_long_data",
+                "maxdb_stmt_sqlstate",
+                "maxdb_stmt_store_result",
+                "maxdb_store_result",
+                "maxdb_thread_id",
+                "maxdb_use_result",
+                "maxdb_warning_count",
+                "more_results",
+                "multi_query",
+                "next_result",
+                "num_rows",
+                "options",
+                "ping",
+                "prepare",
+                "query",
+                "real_connect",
+                "real_escape_string",
+                "real_query",
+                "reset",
+                "result_metadata",
+                "rollback",
+                "rpl_parse_enabled",
+                "rpl_probe",
+                "rpl_query_type",
+                "select_db",
+                "send_long_data",
+                "set_opt",
+                "ssl_set",
+                "stat",
+                "stmt",
+                "stmt_init",
+                "store_result",
+                "use_result"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/maxdb-7.6.00.38.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:07+00:00"
+        },
         "maxminddb": {
             "version": "4e9ccee",
             "functions": [],
@@ -22490,6 +24269,179 @@
             ],
             "classes": []
         },
+        "mcve": {
+            "version": "c5f188d",
+            "functions": [
+                "mcve_adduser",
+                "mcve_adduserarg",
+                "mcve_bt",
+                "mcve_checkstatus",
+                "mcve_chkpwd",
+                "mcve_chngpwd",
+                "mcve_completeauthorizations",
+                "mcve_connect",
+                "mcve_connectionerror",
+                "mcve_deleteresponse",
+                "mcve_deletetrans",
+                "mcve_deleteusersetup",
+                "mcve_deluser",
+                "mcve_destroyconn",
+                "mcve_destroyengine",
+                "mcve_disableuser",
+                "mcve_edituser",
+                "mcve_enableuser",
+                "mcve_force",
+                "mcve_getcell",
+                "mcve_getcellbynum",
+                "mcve_getcommadelimited",
+                "mcve_getheader",
+                "mcve_getuserarg",
+                "mcve_getuserparam",
+                "mcve_gft",
+                "mcve_gl",
+                "mcve_gut",
+                "mcve_initconn",
+                "mcve_initengine",
+                "mcve_initusersetup",
+                "mcve_iscommadelimited",
+                "mcve_liststats",
+                "mcve_listusers",
+                "mcve_maxconntimeout",
+                "mcve_monitor",
+                "mcve_numcolumns",
+                "mcve_numrows",
+                "mcve_override",
+                "mcve_parsecommadelimited",
+                "mcve_ping",
+                "mcve_preauth",
+                "mcve_preauthcompletion",
+                "mcve_qc",
+                "mcve_responseparam",
+                "mcve_return",
+                "mcve_returncode",
+                "mcve_returnstatus",
+                "mcve_sale",
+                "mcve_setblocking",
+                "mcve_setip",
+                "mcve_setssl",
+                "mcve_setssl_files",
+                "mcve_settimeout",
+                "mcve_settle",
+                "mcve_text_avs",
+                "mcve_text_code",
+                "mcve_text_cv",
+                "mcve_transactionauth",
+                "mcve_transactionavs",
+                "mcve_transactionbatch",
+                "mcve_transactioncv",
+                "mcve_transactionid",
+                "mcve_transactionitem",
+                "mcve_transactionssent",
+                "mcve_transactiontext",
+                "mcve_transinqueue",
+                "mcve_transnew",
+                "mcve_transparam",
+                "mcve_transsend",
+                "mcve_ub",
+                "mcve_uwait",
+                "mcve_verifyconnection",
+                "mcve_verifysslcert",
+                "mcve_void",
+                "m_adduser",
+                "m_adduserarg",
+                "m_bt",
+                "m_checkstatus",
+                "m_chkpwd",
+                "m_chngpwd",
+                "m_completeauthorizations",
+                "m_connect",
+                "m_connectionerror",
+                "m_deleteresponse",
+                "m_deletetrans",
+                "m_deleteusersetup",
+                "m_deluser",
+                "m_destroyconn",
+                "m_destroyengine",
+                "m_disableuser",
+                "m_edituser",
+                "m_enableuser",
+                "m_force",
+                "m_getbinarycell",
+                "m_getcell",
+                "m_getcellbynum",
+                "m_getcommadelimited",
+                "m_getheader",
+                "m_getuserarg",
+                "m_getuserparam",
+                "m_gft",
+                "m_gl",
+                "m_gut",
+                "m_initconn",
+                "m_initengine",
+                "m_initusersetup",
+                "m_iscommadelimited",
+                "m_liststats",
+                "m_listusers",
+                "m_maxconntimeout",
+                "m_monitor",
+                "m_numcolumns",
+                "m_numrows",
+                "m_override",
+                "m_parsecommadelimited",
+                "m_ping",
+                "m_preauth",
+                "m_preauthcompletion",
+                "m_qc",
+                "m_responsekeys",
+                "m_responseparam",
+                "m_return",
+                "m_returncode",
+                "m_returnstatus",
+                "m_sale",
+                "m_setblocking",
+                "m_setip",
+                "m_setssl",
+                "m_setssl_cafile",
+                "m_setssl_files",
+                "m_settimeout",
+                "m_settle",
+                "m_sslcert_gen_hash",
+                "m_text_avs",
+                "m_text_code",
+                "m_text_cv",
+                "m_transactionauth",
+                "m_transactionavs",
+                "m_transactionbatch",
+                "m_transactioncv",
+                "m_transactionid",
+                "m_transactionitem",
+                "m_transactionssent",
+                "m_transactiontext",
+                "m_transbinarykeyval",
+                "m_transinqueue",
+                "m_transkeyval",
+                "m_transnew",
+                "m_transparam",
+                "m_transsend",
+                "m_ub",
+                "m_uwait",
+                "m_validateidentifier",
+                "m_verifyconnection",
+                "m_verifysslcert",
+                "m_void"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mcve-7.0.3.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:10+00:00"
+        },
         "md4c": {
             "version": "1.1",
             "functions": [
@@ -22506,6 +24458,36 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:56:40+00:00"
+        },
+        "mdbtools": {
+            "version": "c5f188d",
+            "functions": [
+                "mdb_close",
+                "mdb_fetch_assoc",
+                "mdb_fetch_row",
+                "mdb_num_fields",
+                "mdb_num_rows",
+                "mdb_open",
+                "mdb_rewind",
+                "mdb_tables",
+                "mdb_table_close",
+                "mdb_table_fields",
+                "mdb_table_indexes",
+                "mdb_table_open",
+                "mdb_type_name",
+                "mdb_version"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mdbtools-1.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:11+00:00"
         },
         "mdparser": {
             "version": "b6bc105",
@@ -23400,6 +25382,49 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:57:01+00:00"
+        },
+        "mnogosearch": {
+            "version": "c5f188d",
+            "functions": [
+                "udm_add_search_limit",
+                "udm_alloc_agent",
+                "udm_alloc_agent_array",
+                "udm_api_version",
+                "udm_cat_list",
+                "udm_cat_path",
+                "udm_check_charset",
+                "udm_clear_search_limits",
+                "udm_crc32",
+                "udm_errno",
+                "udm_error",
+                "udm_find",
+                "udm_free_agent",
+                "udm_free_ispell_data",
+                "udm_free_res",
+                "udm_get_agent_param_ex",
+                "udm_get_doc_count",
+                "udm_get_res_field",
+                "udm_get_res_field_ex",
+                "udm_get_res_param",
+                "udm_hash32",
+                "udm_load_ispell_data",
+                "udm_make_excerpt",
+                "udm_parse_query_string",
+                "udm_set_agent_param",
+                "udm_set_agent_param_ex",
+                "udm_store_doc_cgi"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mnogosearch-1.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:14+00:00"
         },
         "mogilefs": {
             "version": "3a3bc80",
@@ -25686,6 +27711,315 @@
             "functions": [],
             "classes": []
         },
+        "mysqlnd_ms": {
+            "version": "c5f188d",
+            "functions": [
+                "mysqlnd_ms_dump_fabric_hosts",
+                "mysqlnd_ms_dump_servers",
+                "mysqlnd_ms_fabric_select_global",
+                "mysqlnd_ms_fabric_select_shard",
+                "mysqlnd_ms_get_last_gtid",
+                "mysqlnd_ms_get_last_used_connection",
+                "mysqlnd_ms_get_stats",
+                "mysqlnd_ms_match_wild",
+                "mysqlnd_ms_query_is_select",
+                "mysqlnd_ms_set_qos"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mysqlnd_ms-1.6.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:16+00:00"
+        },
+        "mysqlnd_qc": {
+            "version": "c5f188d",
+            "functions": [
+                "mysqlnd_qc_add_to_cache_method",
+                "mysqlnd_qc_clear_cache",
+                "mysqlnd_qc_clear_cache_method",
+                "mysqlnd_qc_default_query_is_select",
+                "mysqlnd_qc_fill_stats_method",
+                "mysqlnd_qc_find_in_cache_method",
+                "mysqlnd_qc_get_available_handlers",
+                "mysqlnd_qc_get_cache_info",
+                "mysqlnd_qc_get_core_stats",
+                "mysqlnd_qc_get_hash_key_method",
+                "mysqlnd_qc_get_normalized_query_trace_log",
+                "mysqlnd_qc_get_query_trace_log",
+                "mysqlnd_qc_init_method",
+                "mysqlnd_qc_nop_query_is_select",
+                "mysqlnd_qc_return_to_cache_method",
+                "mysqlnd_qc_set_cache_condition",
+                "mysqlnd_qc_set_is_select",
+                "mysqlnd_qc_set_storage_handler",
+                "mysqlnd_qc_set_user_handlers",
+                "mysqlnd_qc_shutdown_method",
+                "mysqlnd_qc_update_cache_stats_method"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mysqlnd_qc-1.2.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:18+00:00"
+        },
+        "mysqlnd_uh": {
+            "version": "c5f188d",
+            "functions": [
+                "mysqlnd_uh_convert_to_mysqlnd",
+                "mysqlnd_uh_set_connection_proxy"
+            ],
+            "classes": {
+                "MYSQLND_UH_CLASS_CONNECTION_NAME": {
+                    "methods": [
+                        "changeuser",
+                        "charsetname",
+                        "close",
+                        "connect",
+                        "endpsession",
+                        "escapestring",
+                        "getaffectedrows",
+                        "geterrornumber",
+                        "geterrorstring",
+                        "getfieldcount",
+                        "gethostinformation",
+                        "getlastinsertid",
+                        "getlastmessage",
+                        "getprotocolinformation",
+                        "getserverinformation",
+                        "getserverstatistics",
+                        "getserverversion",
+                        "getsqlstate",
+                        "getstatistics",
+                        "getthreadid",
+                        "getwarningcount",
+                        "init",
+                        "killconnection",
+                        "listfields",
+                        "listmethod",
+                        "moreresults",
+                        "nextresult",
+                        "ping",
+                        "query",
+                        "queryreadresultsetheader",
+                        "reapquery",
+                        "refreshserver",
+                        "restartpsession",
+                        "selectdb",
+                        "sendclose",
+                        "sendquery",
+                        "serverdumpdebuginformation",
+                        "setcharset",
+                        "setclientoption",
+                        "setserveroption",
+                        "shutdownserver",
+                        "simplecommand",
+                        "simplecommandhandleresponse",
+                        "sslset",
+                        "stmtinit",
+                        "storeresult",
+                        "useresult",
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/mysqlnd_uh-0.1.0a1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:20+00:00"
+        },
+        "ncurses": {
+            "version": "c5f188d",
+            "functions": [
+                "ncurses_addch",
+                "ncurses_addchnstr",
+                "ncurses_addchstr",
+                "ncurses_addnstr",
+                "ncurses_addstr",
+                "ncurses_assume_default_colors",
+                "ncurses_attroff",
+                "ncurses_attron",
+                "ncurses_attrset",
+                "ncurses_baudrate",
+                "ncurses_beep",
+                "ncurses_bkgd",
+                "ncurses_bkgdset",
+                "ncurses_border",
+                "ncurses_bottom_panel",
+                "ncurses_can_change_color",
+                "ncurses_cbreak",
+                "ncurses_clear",
+                "ncurses_clrtobot",
+                "ncurses_clrtoeol",
+                "ncurses_color_content",
+                "ncurses_color_set",
+                "ncurses_curs_set",
+                "ncurses_define_key",
+                "ncurses_def_prog_mode",
+                "ncurses_def_shell_mode",
+                "ncurses_delay_output",
+                "ncurses_delch",
+                "ncurses_deleteln",
+                "ncurses_delwin",
+                "ncurses_del_panel",
+                "ncurses_doupdate",
+                "ncurses_echo",
+                "ncurses_echochar",
+                "ncurses_end",
+                "ncurses_erase",
+                "ncurses_erasechar",
+                "ncurses_filter",
+                "ncurses_flash",
+                "ncurses_flushinp",
+                "ncurses_getch",
+                "ncurses_getmaxyx",
+                "ncurses_getmouse",
+                "ncurses_getyx",
+                "ncurses_halfdelay",
+                "ncurses_has_colors",
+                "ncurses_has_ic",
+                "ncurses_has_il",
+                "ncurses_has_key",
+                "ncurses_hide_panel",
+                "ncurses_hline",
+                "ncurses_inch",
+                "ncurses_init",
+                "ncurses_init_color",
+                "ncurses_init_pair",
+                "ncurses_insch",
+                "ncurses_insdelln",
+                "ncurses_insertln",
+                "ncurses_insstr",
+                "ncurses_instr",
+                "ncurses_isendwin",
+                "ncurses_keyok",
+                "ncurses_keypad",
+                "ncurses_killchar",
+                "ncurses_longname",
+                "ncurses_meta",
+                "ncurses_mouseinterval",
+                "ncurses_mousemask",
+                "ncurses_mouse_trafo",
+                "ncurses_move",
+                "ncurses_move_panel",
+                "ncurses_mvaddch",
+                "ncurses_mvaddchnstr",
+                "ncurses_mvaddchstr",
+                "ncurses_mvaddnstr",
+                "ncurses_mvaddstr",
+                "ncurses_mvcur",
+                "ncurses_mvdelch",
+                "ncurses_mvgetch",
+                "ncurses_mvhline",
+                "ncurses_mvinch",
+                "ncurses_mvwaddstr",
+                "ncurses_napms",
+                "ncurses_newpad",
+                "ncurses_newwin",
+                "ncurses_new_panel",
+                "ncurses_nl",
+                "ncurses_nocbreak",
+                "ncurses_noecho",
+                "ncurses_nonl",
+                "ncurses_noqiflush",
+                "ncurses_noraw",
+                "ncurses_pair_content",
+                "ncurses_panel_above",
+                "ncurses_panel_below",
+                "ncurses_panel_window",
+                "ncurses_pnoutrefresh",
+                "ncurses_prefresh",
+                "ncurses_putp",
+                "ncurses_qiflush",
+                "ncurses_raw",
+                "ncurses_refresh",
+                "ncurses_replace_panel",
+                "ncurses_resetty",
+                "ncurses_reset_prog_mode",
+                "ncurses_reset_shell_mode",
+                "ncurses_savetty",
+                "ncurses_scrl",
+                "ncurses_scr_dump",
+                "ncurses_scr_init",
+                "ncurses_scr_restore",
+                "ncurses_scr_set",
+                "ncurses_show_panel",
+                "ncurses_slk_attr",
+                "ncurses_slk_attroff",
+                "ncurses_slk_attron",
+                "ncurses_slk_attrset",
+                "ncurses_slk_clear",
+                "ncurses_slk_color",
+                "ncurses_slk_init",
+                "ncurses_slk_noutrefresh",
+                "ncurses_slk_refresh",
+                "ncurses_slk_restore",
+                "ncurses_slk_set",
+                "ncurses_slk_touch",
+                "ncurses_standend",
+                "ncurses_standout",
+                "ncurses_start_color",
+                "ncurses_termattrs",
+                "ncurses_termname",
+                "ncurses_timeout",
+                "ncurses_top_panel",
+                "ncurses_typeahead",
+                "ncurses_ungetch",
+                "ncurses_ungetmouse",
+                "ncurses_update_panels",
+                "ncurses_use_default_colors",
+                "ncurses_use_env",
+                "ncurses_use_extended_names",
+                "ncurses_vidattr",
+                "ncurses_vline",
+                "ncurses_waddch",
+                "ncurses_waddstr",
+                "ncurses_wattroff",
+                "ncurses_wattron",
+                "ncurses_wattrset",
+                "ncurses_wborder",
+                "ncurses_wclear",
+                "ncurses_wcolor_set",
+                "ncurses_werase",
+                "ncurses_wgetch",
+                "ncurses_whline",
+                "ncurses_wmouse_trafo",
+                "ncurses_wmove",
+                "ncurses_wnoutrefresh",
+                "ncurses_wrefresh",
+                "ncurses_wstandend",
+                "ncurses_wstandout",
+                "ncurses_wvline"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/ncurses-1.0.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:22+00:00"
+        },
         "ndarray": {
             "version": "e8c4d81",
             "functions": [],
@@ -25869,6 +28203,145 @@
             ],
             "generated_at": "2026-07-21T14:57:39+00:00"
         },
+        "newt": {
+            "version": "c5f188d",
+            "functions": [
+                "newt_bell",
+                "newt_button",
+                "newt_button_bar",
+                "newt_button_barv",
+                "newt_centered_window",
+                "newt_checkbox",
+                "newt_checkbox_get_value",
+                "newt_checkbox_set_flags",
+                "newt_checkbox_set_value",
+                "newt_checkbox_tree",
+                "newt_checkbox_tree_add_array",
+                "newt_checkbox_tree_add_item",
+                "newt_checkbox_tree_find_item",
+                "newt_checkbox_tree_get_current",
+                "newt_checkbox_tree_get_entry_value",
+                "newt_checkbox_tree_get_multi_selection",
+                "newt_checkbox_tree_get_selection",
+                "newt_checkbox_tree_multi",
+                "newt_checkbox_tree_set_current",
+                "newt_checkbox_tree_set_entry",
+                "newt_checkbox_tree_set_entry_value",
+                "newt_checkbox_tree_set_width",
+                "newt_clear_key_buffer",
+                "newt_cls",
+                "newt_compact_button",
+                "newt_component_add_callback",
+                "newt_component_takes_focus",
+                "newt_create_grid",
+                "newt_cursor_off",
+                "newt_cursor_on",
+                "newt_delay",
+                "newt_draw_form",
+                "newt_draw_root_text",
+                "newt_entry",
+                "newt_entry_get_value",
+                "newt_entry_set",
+                "newt_entry_set_filter",
+                "newt_entry_set_flags",
+                "newt_finished",
+                "newt_form",
+                "newt_form_add_component",
+                "newt_form_add_components",
+                "newt_form_add_hot_key",
+                "newt_form_destroy",
+                "newt_form_get_current",
+                "newt_form_run",
+                "newt_form_set_background",
+                "newt_form_set_current",
+                "newt_form_set_height",
+                "newt_form_set_size",
+                "newt_form_set_timer",
+                "newt_form_set_width",
+                "newt_form_watch_fd",
+                "newt_get_screen_size",
+                "newt_grid_add_components_to_form",
+                "newt_grid_basic_window",
+                "newt_grid_destroy",
+                "newt_grid_free",
+                "newt_grid_get_size",
+                "newt_grid_h_close_stacked",
+                "newt_grid_h_stacked",
+                "newt_grid_place",
+                "newt_grid_set_field",
+                "newt_grid_simple_window",
+                "newt_grid_v_close_stacked",
+                "newt_grid_v_stacked",
+                "newt_grid_wrapped_window",
+                "newt_grid_wrapped_window_at",
+                "newt_init",
+                "newt_label",
+                "newt_label_set_text",
+                "newt_listbox",
+                "newt_listbox_add_entry",
+                "newt_listbox_append_entry",
+                "newt_listbox_clear",
+                "newt_listbox_clear_selection",
+                "newt_listbox_delete_entry",
+                "newt_listbox_get_current",
+                "newt_listbox_get_entry",
+                "newt_listbox_get_selection",
+                "newt_listbox_insert_entry",
+                "newt_listbox_item_count",
+                "newt_listbox_select_item",
+                "newt_listbox_set_current",
+                "newt_listbox_set_current_by_key",
+                "newt_listbox_set_data",
+                "newt_listbox_set_entry",
+                "newt_listbox_set_width",
+                "newt_listitem",
+                "newt_listitem_get_data",
+                "newt_listitem_set",
+                "newt_open_window",
+                "newt_pop_help_line",
+                "newt_pop_window",
+                "newt_push_help_line",
+                "newt_radiobutton",
+                "newt_radio_get_current",
+                "newt_redraw_help_line",
+                "newt_reflow_text",
+                "newt_refresh",
+                "newt_resize_screen",
+                "newt_resume",
+                "newt_run_form",
+                "newt_scale",
+                "newt_scale_set",
+                "newt_scrollbar_set",
+                "newt_set_colors",
+                "newt_set_help_callback",
+                "newt_set_suspend_callback",
+                "newt_suspend",
+                "newt_textbox",
+                "newt_textbox_get_num_lines",
+                "newt_textbox_reflowed",
+                "newt_textbox_set_height",
+                "newt_textbox_set_text",
+                "newt_vertical_scrollbar",
+                "newt_wait_for_key",
+                "newt_win_choice",
+                "newt_win_entries",
+                "newt_win_menu",
+                "newt_win_message",
+                "newt_win_messagev",
+                "newt_win_ternary"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/newt-1.2.9.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:24+00:00"
+        },
         "nghttp2": {
             "version": "32ec572",
             "functions": [],
@@ -26048,6 +28521,105 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:57:47+00:00"
+        },
+        "ocal": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "IOracleCalendarAgenda": {
+                    "methods": [
+                        "geteventsbyalarmrange",
+                        "geteventsbyrange",
+                        "gettasksbyalarmrange",
+                        "gettasksbyrange"
+                    ]
+                },
+                "IOracleCalendarCondition": {
+                    "methods": [
+                        "getoperator",
+                        "getproperty",
+                        "getvalue"
+                    ]
+                },
+                "OracleCalendar": {
+                    "methods": [
+                        "deletecontacts",
+                        "deleteevents",
+                        "deletetasks",
+                        "getcapabilities",
+                        "getcontactsbyquery",
+                        "getcontactsbyuid",
+                        "setconfigfile",
+                        "storecontacts",
+                        "storeevents",
+                        "storetasks",
+                        "__construct"
+                    ]
+                },
+                "OracleCalendarAgenda": {
+                    "methods": [
+                        "getemail",
+                        "geteventsbyalarmrange",
+                        "geteventsbyrange",
+                        "geteventsbyuid",
+                        "getname",
+                        "gettasksbyalarmrange",
+                        "gettasksbyrange",
+                        "gettasksbyuid",
+                        "__construct"
+                    ]
+                },
+                "OracleCalendarArgumentException": {
+                    "methods": []
+                },
+                "OracleCalendarCompositeAgenda": {
+                    "methods": [
+                        "addagenda",
+                        "getagendas",
+                        "geteventsbyalarmrange",
+                        "geteventsbyrange",
+                        "gettasksbyalarmrange",
+                        "gettasksbyrange",
+                        "__construct"
+                    ]
+                },
+                "OracleCalendarCondition": {
+                    "methods": [
+                        "getoperator",
+                        "getproperty",
+                        "getvalue",
+                        "__construct"
+                    ]
+                },
+                "OracleCalendarException": {
+                    "methods": []
+                },
+                "OracleCalendarInternalException": {
+                    "methods": []
+                },
+                "OracleCalendarQuery": {
+                    "methods": [
+                        "addcondition",
+                        "__construct"
+                    ]
+                },
+                "OracleSysopCalendar": {
+                    "methods": [
+                        "setidentity",
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/ocal-1.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:26+00:00"
         },
         "oci8": {
             "version": "38cb9f2",
@@ -26409,6 +28981,61 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:58:10+00:00"
+        },
+        "opendirectory": {
+            "version": "c5f188d",
+            "functions": [
+                "ds_add_attribute",
+                "ds_add_attribute_value",
+                "ds_add_child_pid_to_reference",
+                "ds_close_dir_node",
+                "ds_close_dir_service",
+                "ds_close_record",
+                "ds_continue_data",
+                "ds_create_record",
+                "ds_create_record_and_open",
+                "ds_data_buffer_alloc",
+                "ds_data_buffer_dealloc",
+                "ds_delete_record",
+                "ds_dir_errstr",
+                "ds_dir_status",
+                "ds_do_attribute_value_search",
+                "ds_do_dir_node_auth",
+                "ds_find_dir_nodes",
+                "ds_flush_record",
+                "ds_get_dir_node_count",
+                "ds_get_dir_node_info",
+                "ds_get_dir_node_list",
+                "ds_get_record_attribute_info",
+                "ds_get_record_attr_value_by_id",
+                "ds_get_record_attr_value_by_index",
+                "ds_get_record_list",
+                "ds_get_record_reference_info",
+                "ds_get_separator",
+                "ds_is_dir_service_running",
+                "ds_open_dir_node",
+                "ds_open_dir_service",
+                "ds_open_dir_service_proxy",
+                "ds_open_record",
+                "ds_release_continue_data",
+                "ds_remove_attribute",
+                "ds_remove_attribute_value",
+                "ds_set_record_name",
+                "ds_set_record_type",
+                "ds_set_separator",
+                "ds_verify_dir_ref_num"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/opendirectory-0.2.6.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:29+00:00"
         },
         "opengl": {
             "version": "438798d",
@@ -28188,6 +30815,23 @@
             ],
             "generated_at": "2026-07-21T14:58:46+00:00"
         },
+        "params": {
+            "version": "c5f188d",
+            "functions": [
+                "params_parse"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/params-1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:33+00:00"
+        },
         "parle": {
             "version": "c6343f5",
             "functions": [],
@@ -28746,6 +31390,51 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T14:59:11+00:00"
+        },
+        "pdo_pgsql": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "PDO": {
+                    "methods": [
+                        "pgsqllobcreate",
+                        "pgsqllobopen",
+                        "pgsqllobunlink"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/PDO_PGSQL-1.0.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:41+00:00"
+        },
+        "pdo_sqlite": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "SQLite": {
+                    "methods": [
+                        "sqlitecreateaggregate",
+                        "sqlitecreatefunction"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/PDO_SQLITE-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:44+00:00"
         },
         "pdo_sqlsrv": {
             "version": "3341925",
@@ -29326,6 +32015,31 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T14:50:38+00:00"
+        },
+        "perl": {
+            "version": "c5f188d",
+            "functions": [],
+            "classes": {
+                "Perl": {
+                    "methods": [
+                        "eval",
+                        "require"
+                    ]
+                },
+                "PerlException": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/perl-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:46+00:00"
         },
         "pg_query": {
             "version": "0.41.1",
@@ -41155,7 +43869,7 @@
             "generated_at": "2026-07-21T15:01:01+00:00"
         },
         "phar": {
-            "version": "8.2.32",
+            "version": "c5f188d",
             "functions": [],
             "classes": {
                 "Phar": {
@@ -41300,7 +44014,17 @@
                         "__destruct"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/phar-2.0.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:49+00:00"
         },
         "phathom": {
             "version": "7af878f",
@@ -45872,6 +48596,41 @@
             ],
             "generated_at": "2026-07-21T15:03:25+00:00"
         },
+        "rsync": {
+            "version": "c5f188d",
+            "functions": [
+                "rsync_error",
+                "rsync_generate_delta",
+                "rsync_generate_signature",
+                "rsync_patch_file",
+                "rsync_set_log_callback",
+                "rsync_set_log_level"
+            ],
+            "classes": {
+                "RsyncException": {
+                    "methods": []
+                },
+                "RsyncFileIoException": {
+                    "methods": []
+                },
+                "RsyncInvalidArgumentException": {
+                    "methods": []
+                },
+                "RsyncStreamNotCastableException": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/rsync-0.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:54+00:00"
+        },
         "runkit": {
             "version": "9bbf76d",
             "functions": [
@@ -46025,6 +48784,37 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T15:03:33+00:00"
+        },
+        "sasl": {
+            "version": "c5f188d",
+            "functions": [
+                "sasl_checkpass",
+                "sasl_client_init",
+                "sasl_client_new",
+                "sasl_client_start",
+                "sasl_client_step",
+                "sasl_decode",
+                "sasl_encode",
+                "sasl_errdetail",
+                "sasl_errstring",
+                "sasl_listmech",
+                "sasl_server_init",
+                "sasl_server_new",
+                "sasl_server_start",
+                "sasl_server_step",
+                "sasl_version"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/sasl-0.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:57+00:00"
         },
         "scoutapm": {
             "version": "1.10.0",
@@ -47682,6 +50472,260 @@
             ],
             "generated_at": "2026-07-21T15:04:03+00:00"
         },
+        "sdo": {
+            "version": "c5f188d",
+            "functions": [
+                "export"
+            ],
+            "classes": {
+                "SDO_ChangedDataObjectList": {
+                    "methods": []
+                },
+                "SDO_CPPException": {
+                    "methods": [
+                        "getclass",
+                        "getfile",
+                        "getfunction",
+                        "getline",
+                        "getmessage",
+                        "getseverity",
+                        "__tostring"
+                    ]
+                },
+                "SDO_DAS_ChangeSummary": {
+                    "methods": [
+                        "beginlogging",
+                        "endlogging",
+                        "getchangeddataobjects",
+                        "getchangetype",
+                        "getoldcontainer",
+                        "getoldvalues",
+                        "islogging"
+                    ]
+                },
+                "SDO_DAS_DataFactory": {
+                    "methods": [
+                        "addpropertytotype",
+                        "addtype",
+                        "getdatafactory"
+                    ]
+                },
+                "SDO_DAS_DataFactoryImpl": {
+                    "methods": [
+                        "addpropertytotype",
+                        "addtype",
+                        "create"
+                    ]
+                },
+                "SDO_DAS_DataObject": {
+                    "methods": [
+                        "getchangesummary"
+                    ]
+                },
+                "SDO_DAS_Setting": {
+                    "methods": [
+                        "getlistindex",
+                        "getpropertyindex",
+                        "getpropertyname",
+                        "getvalue",
+                        "isset"
+                    ]
+                },
+                "SDO_DAS_SettingList": {
+                    "methods": []
+                },
+                "SDO_DAS_XML": {
+                    "methods": [
+                        "addtypes",
+                        "create",
+                        "createdataobject",
+                        "createdocument",
+                        "loadfile",
+                        "loadstring",
+                        "savefile",
+                        "savestring",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "SDO_DAS_XML_Document": {
+                    "methods": [
+                        "getrootdataobject",
+                        "getrootelementname",
+                        "getrootelementuri",
+                        "setencoding",
+                        "setxmldeclaration",
+                        "setxmlversion",
+                        "__tostring"
+                    ]
+                },
+                "SDO_DAS_XML_FileException": {
+                    "methods": []
+                },
+                "SDO_DAS_XML_ParserException": {
+                    "methods": []
+                },
+                "SDO_DataFactory": {
+                    "methods": [
+                        "create"
+                    ]
+                },
+                "SDO_DataObject": {
+                    "methods": [
+                        "clear",
+                        "createdataobject",
+                        "getcontainer",
+                        "getsequence",
+                        "gettypename",
+                        "gettypenamespaceuri"
+                    ]
+                },
+                "SDO_DataObjectImpl": {
+                    "methods": [
+                        "clear",
+                        "count",
+                        "createdataobject",
+                        "getchangesummary",
+                        "getcontainer",
+                        "getsequence",
+                        "gettypename",
+                        "gettypenamespaceuri",
+                        "__construct",
+                        "__get",
+                        "__set"
+                    ]
+                },
+                "SDO_DataObjectList": {
+                    "methods": []
+                },
+                "SDO_Exception": {
+                    "methods": [
+                        "getcause"
+                    ]
+                },
+                "SDO_IndexOutOfBoundsException": {
+                    "methods": []
+                },
+                "SDO_InvalidConversionException": {
+                    "methods": []
+                },
+                "SDO_List": {
+                    "methods": [
+                        "count",
+                        "insert",
+                        "__construct"
+                    ]
+                },
+                "SDO_Model_Property": {
+                    "methods": [
+                        "getcontainingtype",
+                        "getdefault",
+                        "getname",
+                        "getopposite",
+                        "gettype",
+                        "iscontainment",
+                        "ismany",
+                        "isreadonly"
+                    ]
+                },
+                "SDO_Model_PropertyImpl": {
+                    "methods": [
+                        "getcontainingtype",
+                        "getdefault",
+                        "getname",
+                        "getopposite",
+                        "gettype",
+                        "iscontainment",
+                        "ismany",
+                        "isreadonly",
+                        "__construct"
+                    ]
+                },
+                "SDO_Model_ReflectionDataObject": {
+                    "methods": [
+                        "export",
+                        "getcontainmentproperty",
+                        "getinstanceproperties",
+                        "gettype",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "SDO_Model_Type": {
+                    "methods": [
+                        "getbasetype",
+                        "getname",
+                        "getnamespaceuri",
+                        "getproperties",
+                        "getproperty",
+                        "isabstracttype",
+                        "isdatatype",
+                        "isinstance",
+                        "isopentype",
+                        "issequencedtype"
+                    ]
+                },
+                "SDO_Model_TypeImpl": {
+                    "methods": [
+                        "getbasetype",
+                        "getname",
+                        "getnamespaceuri",
+                        "getproperties",
+                        "getproperty",
+                        "isabstracttype",
+                        "isdatatype",
+                        "isinstance",
+                        "isopentype",
+                        "issequencedtype",
+                        "__construct"
+                    ]
+                },
+                "SDO_PropertyAccess": {
+                    "methods": [
+                        "__get",
+                        "__set"
+                    ]
+                },
+                "SDO_PropertyNotFoundException": {
+                    "methods": []
+                },
+                "SDO_PropertyNotSetException": {
+                    "methods": []
+                },
+                "SDO_Sequence": {
+                    "methods": [
+                        "count",
+                        "getproperty",
+                        "insert",
+                        "move"
+                    ]
+                },
+                "SDO_SequenceImpl": {
+                    "methods": [
+                        "count",
+                        "getproperty",
+                        "insert",
+                        "move"
+                    ]
+                },
+                "SDO_TypeNotFoundException": {
+                    "methods": []
+                },
+                "SDO_UnsupportedOperationException": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/SCA_SDO-1.2.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:25:59+00:00"
+        },
         "seasclick": {
             "version": "46299d7",
             "functions": [
@@ -47914,6 +50958,33 @@
                     ]
                 }
             }
+        },
+        "shape": {
+            "version": "c5f188d",
+            "functions": [
+                "shp_close",
+                "shp_compute_extents",
+                "shp_create",
+                "shp_create_object",
+                "shp_create_simple_object",
+                "shp_destroy_object",
+                "shp_get_info",
+                "shp_open",
+                "shp_read_object",
+                "shp_rewind_object",
+                "shp_write_object"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/shape-0.9.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:02+00:00"
         },
         "simdjson": {
             "version": "9a27456",
@@ -49335,6 +52406,34 @@
             ],
             "generated_at": "2026-07-21T15:04:58+00:00"
         },
+        "spread": {
+            "version": "c5f188d",
+            "functions": [
+                "spread_connect",
+                "spread_disconnect",
+                "spread_join",
+                "spread_leave",
+                "spread_multicast",
+                "spread_receive"
+            ],
+            "classes": {
+                "Spread": {
+                    "methods": [
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/spread-2.1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:05+00:00"
+        },
         "spx": {
             "version": "015c221",
             "functions": [
@@ -49353,6 +52452,55 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T15:05:12+00:00"
+        },
+        "sqlite": {
+            "version": "c5f188d",
+            "functions": [
+                "sqlite_array_query",
+                "sqlite_busy_timeout",
+                "sqlite_changes",
+                "sqlite_close",
+                "sqlite_column",
+                "sqlite_create_aggregate",
+                "sqlite_create_function",
+                "sqlite_current",
+                "sqlite_error_string",
+                "sqlite_escape_string",
+                "sqlite_exec",
+                "sqlite_fetch_all",
+                "sqlite_fetch_array",
+                "sqlite_fetch_single",
+                "sqlite_fetch_string",
+                "sqlite_field_name",
+                "sqlite_has_more",
+                "sqlite_last_error",
+                "sqlite_last_insert_rowid",
+                "sqlite_libencoding",
+                "sqlite_libversion",
+                "sqlite_next",
+                "sqlite_num_fields",
+                "sqlite_num_rows",
+                "sqlite_open",
+                "sqlite_popen",
+                "sqlite_query",
+                "sqlite_rewind",
+                "sqlite_seek",
+                "sqlite_single_query",
+                "sqlite_udf_decode_binary",
+                "sqlite_udf_encode_binary",
+                "sqlite_unbuffered_query"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/SQLite-1.0.3.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:07+00:00"
         },
         "ssdeep": {
             "version": "38afdc9",
@@ -49730,6 +52878,41 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T15:05:37+00:00"
+        },
+        "stem": {
+            "version": "c5f188d",
+            "functions": [
+                "stem",
+                "stem_danish",
+                "stem_dutch",
+                "stem_enabled",
+                "stem_english",
+                "stem_finnish",
+                "stem_french",
+                "stem_german",
+                "stem_hungarian",
+                "stem_italian",
+                "stem_norwegian",
+                "stem_porter",
+                "stem_portuguese",
+                "stem_romanian",
+                "stem_russian",
+                "stem_russian_unicode",
+                "stem_spanish",
+                "stem_swedish",
+                "stem_turkish_unicode"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/stem-1.5.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:09+00:00"
         },
         "stomp": {
             "version": "5bb707e",
@@ -52267,6 +55450,33 @@
             ],
             "generated_at": "2026-07-21T15:06:17+00:00"
         },
+        "tcc": {
+            "version": "c5f188d",
+            "functions": [
+                "tcc_add_file",
+                "tcc_add_include_path",
+                "tcc_add_sysinclude_path",
+                "tcc_compile_string",
+                "tcc_define_symbol",
+                "tcc_delete",
+                "tcc_new",
+                "tcc_output_file",
+                "tcc_run",
+                "tcc_set_output_type",
+                "tcc_undefine_symbol"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/tcc-0.1.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:10+00:00"
+        },
         "tcpwrap": {
             "version": "ee17425",
             "functions": [
@@ -54110,6 +57320,46 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T15:06:32+00:00"
+        },
+        "tidy": {
+            "version": "c5f188d",
+            "functions": [
+                "tidy_access_count",
+                "tidy_clean_repair",
+                "tidy_config_count",
+                "tidy_diagnose",
+                "tidy_error_count",
+                "tidy_getopt",
+                "tidy_get_config",
+                "tidy_get_error_buffer",
+                "tidy_get_html_ver",
+                "tidy_get_output",
+                "tidy_get_release",
+                "tidy_get_status",
+                "tidy_is_xhtml",
+                "tidy_is_xml",
+                "tidy_load_config",
+                "tidy_load_config_enc",
+                "tidy_parse_file",
+                "tidy_parse_string",
+                "tidy_repair_file",
+                "tidy_repair_string",
+                "tidy_save_config",
+                "tidy_setopt",
+                "tidy_set_encoding",
+                "tidy_warning_count"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/tidy-1.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:13+00:00"
         },
         "timecop": {
             "version": "3efe135",
@@ -57838,6 +61088,25 @@
             ],
             "generated_at": "2026-07-21T15:09:39+00:00"
         },
+        "win32ps": {
+            "version": "c5f188d",
+            "functions": [
+                "win32_ps_list_procs",
+                "win32_ps_stat_mem",
+                "win32_ps_stat_proc"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/win32ps-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:18+00:00"
+        },
         "win32service": {
             "version": "1.1.1beta6",
             "functions": [
@@ -57910,6 +61179,42 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T15:09:41+00:00"
+        },
+        "win32std": {
+            "version": "c5f188d",
+            "functions": [
+                "reg_close_key",
+                "reg_create_key",
+                "reg_enum_key",
+                "reg_enum_value",
+                "reg_get_value",
+                "reg_open_key",
+                "reg_set_value",
+                "res_close",
+                "res_get",
+                "res_list",
+                "res_list_type",
+                "res_open",
+                "res_set",
+                "win_beep",
+                "win_browse_file",
+                "win_browse_folder",
+                "win_create_link",
+                "win_message_box",
+                "win_play_wav",
+                "win_shell_execute"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/win32std-1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:21+00:00"
         },
         "wincache": {
             "version": "2.0.0.9-beta",
@@ -58542,7 +61847,7 @@
             "generated_at": "2026-07-21T15:10:28+00:00"
         },
         "xmlwriter": {
-            "version": "8.2.32",
+            "version": "c5f188d",
             "functions": [
                 "xmlwriter_end_attribute",
                 "xmlwriter_end_cdata",
@@ -58634,7 +61939,17 @@
                         "writeraw"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/xmlwriter-2.0.4.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:25+00:00"
         },
         "xpass": {
             "version": "0c2cead",
@@ -58654,6 +61969,77 @@
                 "stub"
             ],
             "generated_at": "2026-07-21T15:10:30+00:00"
+        },
+        "xrange": {
+            "version": "c5f188d",
+            "functions": [
+                "xrange"
+            ],
+            "classes": {
+                "PHP_XRANGE_EVENFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_NUMERICFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_ODDFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_XRI_NAME": {
+                    "methods": [
+                        "count",
+                        "current",
+                        "key",
+                        "next",
+                        "rewind",
+                        "seek",
+                        "valid",
+                        "__construct",
+                        "__tostring"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/xrange-1.3.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:26+00:00"
+        },
+        "xslcache": {
+            "version": "c5f188d",
+            "functions": [
+                "getparameter",
+                "hasexsltsupport",
+                "importstylesheet",
+                "registerphpfunctions",
+                "removeparameter",
+                "setparameter",
+                "transformtodoc",
+                "transformtouri",
+                "transformtoxml"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/xslcache-0.7.2.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:27+00:00"
         },
         "xxtea": {
             "version": "3f5888a",
@@ -59509,6 +62895,50 @@
             ],
             "generated_at": "2026-07-21T15:10:51+00:00"
         },
+        "yami": {
+            "version": "c5f188d",
+            "functions": [
+                "yami_agent_create",
+                "yami_agent_destroy",
+                "yami_agent_domain_register",
+                "yami_agent_domain_unregister",
+                "yami_agent_get_info",
+                "yami_agent_object_register",
+                "yami_agent_object_unregister",
+                "yami_agent_receive",
+                "yami_agent_send",
+                "yami_agent_send_to",
+                "yami_get_default_policies",
+                "yami_get_error_string",
+                "yami_get_last_error",
+                "yami_message_consume",
+                "yami_message_destroy",
+                "yami_message_forward",
+                "yami_message_forward_to",
+                "yami_message_get_info",
+                "yami_message_get_request",
+                "yami_message_get_response",
+                "yami_message_get_status",
+                "yami_message_get_status_string",
+                "yami_message_get_type",
+                "yami_message_reject",
+                "yami_message_reply",
+                "yami_message_setup_timeout",
+                "yami_message_wait",
+                "yami_send_to"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/yami-1.0.1.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:29+00:00"
+        },
         "yaml": {
             "version": "688b2d6",
             "functions": [
@@ -59747,6 +63177,27 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-21T15:11:08+00:00"
+        },
+        "zeroconf": {
+            "version": "c5f188d",
+            "functions": [
+                "zeroconf_browse_service",
+                "zeroconf_browse_session_create",
+                "zeroconf_browse_session_process",
+                "zeroconf_get_all_services",
+                "zeroconf_register_service"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/zeroconf-1.0.tgz"
+            ],
+            "source_references": [
+                "c5f188d"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T02:26:31+00:00"
         },
         "zip": {
             "version": "746fe2b",

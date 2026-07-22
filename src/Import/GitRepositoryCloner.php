@@ -8,9 +8,15 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
 {
     private const CLONE_TIMEOUT_SECONDS = 20;
     private const DESCRIBE_TIMEOUT_SECONDS = 10;
+    private const DOWNLOAD_TIMEOUT_SECONDS = 30;
 
     public function clone(string $repository, string $destination): void
     {
+        if ($this->isArchiveSource($repository)) {
+            $this->extractArchiveSource($repository, $destination);
+            return;
+        }
+
         $this->assertCloneableRepository($repository);
 
         $parentDirectory = dirname($destination);
@@ -18,13 +24,21 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
             throw new \RuntimeException(sprintf('Failed to create repository cache directory: %s', $parentDirectory));
         }
 
-        $this->run(['git', 'clone', '--depth', '1', '--quiet', $repository, $destination], self::CLONE_TIMEOUT_SECONDS);
+        $this->runCommand(
+            ['git', 'clone', '--depth', '1', '--quiet', $repository, $destination],
+            self::CLONE_TIMEOUT_SECONDS,
+            'git command'
+        );
     }
 
     public function describeReference(string $repositoryPath): ?string
     {
         try {
-            $reference = trim($this->run(['git', '-C', $repositoryPath, 'describe', '--tags', '--always'], self::DESCRIBE_TIMEOUT_SECONDS));
+            $reference = trim($this->runCommand(
+                ['git', '-C', $repositoryPath, 'describe', '--tags', '--always'],
+                self::DESCRIBE_TIMEOUT_SECONDS,
+                'git command'
+            ));
         } catch (\RuntimeException) {
             return null;
         }
@@ -72,9 +86,246 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
         }
     }
 
+    private function isArchiveSource(string $repository): bool
+    {
+        $trimmed = trim($repository);
+        if ($trimmed === '') {
+            return false;
+        }
+
+        $path = $this->isLocalPath($trimmed)
+            ? $trimmed
+            : (string) (parse_url($trimmed, PHP_URL_PATH) ?? '');
+
+        $normalized = strtolower(str_replace('\\', '/', $path));
+
+        return preg_match('/(\.tar\.gz|\.tgz|\.tar|\.zip)$/', $normalized) === 1;
+    }
+
+    private function extractArchiveSource(string $repository, string $destination): void
+    {
+        $parentDirectory = dirname($destination);
+        if (!is_dir($parentDirectory) && !mkdir($parentDirectory, 0777, true) && !is_dir($parentDirectory)) {
+            throw new \RuntimeException(sprintf('Failed to create repository cache directory: %s', $parentDirectory));
+        }
+
+        if (!is_dir($destination) && !mkdir($destination, 0777, true) && !is_dir($destination)) {
+            throw new \RuntimeException(sprintf('Failed to create extraction directory: %s', $destination));
+        }
+
+        $temporaryArchivePath = null;
+        $archivePath = $repository;
+
+        try {
+            if ($this->isLocalPath($repository)) {
+                if (!is_file($repository)) {
+                    throw new \RuntimeException(sprintf('Archive file does not exist: %s', $repository));
+                }
+            } else {
+                $temporaryArchivePath = $this->downloadArchive($repository, $parentDirectory);
+                $archivePath = $temporaryArchivePath;
+            }
+
+            $this->extractArchiveFile($archivePath, $destination);
+        } catch (\Throwable $exception) {
+            $this->removeDirectoryContents($destination);
+            throw $exception;
+        } finally {
+            if ($temporaryArchivePath !== null && is_file($temporaryArchivePath)) {
+                @unlink($temporaryArchivePath);
+            }
+        }
+    }
+
+    private function downloadArchive(string $repository, string $parentDirectory): string
+    {
+        $path = (string) (parse_url($repository, PHP_URL_PATH) ?? '');
+        $extension = $this->detectArchiveExtension($path);
+        $temporaryArchivePath = $parentDirectory . '/download-' . uniqid('', true) . $extension;
+
+        $context = stream_context_create([
+            'http' => [
+                'timeout' => self::DOWNLOAD_TIMEOUT_SECONDS,
+                'follow_location' => 1,
+                'user_agent' => 'ExtScan/1.0',
+            ],
+            'ssl' => [
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+            ],
+        ]);
+
+        $input = @fopen($repository, 'rb', false, $context);
+        if (is_resource($input)) {
+            $output = @fopen($temporaryArchivePath, 'wb');
+            if (!is_resource($output)) {
+                fclose($input);
+                throw new \RuntimeException(sprintf('Failed to create temporary archive file: %s', $temporaryArchivePath));
+            }
+
+            stream_copy_to_stream($input, $output);
+            fclose($input);
+            fclose($output);
+
+            return $temporaryArchivePath;
+        }
+
+        if (function_exists('curl_init')) {
+            $handle = curl_init($repository);
+            if ($handle === false) {
+                throw new \RuntimeException(sprintf('Failed to initialize curl for archive download: %s', $repository));
+            }
+
+            $output = @fopen($temporaryArchivePath, 'wb');
+            if (!is_resource($output)) {
+                curl_close($handle);
+                throw new \RuntimeException(sprintf('Failed to create temporary archive file: %s', $temporaryArchivePath));
+            }
+
+            curl_setopt_array($handle, [
+                CURLOPT_FILE => $output,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_TIMEOUT => self::DOWNLOAD_TIMEOUT_SECONDS,
+                CURLOPT_FAILONERROR => true,
+                CURLOPT_USERAGENT => 'ExtScan/1.0',
+            ]);
+
+            $success = curl_exec($handle);
+            $error = $success === false ? curl_error($handle) : '';
+            $statusCode = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+            curl_close($handle);
+            fclose($output);
+
+            if ($success === true) {
+                return $temporaryArchivePath;
+            }
+
+            @unlink($temporaryArchivePath);
+
+            throw new \RuntimeException(sprintf(
+                'Failed to download archive %s%s',
+                $repository,
+                $error !== '' ? ': ' . $error : ($statusCode > 0 ? ' (HTTP ' . $statusCode . ')' : '')
+            ));
+        }
+
+        if ($this->canUseCurlCommand()) {
+            $this->downloadArchiveWithCurlCommand($repository, $temporaryArchivePath);
+            return $temporaryArchivePath;
+        }
+
+        $lastError = error_get_last();
+        $message = is_array($lastError) && isset($lastError['message']) ? $lastError['message'] : 'stream download failed';
+
+        throw new \RuntimeException(sprintf('Failed to download archive %s: %s', $repository, $message));
+    }
+
+    private function downloadArchiveWithCurlCommand(string $repository, string $temporaryArchivePath): void
+    {
+        $command = PHP_OS_FAMILY === 'Windows'
+            ? ['curl.exe', '-L', '--fail', '--silent', '--show-error', '--output', $temporaryArchivePath, $repository]
+            : ['curl', '-L', '--fail', '--silent', '--show-error', '--output', $temporaryArchivePath, $repository];
+
+        try {
+            $this->runCommand($command, self::DOWNLOAD_TIMEOUT_SECONDS + 15, 'curl command');
+        } catch (\Throwable $exception) {
+            @unlink($temporaryArchivePath);
+            throw $exception;
+        }
+
+        if (!is_file($temporaryArchivePath) || filesize($temporaryArchivePath) === 0) {
+            @unlink($temporaryArchivePath);
+            throw new \RuntimeException(sprintf('curl command downloaded an empty archive: %s', $repository));
+        }
+    }
+
+    private function canUseCurlCommand(): bool
+    {
+        return PHP_OS_FAMILY === 'Windows' || DIRECTORY_SEPARATOR === '/';
+    }
+
+    private function extractArchiveFile(string $archivePath, string $destination): void
+    {
+        $extension = $this->detectArchiveExtension($archivePath);
+
+        if ($extension === '.zip') {
+            $this->extractZipArchive($archivePath, $destination);
+            return;
+        }
+
+        $this->extractTarArchive($archivePath, $destination, $extension);
+    }
+
+    private function extractZipArchive(string $archivePath, string $destination): void
+    {
+        if (!class_exists(\ZipArchive::class)) {
+            throw new \RuntimeException(sprintf('ZipArchive is required to extract archive: %s', $archivePath));
+        }
+
+        $zip = new \ZipArchive();
+        $result = $zip->open($archivePath);
+        if ($result !== true) {
+            throw new \RuntimeException(sprintf('Failed to open zip archive: %s', $archivePath));
+        }
+
+        if (!$zip->extractTo($destination)) {
+            $zip->close();
+            throw new \RuntimeException(sprintf('Failed to extract zip archive: %s', $archivePath));
+        }
+
+        $zip->close();
+    }
+
+    private function extractTarArchive(string $archivePath, string $destination, string $extension): void
+    {
+        if (!class_exists(\PharData::class)) {
+            throw new \RuntimeException(sprintf('PharData is required to extract archive: %s', $archivePath));
+        }
+
+        $pathToExtract = $archivePath;
+        $temporaryTarPath = null;
+
+        if ($extension === '.tgz' || $extension === '.tar.gz') {
+            $temporaryTarPath = preg_replace('/(\.tgz|\.tar\.gz)$/i', '.tar', $archivePath);
+            if (!is_string($temporaryTarPath) || $temporaryTarPath === '') {
+                throw new \RuntimeException(sprintf('Failed to derive tar path from archive: %s', $archivePath));
+            }
+
+            if (is_file($temporaryTarPath)) {
+                @unlink($temporaryTarPath);
+            }
+
+            $archive = new \PharData($archivePath);
+            $archive->decompress();
+            $pathToExtract = $temporaryTarPath;
+        }
+
+        try {
+            $archive = new \PharData($pathToExtract);
+            $archive->extractTo($destination, null, true);
+        } finally {
+            if ($temporaryTarPath !== null && is_file($temporaryTarPath)) {
+                @unlink($temporaryTarPath);
+            }
+        }
+    }
+
+    private function detectArchiveExtension(string $path): string
+    {
+        $normalized = strtolower(str_replace('\\', '/', $path));
+
+        foreach (['.tar.gz', '.tgz', '.tar', '.zip'] as $extension) {
+            if (str_ends_with($normalized, $extension)) {
+                return $extension;
+            }
+        }
+
+        throw new \RuntimeException(sprintf('Unsupported archive format: %s', $path));
+    }
+
     private function isLocalPath(string $repository): bool
     {
-        if (preg_match('#^[A-Za-z]:[\\\\/]#', $repository) === 1) {
+        if (preg_match('#^[A-Za-z]:[\\/]#', $repository) === 1) {
             return true;
         }
 
@@ -88,7 +339,7 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
     /**
      * @param list<string> $command
      */
-    private function run(array $command, int $timeoutSeconds): string
+    private function runCommand(array $command, int $timeoutSeconds, string $failureLabel): string
     {
         $descriptors = [
             0 => ['pipe', 'r'],
@@ -98,7 +349,7 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
 
         $process = proc_open($command, $descriptors, $pipes, null, null, ['bypass_shell' => true]);
         if (!is_resource($process)) {
-            throw new \RuntimeException('Failed to start git process.');
+            throw new \RuntimeException(sprintf('Failed to start %s process.', $failureLabel));
         }
 
         fclose($pipes[0]);
@@ -128,7 +379,7 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
                 fclose($pipes[2]);
                 proc_close($process);
 
-                throw new \RuntimeException(sprintf('git command timed out after %d seconds.', $timeoutSeconds));
+                throw new \RuntimeException(sprintf('%s timed out after %d seconds.', $failureLabel, $timeoutSeconds));
             }
 
             usleep(200000);
@@ -146,7 +397,7 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
                 $message = trim((string) $stdout);
             }
 
-            throw new \RuntimeException($message === '' ? 'git command failed.' : $message);
+            throw new \RuntimeException($message === '' ? ($failureLabel . ' failed.') : $message);
         }
 
         return (string) $stdout;
@@ -164,5 +415,29 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
         }
 
         @proc_terminate($process);
+    }
+
+    private function removeDirectoryContents(string $path): void
+    {
+        if (!is_dir($path)) {
+            return;
+        }
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ($iterator as $item) {
+            $itemPath = $item->getPathname();
+            @chmod($itemPath, 0777);
+
+            if ($item->isDir()) {
+                @rmdir($itemPath);
+                continue;
+            }
+
+            @unlink($itemPath);
+        }
     }
 }

@@ -35,4 +35,15 @@ final class SymbolIndexTest extends TestCase
         self::assertNull($index->extensionForClass('DupClass'));
         self::assertCount(2, $index->getWarnings());
     }
+
+    public function testRepositoryDerivedNoisyFunctionsAreIgnored(): void
+    {
+        $loader = new SymbolFileLoader();
+        $index = $loader->load(__DIR__ . '/../Fixtures/symbols/repository-derived-noisy-symbols.json');
+
+        self::assertNull($index->extensionForFunction('count'));
+        self::assertNull($index->extensionForFunction('find'));
+        self::assertSame('phalcon', $index->extensionForFunction('phalcon_debug'));
+        self::assertSame('pcre', $index->extensionForFunction('preg_match'));
+    }
 }

@@ -18,7 +18,10 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
 {
     private readonly Parser $stubParser;
 
-    public function __construct(?Parser $stubParser = null)
+    public function __construct(
+        ?Parser $stubParser = null,
+        private readonly SymbolNoisePolicy $noisePolicy = new SymbolNoisePolicy(),
+    )
     {
         $this->stubParser = $stubParser ?? (new ParserFactory())->createForVersion(
             PhpVersion::fromString(PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION)
@@ -39,7 +42,7 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
 
         foreach ($files as $file) {
             $basename = strtolower(basename($file));
-            if (str_ends_with($basename, '.stub.php')) {
+            if (str_ends_with($basename, '.stub.php') || str_ends_with($basename, '.stubs.php')) {
                 $added = $this->extractFromStubFile($file, $functions, $classes);
                 if ($added) {
                     $symbolSources['stub'] = true;
@@ -66,7 +69,37 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
         }
 
         if ($functions === [] && $classes === []) {
-            throw new SymbolException(sprintf('No public extension symbols detected in repository: %s', $repositoryUrl));
+            if (!$this->hasExtensionEvidence($files)) {
+                throw new SymbolException(sprintf('No public extension symbols detected in repository: %s', $repositoryUrl));
+            }
+
+            $definition = $this->buildDefinition(
+                sourceReference: $sourceReference,
+                repositoryUrl: $repositoryUrl,
+                functions: [],
+                classes: [],
+                symbolSources: [],
+                methodCount: 0,
+                hasUserlandSymbols: false,
+            );
+
+            return new ExtractedExtensionSymbols(
+                extension: $extensionName,
+                definition: $definition,
+                functionCount: 0,
+                classCount: 0,
+                methodCount: 0,
+            );
+        }
+
+        $filteredFunctions = [];
+        foreach (array_keys($functions) as $functionName) {
+            if (!$this->noisePolicy->shouldDropImportedFunction($extensionName, $functionName)) {
+                continue;
+            }
+
+            unset($functions[$functionName]);
+            $filteredFunctions[] = $functionName;
         }
 
         ksort($functions);
@@ -87,15 +120,21 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
         $sources = array_keys($symbolSources);
         sort($sources);
 
-        $definition = [
-            'version' => $sourceReference ?? false,
-            'functions' => array_values($functionNames),
-            'classes' => $classes,
-            'source_repositories' => [$repositoryUrl],
-            'source_references' => $sourceReference !== null ? [$sourceReference] : [],
-            'symbol_sources' => $sources,
-            'generated_at' => gmdate('c'),
-        ];
+        $definition = $this->buildDefinition(
+            sourceReference: $sourceReference,
+            repositoryUrl: $repositoryUrl,
+            functions: array_values($functionNames),
+            classes: $classes,
+            symbolSources: $sources,
+            methodCount: $methodCount,
+            hasUserlandSymbols: true,
+        );
+
+        if ($filteredFunctions !== []) {
+            natcasesort($filteredFunctions);
+            $definition['filtered_functions'] = array_values($filteredFunctions);
+            $definition['filter_reason'] = 'high-ambiguity repository-derived function names';
+        }
 
         return new ExtractedExtensionSymbols(
             extension: $extensionName,
@@ -106,6 +145,62 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
         );
     }
 
+    /**
+     * @param list<string> $files
+     */
+    private function hasExtensionEvidence(array $files): bool
+    {
+        foreach ($files as $file) {
+            $basename = strtolower(basename($file));
+            if (in_array($basename, ['config.m4', 'config.w32', 'package.xml', 'package2.xml'], true)) {
+                return true;
+            }
+
+            if (!preg_match('/\.(?:c|cc|cpp|h)$/i', $basename)) {
+                continue;
+            }
+
+            $content = file_get_contents($file);
+            if ($content === false) {
+                continue;
+            }
+
+            if (preg_match('/\b(?:zend_module_entry|PHP_MINIT_FUNCTION|PHP_MSHUTDOWN_FUNCTION|PHP_RINIT_FUNCTION|PHP_RSHUTDOWN_FUNCTION)\b/', $content) === 1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<string> $functions
+     * @param array<string, array{methods: list<string>}> $classes
+     * @param list<string> $symbolSources
+     * @return array<string, mixed>
+     */
+    private function buildDefinition(
+        ?string $sourceReference,
+        string $repositoryUrl,
+        array $functions,
+        array $classes,
+        array $symbolSources,
+        int $methodCount,
+        bool $hasUserlandSymbols,
+    ): array {
+        return [
+            'version' => $sourceReference ?? false,
+            'functions' => $functions,
+            'classes' => $classes,
+            'source_repositories' => [$repositoryUrl],
+            'source_references' => $sourceReference !== null ? [$sourceReference] : [],
+            'symbol_sources' => $symbolSources,
+            'has_userland_symbols' => $hasUserlandSymbols,
+            'usage_detection' => $hasUserlandSymbols ? 'source_call_symbols' : 'declaration_or_configuration',
+            'method_count' => $methodCount,
+            'generated_at' => gmdate('c'),
+        ];
+    }
     /**
      * @return list<string>
      */
@@ -264,6 +359,10 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
 
                 $classes[$className] ??= ['methods' => []];
                 foreach ($node->getMethods() as $method) {
+                    if (!$method->isPublic()) {
+                        continue;
+                    }
+
                     $classes[$className]['methods'][strtolower($method->name->toString())] = true;
                 }
             }
@@ -371,3 +470,5 @@ final class ExtensionSourceSymbolExtractor implements ExtensionSymbolExtractorIn
         return $count;
     }
 }
+
+

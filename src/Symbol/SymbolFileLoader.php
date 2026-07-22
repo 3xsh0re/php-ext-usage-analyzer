@@ -6,6 +6,10 @@ namespace ExtScan\Symbol;
 
 final class SymbolFileLoader
 {
+    public function __construct(private readonly SymbolNoisePolicy $noisePolicy = new SymbolNoisePolicy())
+    {
+    }
+
     public function load(string $path): ExtensionIndex
     {
         return ExtensionIndex::fromSymbolData($this->loadPayload($path));
@@ -91,10 +95,15 @@ final class SymbolFileLoader
                     ];
                 }
 
+                $isRepositoryDerived = $this->noisePolicy->isRepositoryDerived($extensionData);
                 $functions = $extensionData['functions'] ?? [];
                 if (is_array($functions)) {
                     foreach ($functions as $functionName) {
                         if (!is_string($functionName)) {
+                            continue;
+                        }
+
+                        if ($isRepositoryDerived && $this->noisePolicy->shouldDropImportedFunction($normalizedExtension, $functionName)) {
                             continue;
                         }
 

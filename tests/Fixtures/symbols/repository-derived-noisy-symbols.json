@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-22T12:00:00+00:00"
+  },
+  "extensions": {
+    "phalcon": {
+      "version": "v5.17.0",
+      "functions": [
+        "count",
+        "find",
+        "phalcon_debug"
+      ],
+      "classes": {},
+      "source_repositories": [
+        "https://github.com/phalcon/cphalcon"
+      ],
+      "symbol_sources": [
+        "c_macros"
+      ]
+    },
+    "pcre": {
+      "version": "8.2.32",
+      "functions": [
+        "preg_match"
+      ],
+      "classes": {}
+    }
+  }
+}

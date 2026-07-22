@@ -1,7 +1,7 @@
 https://github.com/ph4r05/php_aho_corasick
 https://github.com/weadtech/ahpd_lib
 https://github.com/shyim/akari
-http://svn.php.net/pecl/amfext/
+https://pecl.php.net/get/amfext-0.9.2.tgz
 https://github.com/nicofff/ammonia-php-rs
 https://github.com/pdezwart/php-amqp | https://github.com/php-amqp/php-amqp
 https://github.com/AOP-PHP/AOP
@@ -10,7 +10,7 @@ https://github.com/yorambh/apacheaccessor
 http://git.php.net/?p=pecl/caching/apc.git
 https://github.com/krakjoe/apcu
 http://github.com/krakjoe/apcu-bc
-http://svn.php.net/pecl/apd
+https://pecl.php.net/get/apd-1.0.1.tgz
 https://github.com/m6w6/ext-apfd
 https://github.com/patrickallaert/php-apm
 https://github.com/solarwinds/apm-php-ext
@@ -26,81 +26,75 @@ https://gitlab.com/libaura/ext-aura
 https://github.com/awslabs/aws-crt-php
 https://github.com/legalthings/base58-php-ext
 https://github.com/ChernegaSergiy/battery-php-ext
-http://svn.php.net/pecl/bbcode
-http://svn.php.net/pecl/bcompiler
+https://pecl.php.net/get/bbcode-1.0.3b1.tgz
+https://pecl.php.net/get/bcompiler-1.0.2.tgz
 https://github.com/arshidkv12/beast-x
-https://bitbucket.org/stelzek/ext-php-rs-bignum/
 https://github.com/binpack/binpack-php
 https://github.com/ptondereau/biscuit-php
 https://github.com/php/pecl-numbers-bitset
 https://github.com/cypherbits/php-blake3 | https://github.com/regexp1987/blake3
 https://github.com/php/pecl-php-blenc
 https://github.com/brandonbronisz/php-bloom
-http://svn.php.net/pecl/bloomy
+https://pecl.php.net/get/bloomy-0.1.0.tgz
 https://github.com/kjdev/php-ext-brotli
 https://github.com/deminy/php-bsdiff
 https://github.com/bshaffer/grpc-php-ext
-http://svn.php.net/pecl/bz2_filter
+https://pecl.php.net/get/bz2_filter-1.1.0.tgz
 https://github.com/kjdev/php-ext-bzip3
 https://github.com/ericmann/ext-c2pa
 https://github.com/gtkforphp/cairo | https://github.com/MarcelBolten/php-cairo
-http://cairo-wrapper.php-baustelle.de/trac/browser/trunk
 https://github.com/datastax/php-driver | https://github.com/he4rt/scylladb-php-driver
 https://github.com/kjdev/php-ext-cedar
 http://github.com/lcastelli/chdb
 https://github.com/Sanix-Darker/cisv-php
-http://svn.php.net/pecl/classkit/
+https://pecl.php.net/get/classkit-0.4.tgz
 https://github.com/lstrojny/php-cld
 https://github.com/iliaal/php_clickhouse | https://github.com/lucasacoutinho/ext-clickhouse
-http://svn.php.net/pecl/clips
+https://pecl.php.net/get/clips-0.5.0.tgz
 https://github.com/krakjoe/cmark
-http://cvs.ghostdrivers.net
 https://github.com/colopl/php-colopl_bc
 https://github.com/colopl/php-colopl_timeshifter
 https://github.com/krakjoe/componere
 https://github.com/mailmug/corefill
 https://github.com/couchbase/couchbase-php-client
 https://github.com/m6w6/ext-courierauth
-http://svn.php.net/pecl/crack
-http://svn.php.net/pecl/crack
+https://pecl.php.net/get/crack-0.4.tgz
+https://pecl.php.net/get/crack_dll-0.4.tgz
 https://github.com/awesomized/crc-fast-php-ext
 https://github.com/bukka/php-crypto
 https://gitlab.com/Girgias/csv-php-extension | https://gitlab.com/Girgias/csv-php-extension.git
-http://svn.php.net/viewvc/pecl/cubrid/
-http://svn.php.net/pecl/cvsclient
+https://pecl.php.net/get/CUBRID-10.1.0.0002.tgz
+https://pecl.php.net/get/cvsclient-0.2.tgz
 https://github.com/DataDog/dd-trace-php
-http://svn.php.net/pecl/date
-http://delphinux.ghostdrivers.ath.cx/cgi-bin/cvsweb.cgi
+https://pecl.php.net/get/date_time-0.1.tgz
 https://github.com/php/pecl-database-dbase
-http://svn.php.net/pecl/dbdo/
+https://pecl.php.net/get/DBDO-0.1.0.tgz
 https://github.com/derickr/pecl-dbus
-http://svn.php.net/pecl/dbx
+https://pecl.php.net/get/dbx-1.1.2.tgz
 https://github.com/php-decimal/ext-decimal | https://github.com/php-decimal/extension
 https://github.com/symfony/php-ext-deepclone
 https://github.com/php/pecl-system-dio
 https://github.com/el7cosmos/dirs-php
-http://svn.php.net/pecl/docblock
+https://pecl.php.net/get/docblock-0.2.0.tgz
 https://github.com/DmitryKoterov/dom_varimport
-http://svn.php.net/pecl/doublemetaphone/
-http://svn.php.net/pecl/drizzle/
+https://pecl.php.net/get/doublemetaphone-1.0.1.tgz
+https://pecl.php.net/get/drizzle-0.4.2.tgz
 https://github.com/SeasX/PHP-Druid
 http://github.com/php-ds/ext-ds | https://github.com/php-ds/ext-ds
-http://svn.php.net/pecl/dtrace/
+https://pecl.php.net/get/DTrace-1.0.3.tgz
 https://github.com/chrisBirmingham/duckeh | https://github.com/satur-io/duckdb
 https://github.com/php-ecma-intl/ext
 https://github.com/rosmanov/pecl-eio
-http://svn.php.net/pecl/enchant
+https://pecl.php.net/get/enchant-1.1.0.tgz
 https://github.com/beberlei/env
 https://github.com/moebrowne/erased-generics
-https://bitbucket.org/osmanov/pecl-ev | https://bitbucket.org/osmanov/pecl-ev/src
-https://bitbucket.org/osmanov/pecl-event | https://bitbucket.org/osmanov/pecl-event/src
 https://github.com/axcherednikov/php-eventloop
 https://github.com/asgrim/example-pie-extension
 https://github.com/Bellangelo/example-pie-extension
 https://github.com/iliaal/php_excel | https://github.com/shuguroff/libxl_php8
 https://github.com/wikimedia/excimer
 https://github.com/php-win-ext/pecl-expect | https://github.com/sibaz/pecl-expect
-http://svn.php.net/pecl/fam/
+https://pecl.php.net/get/fam-5.0.1.tgz
 https://github.com/bukka/php-fann | https://github.com/coral-media/ext-fann
 https://github.com/iliaal/fast_uuid
 https://github.com/iliaal/fastchart
@@ -108,22 +102,21 @@ https://github.com/csvtoolkit/FastCSV-ext
 https://github.com/iliaal/fastjson
 https://github.com/php-io-extensions/fd
 http://git.php.net/?p=pecl/php/ffi.git
-http://svn.php.net/php/php-src/trunk/ext/fileinfo
-http://svn.php.net/php/php-src/trunk/ext/filter
+https://pecl.php.net/get/Fileinfo-1.0.4.tgz
+https://pecl.php.net/get/filter-0.11.0.tgz
 https://github.com/satwareAG/php-firebird
 https://github.com/flow-php/flow-php-ext
 https://github.com/Danack/fnbind
 https://github.com/Folk-Project/folk-releases
-http://svn.php.net/viewvc/pecl/framegrab/
-http://svn.php.net/pecl/freeimage
+https://pecl.php.net/get/framegrab-0.1.1.tgz
+https://pecl.php.net/get/FreeImage-0.1.tgz
 http://git.php.net/?p=pecl/internationalization/fribidi.git
 https://github.com/php-io-extensions/ftdi
-http://code.google.com/p/funcall/source/browse
 https://github.com/lstrojny/functional-php
-http://svn.php.net/pecl/fuse/
-http://svn.php.net/pecl/gdchart
+https://pecl.php.net/get/fuse-0.1.tgz
+https://pecl.php.net/get/GDChart-0.2.0.tgz
 https://github.com/php/pecl-networking-gearman
-http://svn.php.net/pecl/gender/
+https://pecl.php.net/get/gender-1.1.0.tgz
 https://github.com/php/pecl-networking-geoip | https://github.com/rlerdorf/geoip
 https://github.com/php-geospatial/geospatial
 https://github.com/mario-deluna/php-glfw | https://github.com/php-io-extensions/glfw
@@ -133,41 +126,39 @@ https://github.com/embedded-php/ext-gpio | https://github.com/php-io-extensions/
 https://github.com/alphashack/graphdat-sdk-php
 https://github.com/er1z/graphql-php-accelerator
 https://github.com/BSN4/grpc-php-rs | https://github.com/dkkoma/php-grpc-lite | https://github.com/extport/grpc | https://github.com/farazahmadkhan/grpc-pie-extension | https://github.com/grpc/grpc-php-ext | https://github.com/grpc/grpc/tree/master/src/php/ext/grpc | https://github.com/pie-extensions/grpc
-http://svn.php.net/viewvc/pecl/gupnp/trunk/
+https://pecl.php.net/get/gupnp-1.0.0.tgz
 https://github.com/jbboehr/php-handlebars
 http://git.php.net/?p=pecl/file_formats/haru.git
 https://github.com/beberlei/hdrhistogram-php
 https://github.com/beberlei/hdrhistogram-php
 https://github.com/masakielastic/php-ext-hello-rust
 https://github.com/masakielastic/php-ext-hello-zig
-http://svn.php.net/viewvc/pecl/hidef/trunk/
+https://pecl.php.net/get/hidef-0.1.13.tgz
 https://github.com/yiipress/highlighter
 https://github.com/hprose/hprose-pecl
 https://github.com/php/pecl-datetime-hrtime
-https://codeberg.org/Jumping-Beaver/HTML_Inspector_for_PHP
 https://github.com/xberg-io/html-to-markdown
-http://svn.php.net/pecl/htscanner
+https://pecl.php.net/get/htscanner-1.0.1.tgz
 https://github.com/m6w6/ext-http
 https://github.com/improved-php-library/http-message.git
-http://www.docuverse.de/cgi-bin/cvsview/cgi/viewcvs.cgi/ext_huffman/
 https://github.com/connorhu/php-hunspell
 https://github.com/embedded-php/ext-i2c | https://github.com/php-io-extensions/i2c
 https://github.com/php/pecl-database-ibm_db2
 https://github.com/ice/framework.git
 https://github.com/masakielastic/php-ext-icu4x
-http://svn.php.net/pecl/id3/
+https://pecl.php.net/get/id3-0.2.tgz
 https://github.com/castor-labs/php-ext-identifier
-http://svn.php.net/pecl/idn/
+https://pecl.php.net/get/idn-0.2.0.tgz
 https://github.com/igbinary/igbinary | https://github.com/igbinary/igbinary/ | https://github.com/pie-extensions/igbinary
 https://github.com/Imagick/imagick
 https://github.com/php/pecl-mail-imap
 https://github.com/TysonAndre/immutable_cache-pecl
-http://svn.php.net/pecl/ims
-http://svn.php.net/viewvc/pecl/inclued/trunk/
+https://pecl.php.net/get/IMS-0.1.1.tgz
+https://pecl.php.net/get/inclued-0.1.3.tgz
 https://github.com/DisplaceTech/ext-infer
-http://svn.php.net/pecl/ingres
+https://pecl.php.net/get/ingres-2.2.4.tgz
 https://github.com/arnaud-lb/php-inotify
-http://svn.php.net/pecl/intercept
+https://pecl.php.net/get/intercept-0.4.0.tgz
 https://github.com/cataphract/PECL-intl
 https://github.com/awesomized/ext-ion
 https://github.com/chrislim2888/IP2Location-PECL-Extension
@@ -175,7 +166,7 @@ https://github.com/ip2location/ip2proxy-pecl
 https://github.com/coral-media/ext-ir
 https://github.com/m6w6/ext-ircclient
 https://github.com/sqmk/pecl-jsmin
-http://svn.php.net/viewvc/php/php-src/trunk/ext/json/
+https://pecl.php.net/get/json-1.2.1.tgz
 https://github.com/m6w6/ext-json_post
 https://github.com/remicollet/pecl-json-c
 https://github.com/bukka/php-jsond
@@ -194,9 +185,9 @@ https://github.com/KislayPHP/queue
 https://github.com/KislayPHP/socket
 https://github.com/php/pecl-authentication-krb5
 https://github.com/kreuzberg-dev/kreuzberg-lts
-http://svn.php.net/pecl/ktaglib/
+https://pecl.php.net/get/KTaglib-0.2.0.tgz
 https://github.com/ianbarber/php-lapack
-http://svn.php.net/pecl/lchash | https://github.com/iliaal/lchash
+https://github.com/iliaal/lchash | https://pecl.php.net/get/lchash-0.9.1.tgz
 https://github.com/youkidearitai/legacy_mbstring
 https://github.com/reeze/php-leveldb
 http://git.php.net/?p=pecl/event/libevent.git
@@ -207,32 +198,31 @@ https://github.com/masakielastic/php-ext-llhttp
 https://github.com/alekitto/lopdf-php
 https://github.com/LSParrot/ext-lsparrot
 https://github.com/laruence/php-lua
-https://phabricator.wikimedia.org/diffusion/MLUS/repository/master/
 https://github.com/kjdev/php-ext-lz4
 https://github.com/nerou42/php-ext-lz4frame
 https://github.com/php/pecl-file_formats-lzf
 https://github.com/php/pecl-mail-mailparse
 https://github.com/cataphract/php-discount | https://github.com/yiipress/markdown
-http://svn.php.net/pecl/maxdb
+https://pecl.php.net/get/maxdb-7.6.00.38.tgz
 https://github.com/maxmind/MaxMind-DB-Reader-php | https://github.com/maxmind/MaxMind-DB-Reader-php-ext
 https://github.com/youkidearitai/mb_onig
 https://github.com/php/pecl-encryption-mcrypt
-http://svn.php.net/pecl/mcrypt_filter
-http://svn.php.net/pecl/mcve
+https://pecl.php.net/get/mcrypt_filter-0.1.0.tgz
+https://pecl.php.net/get/mcve-7.0.3.tgz
 https://github.com/eklausme/php-md4c
-http://svn.php.net/pecl/mdbtools
+https://pecl.php.net/get/mdbtools-1.0.0.tgz
 https://github.com/iliaal/mdparser
 https://github.com/websupport-sk/pecl-memcache
 https://github.com/php-memcached-dev/php-memcached
 https://github.com/arraypad/php-memoize
 https://github.com/arnaud-lb/php-memory-profiler
-http://svn.php.net/repository/pecl/memsession/trunk
+https://pecl.php.net/get/memsession-1.0.1.tgz
 http://git.php.net/?p=pecl/php/memtrack.git
 https://github.com/memvector/ext-memvector
 https://github.com/flavius/phpmeta
 https://github.com/phpolygon/php-metal-gpu
 https://github.com/alekitto/mjml-php
-http://svn.php.net/pecl/mnogosearch
+https://pecl.php.net/get/mnogosearch-1.0.0.tgz
 http://github.com/lstrojny/pecl-mogilefs
 https://github.com/chuan-yun/Molten
 http://github.com/mongodb/mongo-php-driver-legacy
@@ -245,71 +235,68 @@ https://github.com/php/pecl-database-mysql_xdevapi
 https://github.com/microsoft/mysqlnd_azure
 https://github.com/mariadb-corporation/mysqlnd_ed25519
 http://git.php.net/?p=pecl/database/mysqlnd_memcache.git;a=summary
-http://svn.php.net/viewvc/pecl/mysqlnd_ms/
+https://pecl.php.net/get/mysqlnd_ms-1.6.0.tgz
 https://github.com/mariadb-corporation/mysqlnd_parsec
-http://svn.php.net/viewvc/pecl/mysqlnd_qc/trunk/
-http://svn.php.net/viewvc/pecl/
-http://svn.php.net/pecl/ncurses
+https://pecl.php.net/get/mysqlnd_qc-1.2.0.tgz
+https://pecl.php.net/get/mysqlnd_uh-0.1.0a1.tgz
+https://pecl.php.net/get/ncurses-1.0.2.tgz
 https://github.com/sheunl/numpower
-http://svn.php.net/pecl/Net_Gopher
-http://svn.php.net/pecl/newt
+https://pecl.php.net/get/Net_Gopher-1.0.0.tgz
+https://pecl.php.net/get/newt-1.2.9.tgz
 https://github.com/varionlabs/ext-nghttp2
 https://github.com/yunnian/php-nsq
 https://github.com/php/pecl-web_services-oauth
-http://svn.php.net/viewvc/pecl/ocal/trunk/
+https://pecl.php.net/get/ocal-1.0.0.tgz
 https://github.com/php/pecl-database-oci8
-http://cvs.sourceforge.net/viewcvs.py/odbtp/odbtp/php/ext/odbtp/
-http://svn.php.net/pecl/oggvorbis
+https://pecl.php.net/get/oggvorbis-0.2.tgz
 https://github.com/ponup/php-openal
 https://github.com/coral-media/ext-openblas
 https://github.com/census-instrumentation/opencensus-php
-http://svn.php.net/pecl/opendirectory
+https://pecl.php.net/get/opendirectory-0.2.6.tgz
 https://github.com/ponup/php-opengl
 https://github.com/openswoole | https://github.com/openswoole/ext-openswoole
 https://github.com/open-telemetry/opentelemetry-php-instrumentation
 https://github.com/Arthur1/opentelemetry-php74-instrumentation
 https://github.com/jb-lopez/pecl-php-operator | https://github.com/jb-lopez/php-operators
-http://svn.php.net/pecl/optimizer
+https://pecl.php.net/get/optimizer-0.1alpha1.tgz
 https://github.com/secudoc/php-liboqs
 https://github.com/krakjoe/ort
 https://github.com/brettmc/otel-php-rust
 https://github.com/jaapio/php-pagefind
 https://github.com/amishmm/php-pam/
-http://svn.php.net/pecl/paradox
+https://pecl.php.net/get/Paradox-1.4.3.tgz
 https://github.com/krakjoe/parallel
-http://svn.php.net/pecl/params
+https://pecl.php.net/get/params-1.0.tgz
 https://github.com/weltling/parle
 https://github.com/ptondereau/php-arrow-rs-ext
-http://svn.php.net/pecl/parse_tree/
+https://pecl.php.net/get/Parse_Tree-0.1.4.tgz
 http://git.php.net/?p=pecl/php/parsekit.git
 https://github.com/krakjoe/pcov
 https://github.com/flaupretre/pecl-pcs
 https://github.com/pcsc-for-php/pcsc
 https://github.com/php/pecl-text-pdflib
-http://svn.php.net/pecl/pdo_4d
+https://pecl.php.net/get/PDO_4D-0.3.tgz
 https://github.com/lucasacoutinho/ext-clickhouse-pdo
-http://cubridinterface.svn.sourceforge.net/viewvc/cubridinterface/pdo/
-http://svn.php.net/pecl/pdo_dblib
+https://pecl.php.net/get/PDO_DBLIB-1.0.tgz
 https://github.com/iliaal/pdo_duckdb | https://github.com/thomas-0816/pdo-duckdb-php
 https://github.com/satwareAG/pdo-fbird
-http://svn.php.net/pecl/pdo_firebird
+https://pecl.php.net/get/PDO_FIREBIRD-0.2.tgz
 https://github.com/php/pecl-database-pdo_ibm
 https://github.com/php/pecl-database-pdo_oci
-http://svn.php.net/pecl/pdo_odbc
-http://svn.php.net/pecl/pdo_pgsql
-http://svn.php.net/pecl/pdo_sqlite
+https://pecl.php.net/get/PDO_ODBC-1.0.1.tgz
+https://pecl.php.net/get/PDO_PGSQL-1.0.2.tgz
+https://pecl.php.net/get/PDO_SQLITE-1.0.1.tgz
 https://github.com/Microsoft/msphpsql
 https://github.com/bearlord/pdo_taos
 https://github.com/SakiTakamachi/pdo_tsurugi
 http://git.php.net/?p=pecl/database/pdo_user.git;a=summary
 https://github.com/php/pecl-file_system-xattr
-http://svn.php.net/pear/PECL_Gen
+https://pecl.php.net/get/PECL_Gen-0.9.9.tgz
 https://github.com/m6w6/ext-http
-http://public.perforce.com:8080/@md=d&cd=//guest/jon_parise/api/php/&ra=s&c=SI0@//guest/jon_parise/api/php/?ac=83
-http://svn.php.net/pecl/perl
+https://pecl.php.net/get/perl-1.0.1.tgz
 https://github.com/flow-php/pg-query-ext
 https://github.com/phalcon/cphalcon
-http://svn.php.net/pecl/phar
+https://pecl.php.net/get/phar-2.0.0.tgz
 https://github.com/krakjoe/phathom-ext
 https://github.com/php/pecl-file_system-phdfs
 https://github.com/capotej/pheme
@@ -328,7 +315,7 @@ https://github.com/XOlegator/pinba_extension
 https://github.com/pinpoint-apm/pinpoint-c-agent
 https://github.com/gamringer/php-pkcs11 | https://github.com/gamringer/php-pkcs11.git
 https://github.com/tvlooy/php-pledge
-http://svn.php.net/pecl/pop3
+https://pecl.php.net/get/POP3-1.0.2.tgz
 https://github.com/php-io-extensions/posi
 https://github.com/m6w6/ext-pq
 https://github.com/paragonie/ext-pqcrypto
@@ -361,17 +348,17 @@ https://github.com/rnpgp/php-rnp/
 https://git.remirepo.net/cgit/tools/php-rpminfo.git/ | https://github.com/remicollet/rpminfo
 http://git.php.net/?p=pecl/file_formats/rpmreader.git
 https://github.com/php/pecl-processing-rrd
-http://svn.php.net/viewvc/pecl/rsvg
-http://svn.php.net/viewvc/pecl/rsync
+https://pecl.php.net/get/rsvg-0.1.1.tgz
+https://pecl.php.net/get/rsync-0.1.0.tgz
 https://github.com/zenovich/runkit
 https://github.com/runkit7/runkit7
-http://svn.php.net/pecl/sam
+https://pecl.php.net/get/sam-1.1.0.tgz
 https://github.com/krakjoe/sandbox
-http://svn.php.net/viewvc/pecl/sasl/
+https://pecl.php.net/get/sasl-0.1.0.tgz
 https://github.com/shyim/php-sasso
-http://svn.php.net/pecl/sdo
+https://pecl.php.net/get/SCA_SDO-1.2.4.tgz
 https://github.com/scoutapp/scout-apm-php-ext
-http://svn.php.net/viewvc/pecl/scream/
+https://pecl.php.net/get/scream-0.1.0.tgz
 https://github.com/aheinze/ScriptLiteExt
 https://github.com/DomBlack/php-scrypt
 https://github.com/ponup/phpsdl
@@ -386,7 +373,7 @@ https://github.com/SeasX/SeasLog
 https://github.com/SeasX/SeasSnowflake
 https://github.com/1ma/secp256k1-nostr-php
 https://github.com/php/pecl-security-selinux
-http://svn.php.net/pecl/shp/
+https://pecl.php.net/get/shape-0.9.2.tgz
 https://github.com/crazyxman/simdjson_php
 https://github.com/awesomized/simdjson-plus-php-ext
 https://github.com/awesomized/simdutf-php-ext
@@ -401,11 +388,10 @@ http://git.php.net/?p=pecl/search_engine/sphinx.git
 https://github.com/embedded-php/ext-spi | https://github.com/php-io-extensions/spi
 https://github.com/christopherobin/php-spidermonkey
 https://github.com/Goldziher/spikard
-http://svn.php.net/pecl/spl_types/
-http://svn.php.net/pecl/spread
+https://pecl.php.net/get/SPL_Types-0.4.0.tgz
+https://pecl.php.net/get/spread-2.1.0.tgz
 https://github.com/NoiseByNorthwest/php-spx
-http://svn.php.net/viewvc/pecl/sqlite
-http://trac.macvicar.net/sqlite3/
+https://pecl.php.net/get/SQLite-1.0.3.tgz
 https://github.com/Microsoft/msphpsql
 https://github.com/praswicaksono/ext-sqlx
 https://github.com/php/pecl-text-ssdeep
@@ -414,7 +400,7 @@ https://github.com/GoogleCloudPlatform/stackdriver-debugger-php-extension
 https://github.com/iliaal/statgrab
 https://github.com/php/pecl-math-stats
 https://github.com/hmennen90/php-steamworks
-http://svn.php.net/pecl/stem/
+https://pecl.php.net/get/stem-1.5.1.tgz
 https://github.com/php/pecl-tools-stomp
 https://github.com/krakjoe/strict
 https://github.com/masakielastic/php-ext-striter
@@ -430,15 +416,15 @@ https://github.com/php-win-ext/pecl-system-sync | https://github.com/php/pecl-sy
 https://github.com/nerou42/php-ext-systemd
 https://github.com/TA-Lib/ext-ta-lib
 https://github.com/laruence/taint
-http://svn.php.net/pecl/tcc/
+https://pecl.php.net/get/tcc-0.1.2.tgz
 https://github.com/php/pecl-networking-tcpwrap
 http://git.php.net/?p=pecl/database/tdb.git
 https://github.com/TysonAndre/pecl-teds
 https://github.com/RubixML/Tensor
 https://github.com/adsr/termbox-php
 https://github.com/prateekbhujel/php-terminal
-http://svn.php.net/viewvc/pecl/textcat/
-http://svn.php.net/pecl/tidy
+https://pecl.php.net/get/TextCat-0.2.0.tgz
+https://pecl.php.net/get/tidy-1.2.tgz
 https://github.com/hnw/php-timecop
 https://github.com/php/pecl-datetime-timezonedb
 https://github.com/webrek/tokenizers
@@ -450,7 +436,7 @@ https://github.com/derickr/pecl-translit
 https://github.com/xberg-io/tree-sitter-language-pack
 https://github.com/xocdr/ext-tui
 https://github.com/DisplaceTech/ext-turbovec
-http://svn.php.net/pecl/txforward/
+https://pecl.php.net/get/txforward-1.0.7.tgz
 https://github.com/carthage-software/ext-typst
 https://github.com/embedded-php/ext-uart | https://github.com/php-io-extensions/uart
 https://github.com/felipensp/php-udis86
@@ -464,7 +450,7 @@ https://github.com/amphp/ext-uv
 https://github.com/pinepain/php-v8
 https://github.com/preillyme/v8js/ | https://github.com/standa/php-v8js
 https://github.com/valkey-io/valkey-glide-php
-http://svn.php.net/pecl/valkyrie/
+https://pecl.php.net/get/Valkyrie-0.1.tgz
 https://github.com/TysonAndre/var_representation
 https://github.com/php-win-ext/pecl-caching-varnish | https://github.com/php/pecl-caching-varnish
 https://github.com/phpolygon/php-vio
@@ -472,7 +458,7 @@ https://github.com/libvips/php-vips-ext
 https://github.com/derickr/vld
 https://github.com/phpolygon/php-vulkan
 https://github.com/wasmerio/php-ext-wasm
-http://svn.php.net/viewvc/pecl/wbxml/trunk/
+https://pecl.php.net/get/WBXML-1.0.3.tgz
 https://github.com/colder/php-weakref
 https://github.com/tysonandre/pecl-weakreference_bc
 https://github.com/axcherednikov/php-websocket
@@ -480,10 +466,10 @@ https://github.com/bangbangda/wecomarchive
 https://github.com/luwes/wesc-php
 https://github.com/DisplaceTech/ext-whisper
 https://github.com/wikimedia/mediawiki-php-wikidiff2
-http://svn.php.net/pecl/win32ps
-http://svn.php.net/pecl/win32ps/
+https://pecl.php.net/get/win32ps-1.0.1.tgz
+https://pecl.php.net/get/win32ps_dll-1.0.1.tgz
 https://github.com/win32service/win32service
-http://svn.php.net/pecl/win32std
+https://pecl.php.net/get/win32std-1.0.tgz
 https://github.com/php/pecl-caching-wincache
 http://github.com/wxphp/wxphp
 https://github.com/php/pecl-file_system-xattr
@@ -494,21 +480,21 @@ https://github.com/php/pecl-text-xdiff
 https://github.com/longxinH/xhprof
 https://github.com/viest/php-ext-xlswriter
 https://github.com/php/pecl-xml-xmldiff
-http://svn.php.net/php-src/ext/xmlreader/
+https://pecl.php.net/get/xmlReader-1.0.1.tgz
 https://github.com/php/pecl-networking-xmlrpc
-http://svn.php.net/pecl/xmlrpci
-http://svn.php.net/pecl/xmlwriter
+https://pecl.php.net/get/XMLRPCi-1.0.tgz
+https://pecl.php.net/get/xmlwriter-2.0.4.tgz
 https://git.php.net/?p=pecl%2Fmultimedia%2Fxmp.git
 https://github.com/remicollet/php-xpass
-http://svn.php.net/pecl/xrange/
-http://svn.php.net/pecl/xslcache
+https://pecl.php.net/get/xrange-1.3.2.tgz
+https://pecl.php.net/get/xslcache-0.7.2.tgz
 https://github.com/horde/ext-xxhash
 https://github.com/xxtea/xxtea-pecl
 https://github.com/codemasher/php-ext-xz | https://github.com/mateuszanella/php-ext-xz
 https://github.com/laruence/yac
 https://github.com/laruence/yaconf
 https://github.com/laruence/yaf
-http://svn.php.net/pecl/yami
+https://pecl.php.net/get/yami-1.0.1.tgz
 https://github.com/php/pecl-file_formats-yaml
 https://github.com/laruence/yar
 https://github.com/indexdata/phpyaz
@@ -516,9 +502,9 @@ http://git.php.net/?p=pecl/networking/yp.git
 https://github.com/sibidharan/ext-zealphp
 http://github.com/zendtech/ZendOptimizerPlus
 https://github.com/zephir-lang/php-zephir-parser
-http://svn.php.net/pecl/zeroconf/
+https://pecl.php.net/get/zeroconf-1.0.tgz
 https://github.com/pierrejoye/php_zip
-http://svn.php.net/pecl/zlib_filter
+https://pecl.php.net/get/zlib_filter-1.1.tgz
 https://github.com/chrisBirmingham/phpzmq | https://github.com/zeromq/php-zmq
 https://github.com/php-zookeeper/php-zookeeper
 https://github.com/kjdev/php-ext-zstd

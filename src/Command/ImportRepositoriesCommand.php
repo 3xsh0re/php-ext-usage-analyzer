@@ -13,6 +13,9 @@ final class ImportRepositoriesCommand
 {
     private const DEFAULT_CATALOG_PATH = 'resources/symbols/ext-symbols.json';
     private const DEFAULT_CACHE_DIR = 'output/repository-cache';
+    private const STATUS_IMPORTED = 'imported';
+    private const STATUS_NO_PUBLIC_SYMBOLS = 'no_public_symbols';
+    private const STATUS_FAILED = 'failed';
 
     public function __construct(
         private readonly ExtensionRepositoryImporterInterface $importer = new ExtensionRepositoryImporter(),
@@ -29,6 +32,10 @@ final class ImportRepositoriesCommand
         $catalogPath = self::DEFAULT_CATALOG_PATH;
         $cacheDir = self::DEFAULT_CACHE_DIR;
         $keepCache = false;
+        $statusFile = null;
+        $remainingFile = null;
+        $skipAttempted = false;
+        $retryKnown = false;
 
         $argumentCount = count($args);
 
@@ -77,6 +84,36 @@ final class ImportRepositoriesCommand
 
             if ($arg === '--keep-cache') {
                 $keepCache = true;
+                continue;
+            }
+
+            if (str_starts_with($arg, '--status-file=')) {
+                $statusFile = substr($arg, strlen('--status-file='));
+                continue;
+            }
+
+            if ($arg === '--status-file' && isset($args[$index + 1])) {
+                $statusFile = $args[++$index];
+                continue;
+            }
+
+            if (str_starts_with($arg, '--remaining-file=')) {
+                $remainingFile = substr($arg, strlen('--remaining-file='));
+                continue;
+            }
+
+            if ($arg === '--remaining-file' && isset($args[$index + 1])) {
+                $remainingFile = $args[++$index];
+                continue;
+            }
+
+            if ($arg === '--skip-attempted') {
+                $skipAttempted = true;
+                continue;
+            }
+
+            if ($arg === '--retry-known') {
+                $retryKnown = true;
             }
         }
 
@@ -86,16 +123,70 @@ final class ImportRepositoriesCommand
             return Application::EXIT_INVALID_ARGUMENT;
         }
 
-        try {
-            $result = $this->importer->import(
-                targets: $resolvedTargets,
-                catalogPath: ConfigLoader::normalizeAbsolutePath($catalogPath),
-                cacheDirectory: ConfigLoader::normalizeAbsolutePath($cacheDir),
-                keepCache: $keepCache,
-            );
-        } catch (\Throwable $exception) {
-            fwrite(STDERR, $exception->getMessage() . PHP_EOL);
-            return Application::EXIT_ERROR;
+        $catalogPath = ConfigLoader::normalizeAbsolutePath($catalogPath);
+        $cacheDir = ConfigLoader::normalizeAbsolutePath($cacheDir);
+        $statusFile = $this->resolveStatusFile($statusFile, $repositoryFile);
+        $remainingFile = $remainingFile === null ? null : ConfigLoader::normalizeAbsolutePath($remainingFile);
+        $knownStatuses = $statusFile === null || $retryKnown ? [] : $this->loadTargetStatuses($statusFile);
+
+        $result = [
+            'catalog_path' => str_replace('\\', '/', $catalogPath),
+            'imported' => [],
+            'failed' => [],
+            'skipped' => [],
+        ];
+
+        foreach ($resolvedTargets as $target) {
+            $knownStatus = $knownStatuses[$target->label]['status'] ?? null;
+            if (is_string($knownStatus) && $this->shouldSkipKnownStatus($knownStatus, $skipAttempted)) {
+                $result['skipped'][] = [
+                    'target' => $target->label,
+                    'repository' => implode(' | ', $target->repositories),
+                    'status' => $knownStatus,
+                ];
+                continue;
+            }
+
+            try {
+                $targetResult = $this->importer->import(
+                    targets: [$target],
+                    catalogPath: $catalogPath,
+                    cacheDirectory: $cacheDir,
+                    keepCache: $keepCache,
+                );
+            } catch (\Throwable $exception) {
+                fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+                return Application::EXIT_ERROR;
+            }
+
+            foreach ($targetResult['imported'] as $row) {
+                $result['imported'][] = $row;
+                $this->appendStatus($statusFile, [
+                    'target' => $row['target'],
+                    'repositories' => $target->repositories,
+                    'repository' => $row['repository'],
+                    'status' => self::STATUS_IMPORTED,
+                    'retryable' => false,
+                    'extension' => $row['extension'],
+                    'functions' => $row['functions'],
+                    'classes' => $row['classes'],
+                    'methods' => $row['methods'],
+                ]);
+            }
+
+            foreach ($targetResult['failed'] as $row) {
+                $status = $this->classifyFailureStatus($row['error']);
+                $failedRow = $row + ['status' => $status];
+                $result['failed'][] = $failedRow;
+                $this->appendStatus($statusFile, [
+                    'target' => $row['target'],
+                    'repositories' => $target->repositories,
+                    'repository' => $row['repository'],
+                    'status' => $status,
+                    'retryable' => $this->isRetryableStatus($status),
+                    'error' => $row['error'],
+                ]);
+            }
         }
 
         foreach ($result['imported'] as $row) {
@@ -111,12 +202,25 @@ final class ImportRepositoriesCommand
         }
 
         foreach ($result['failed'] as $row) {
-            fwrite(STDERR, sprintf("Failed to import %s: %s\n", $row['target'], $row['error']));
+            fwrite(STDERR, sprintf("Failed to import %s [%s]: %s\n", $row['target'], $row['status'], $row['error']));
+        }
+
+        foreach ($result['skipped'] as $row) {
+            echo sprintf("Skipped %s [%s]\n", $row['target'], $row['status']);
+        }
+
+        if ($remainingFile !== null) {
+            $remainingCount = $this->writeRemainingTargets($remainingFile, $resolvedTargets, $statusFile, $skipAttempted);
+            echo sprintf("Remaining targets written: %s (%d)\n", str_replace('\\', '/', $remainingFile), $remainingCount);
         }
 
         echo sprintf("Catalog updated: %s\n", $result['catalog_path']);
         echo sprintf("Repositories imported: %d\n", count($result['imported']));
         echo sprintf("Repositories failed: %d\n", count($result['failed']));
+        echo sprintf("Repositories skipped: %d\n", count($result['skipped']));
+        if ($statusFile !== null) {
+            echo sprintf("Import status file: %s\n", str_replace('\\', '/', $statusFile));
+        }
 
         return $result['failed'] === [] ? Application::EXIT_SUCCESS : Application::EXIT_ERROR;
     }
@@ -200,5 +304,121 @@ final class ImportRepositoriesCommand
         }
 
         return array_values(array_keys($candidates));
+    }
+
+    private function resolveStatusFile(?string $statusFile, ?string $repositoryFile): ?string
+    {
+        if ($statusFile !== null && trim($statusFile) !== '') {
+            return ConfigLoader::normalizeAbsolutePath($statusFile);
+        }
+
+        if ($repositoryFile === null || trim($repositoryFile) === '') {
+            return null;
+        }
+
+        return ConfigLoader::normalizeAbsolutePath($repositoryFile) . '.status.jsonl';
+    }
+
+    /**
+     * @return array<string, array{status: string, retryable: bool}>
+     */
+    private function loadTargetStatuses(string $statusFile): array
+    {
+        if (!is_file($statusFile)) {
+            return [];
+        }
+
+        $lines = file($statusFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if ($lines === false) {
+            throw new \RuntimeException(sprintf('Unable to read import status file: %s', $statusFile));
+        }
+
+        $statuses = [];
+        foreach ($lines as $line) {
+            $row = json_decode($line, true);
+            if (!is_array($row) || !is_string($row['target'] ?? null) || !is_string($row['status'] ?? null)) {
+                continue;
+            }
+
+            $statuses[$row['target']] = [
+                'status' => $row['status'],
+                'retryable' => (bool) ($row['retryable'] ?? false),
+            ];
+        }
+
+        return $statuses;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private function appendStatus(?string $statusFile, array $row): void
+    {
+        if ($statusFile === null) {
+            return;
+        }
+
+        $directory = dirname($statusFile);
+        if (!is_dir($directory) && !mkdir($directory, 0777, true) && !is_dir($directory)) {
+            throw new \RuntimeException(sprintf('Failed to create status directory: %s', $directory));
+        }
+
+        $row['updated_at'] = date(DATE_ATOM);
+        $encoded = json_encode($row, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        if (!is_string($encoded)) {
+            throw new \RuntimeException('Failed to encode import status row.');
+        }
+
+        file_put_contents($statusFile, $encoded . PHP_EOL, FILE_APPEND | LOCK_EX);
+    }
+
+    private function shouldSkipKnownStatus(string $status, bool $skipAttempted): bool
+    {
+        if ($skipAttempted) {
+            return true;
+        }
+
+        return in_array($status, [self::STATUS_IMPORTED, self::STATUS_NO_PUBLIC_SYMBOLS], true);
+    }
+
+    private function classifyFailureStatus(string $error): string
+    {
+        if (str_contains($error, 'No public extension symbols detected')) {
+            return self::STATUS_NO_PUBLIC_SYMBOLS;
+        }
+
+        return self::STATUS_FAILED;
+    }
+
+    private function isRetryableStatus(string $status): bool
+    {
+        return $status === self::STATUS_FAILED;
+    }
+
+    /**
+     * @param list<ImportTarget> $targets
+     */
+    private function writeRemainingTargets(string $remainingFile, array $targets, ?string $statusFile, bool $skipAttempted): int
+    {
+        $statuses = $statusFile === null ? [] : $this->loadTargetStatuses($statusFile);
+        $remaining = [];
+
+        foreach ($targets as $target) {
+            $status = $statuses[$target->label]['status'] ?? null;
+            if (is_string($status) && $this->shouldSkipKnownStatus($status, $skipAttempted)) {
+                continue;
+            }
+
+            $remaining[] = $target->label;
+        }
+
+        $directory = dirname($remainingFile);
+        if (!is_dir($directory) && !mkdir($directory, 0777, true) && !is_dir($directory)) {
+            throw new \RuntimeException(sprintf('Failed to create remaining file directory: %s', $directory));
+        }
+
+        file_put_contents($remainingFile, implode(PHP_EOL, $remaining) . ($remaining === [] ? '' : PHP_EOL));
+
+        return count($remaining);
     }
 }

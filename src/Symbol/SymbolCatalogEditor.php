@@ -89,8 +89,9 @@ final class SymbolCatalogEditor implements SymbolCatalogEditorInterface
                 continue;
             }
 
-            if (is_array($value) && is_array($existing[$key] ?? null)) {
-                $merged[$key] = $this->mergeStringLists($existing[$key], $value);
+            if (is_array($value)) {
+                $existingValues = is_array($existing[$key] ?? null) ? $existing[$key] : [];
+                $merged[$key] = $this->mergeStringLists($existingValues, $value);
                 continue;
             }
 

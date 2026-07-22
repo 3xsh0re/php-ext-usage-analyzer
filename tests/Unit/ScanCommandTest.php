@@ -24,18 +24,21 @@ final class ScanCommandTest extends TestCase
             $output = (string) ob_get_clean();
 
             self::assertSame(Application::EXIT_SUCCESS, $exitCode);
-            self::assertStringContainsString('Call sites: 3', $output);
-            self::assertStringContainsString('Extensions observed: 1', $output);
+            self::assertStringContainsString('Call sites: 6', $output);
+            self::assertStringContainsString('Extensions observed: 2', $output);
 
             $callSites = (string) file_get_contents($outputDir . '/call-sites.csv');
             self::assertStringContainsString('evidence_source', $callSites);
             self::assertStringContainsString('curl,curl_exec', $callSites);
             self::assertStringContainsString('curl,curl_init', $callSites);
-            self::assertStringNotContainsString('redis,', $callSites);
+            self::assertStringContainsString('redis,"new Redis"', $callSites);
+            self::assertStringContainsString('redis,Redis::set', $callSites);
+            self::assertStringContainsString('redis,Redis::get', $callSites);
             self::assertStringNotContainsString('intl,', $callSites);
 
             $summary = (string) file_get_contents($outputDir . '/summary.csv');
             self::assertStringContainsString('curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2', $summary);
+            self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,inferred_method_call|object_instantiation,USED,3,0,1,0,3', $summary);
 
             $metadata = json_decode((string) file_get_contents($outputDir . '/metadata.json'), true, 512, JSON_THROW_ON_ERROR);
             self::assertStringEndsWith('/resources/symbols/ext-symbols.json', (string) $metadata['symbol_dictionary']);
@@ -94,6 +97,7 @@ final class ScanCommandTest extends TestCase
 
             $summary = (string) file_get_contents($outputDir . '/summary.csv');
             self::assertStringContainsString('curl,bundled,http-client,CLIB,,libcurl,C,direct_call,function_call,USED,2,1,1,1,2', $summary);
+            self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,inferred_method_call|object_instantiation,USED,3,0,1,0,3', $summary);
             self::assertStringContainsString('intl,bundled,string-text-encoding,CLIB,,ICU,C,direct_call,static_call,USED,1,0,1,0,1', $summary);
             self::assertStringContainsString('redis,pecl,database,PEER,cache,"Redis server",C,direct_call|unserialize_handler|lifecycle_hook,inferred_method_call|object_instantiation,USED,3,0,1,0,3', $summary);
 
@@ -352,3 +356,4 @@ final class ScanCommandTest extends TestCase
         rmdir($path);
     }
 }
+

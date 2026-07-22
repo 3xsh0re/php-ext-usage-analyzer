@@ -6,3 +6,6 @@
 /output/
 /php.ini
 /composer.phar
+
+/resources/symbols/*remaining*.txt
+/resources/symbols/*.status.jsonl

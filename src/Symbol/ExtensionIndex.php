@@ -34,6 +34,7 @@ final readonly class ExtensionIndex
         $classToExtension = [];
         $classMethods = [];
         $warnings = [];
+        $noisePolicy = new SymbolNoisePolicy();
 
         if (!is_array($extensions)) {
             throw new SymbolException('Symbol data "extensions" must be an object.');
@@ -45,10 +46,15 @@ final readonly class ExtensionIndex
             }
 
             $normalizedExtension = strtolower((string) $extensionName);
+            $isRepositoryDerived = $noisePolicy->isRepositoryDerived($extensionData);
             $functions = $extensionData['functions'] ?? [];
             if (is_array($functions)) {
                 foreach ($functions as $functionName) {
                     if (!is_string($functionName)) {
+                        continue;
+                    }
+
+                    if ($isRepositoryDerived && $noisePolicy->shouldDropImportedFunction($normalizedExtension, $functionName)) {
                         continue;
                     }
 

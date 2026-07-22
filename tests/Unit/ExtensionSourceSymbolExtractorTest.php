@@ -31,11 +31,17 @@ final class ExtensionSourceSymbolExtractorTest extends TestCase
         self::assertArrayHasKey('SampleExt\\Internal\\Inspector', $result->definition['classes']);
         self::assertSame(['probe', 'version'], $result->definition['classes']['SampleExt\\Internal\\Inspector']['methods']);
         self::assertArrayHasKey('SampleNativeOnly', $result->definition['classes']);
+        self::assertArrayHasKey('AHPd\\Data', $result->definition['classes']);
+        self::assertContains('fromjsonstring', $result->definition['classes']['AHPd\\Data']['methods']);
+        self::assertContains('run', $result->definition['classes']['AHPd\\Data']['methods']);
+        self::assertNotContains('addoption', $result->definition['classes']['AHPd\\Data']['methods']);
         self::assertSame(['https://github.com/example/php-sampleext.git'], $result->definition['source_repositories']);
         self::assertSame(['v1.2.3'], $result->definition['source_references']);
         self::assertSame(['arginfo', 'c_macros', 'stub'], $result->definition['symbol_sources']);
         self::assertSame(3, $result->functionCount);
-        self::assertSame(3, $result->classCount);
-        self::assertSame(5, $result->methodCount);
+        self::assertSame(4, $result->classCount);
+        self::assertSame(15, $result->methodCount);
     }
 }
+
+

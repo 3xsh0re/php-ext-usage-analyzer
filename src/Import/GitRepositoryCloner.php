@@ -202,11 +202,26 @@ final class GitRepositoryCloner implements RepositoryClonerInterface
 
             @unlink($temporaryArchivePath);
 
-            throw new \RuntimeException(sprintf(
+            $curlError = sprintf(
                 'Failed to download archive %s%s',
                 $repository,
                 $error !== '' ? ': ' . $error : ($statusCode > 0 ? ' (HTTP ' . $statusCode . ')' : '')
-            ));
+            );
+
+            if ($this->canUseCurlCommand()) {
+                try {
+                    $this->downloadArchiveWithCurlCommand($repository, $temporaryArchivePath);
+                    return $temporaryArchivePath;
+                } catch (\Throwable $fallbackException) {
+                    throw new \RuntimeException(sprintf(
+                        '%s ; curl command fallback failed: %s',
+                        $curlError,
+                        $fallbackException->getMessage()
+                    ));
+                }
+            }
+
+            throw new \RuntimeException($curlError);
         }
 
         if ($this->canUseCurlCommand()) {

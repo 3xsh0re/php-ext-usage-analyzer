@@ -26,27 +26,25 @@ final class ImportRepositoriesCommandTest extends TestCase
 
             public function import(array $targets, string $catalogPath, string $cacheDirectory, bool $keepCache = false): array
             {
-                $serializedTargets = [];
+                $rows = $this->captured->getArrayCopy();
                 foreach ($targets as $target) {
-                    $serializedTargets[] = [
+                    $rows['targets'][] = [
                         'label' => $target->label,
                         'repositories' => $target->repositories,
                     ];
                 }
 
-                $this->captured->exchangeArray([
-                    'targets' => $serializedTargets,
-                    'catalog' => $catalogPath,
-                    'cache' => $cacheDirectory,
-                    'keep_cache' => $keepCache,
-                ]);
+                $rows['catalog'] = $catalogPath;
+                $rows['cache'] = $cacheDirectory;
+                $rows['keep_cache'] = $keepCache;
+                $this->captured->exchangeArray($rows);
 
                 return [
                     'catalog_path' => $catalogPath,
                     'imported' => [
                         [
-                            'target' => $serializedTargets[0]['label'],
-                            'repository' => $serializedTargets[0]['repositories'][0],
+                            'target' => $targets[0]->label,
+                            'repository' => $targets[0]->repositories[0],
                             'extension' => 'sampleext',
                             'functions' => 1,
                             'classes' => 1,
@@ -90,9 +88,77 @@ final class ImportRepositoriesCommandTest extends TestCase
             self::assertStringEndsWith('/output/custom-cache', $capturedValues['cache']);
             self::assertTrue($capturedValues['keep_cache']);
             self::assertStringContainsString('Imported sampleext from https://github.com/example/one.git', $output);
+            self::assertFileExists($repoFile . '.status.jsonl');
         } finally {
-            if (is_file($repoFile)) {
-                unlink($repoFile);
+            foreach ([$repoFile, $repoFile . '.status.jsonl'] as $path) {
+                if (is_file($path)) {
+                    unlink($path);
+                }
+            }
+        }
+    }
+
+    public function testCommandSkipsKnownNoPublicSymbolTargets(): void
+    {
+        $captured = new ArrayObject(['calls' => 0]);
+        $repoFile = sys_get_temp_dir() . '/extscan-repositories-' . uniqid('', true) . '.txt';
+        $statusFile = $repoFile . '.status.jsonl';
+        $remainingFile = sys_get_temp_dir() . '/extscan-remaining-' . uniqid('', true) . '.txt';
+
+        file_put_contents($repoFile, "https://github.com/example/no-symbols.git\nhttps://github.com/example/new.git\n");
+        file_put_contents($statusFile, json_encode([
+            'target' => 'https://github.com/example/no-symbols.git',
+            'repositories' => ['https://github.com/example/no-symbols.git'],
+            'repository' => 'https://github.com/example/no-symbols.git',
+            'status' => 'no_public_symbols',
+            'retryable' => false,
+        ], JSON_UNESCAPED_SLASHES) . PHP_EOL);
+
+        $importer = new class($captured) implements ExtensionRepositoryImporterInterface {
+            public function __construct(private readonly ArrayObject $captured)
+            {
+            }
+
+            public function import(array $targets, string $catalogPath, string $cacheDirectory, bool $keepCache = false): array
+            {
+                $this->captured['calls']++;
+
+                return [
+                    'catalog_path' => $catalogPath,
+                    'imported' => [
+                        [
+                            'target' => $targets[0]->label,
+                            'repository' => $targets[0]->repositories[0],
+                            'extension' => 'newext',
+                            'functions' => 1,
+                            'classes' => 0,
+                            'methods' => 0,
+                        ],
+                    ],
+                    'failed' => [],
+                ];
+            }
+        };
+
+        $command = new ImportRepositoriesCommand($importer);
+
+        try {
+            ob_start();
+            $exitCode = $command->run([
+                '--repo-file=' . $repoFile,
+                '--remaining-file=' . $remainingFile,
+            ]);
+            $output = (string) ob_get_clean();
+
+            self::assertSame(Application::EXIT_SUCCESS, $exitCode);
+            self::assertSame(1, $captured['calls']);
+            self::assertStringContainsString('Skipped https://github.com/example/no-symbols.git [no_public_symbols]', $output);
+            self::assertSame('', (string) file_get_contents($remainingFile));
+        } finally {
+            foreach ([$repoFile, $statusFile, $remainingFile] as $path) {
+                if (is_file($path)) {
+                    unlink($path);
+                }
             }
         }
     }

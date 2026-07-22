@@ -2,7 +2,7 @@
     "metadata": {
         "generator_php_version": "8.2.32",
         "generated_at": "2026-07-20T13:36:50+00:00",
-        "last_updated_at": "2026-07-22T08:20:23+00:00",
+        "last_updated_at": "2026-07-22T08:46:30+00:00",
         "last_updated_by": "repository-import"
     },
     "extensions": {
@@ -596,6 +596,38 @@
             ],
             "generated_at": "2026-07-22T06:46:35+00:00"
         },
+        "apfd": {
+            "version": "0b03fb6",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/m6w6/ext-apfd"
+            ],
+            "source_references": [
+                "0b03fb6"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:07+00:00"
+        },
+        "apm": {
+            "version": "ad4e6a0",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/patrickallaert/php-apm"
+            ],
+            "source_references": [
+                "ad4e6a0"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:08+00:00"
+        },
         "apm_ext": {
             "version": "2.0.0",
             "functions": [
@@ -760,6 +792,22 @@
             ],
             "generated_at": "2026-07-22T06:33:25+00:00"
         },
+        "arrow": {
+            "version": "0.41.1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/flow-php/arrow-ext"
+            ],
+            "source_references": [
+                "0.41.1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:10+00:00"
+        },
         "aspect": {
             "version": "b0c34ea",
             "functions": [],
@@ -816,6 +864,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T06:33:31+00:00"
+        },
+        "astop": {
+            "version": "0.0.2",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/o0h/php-ext-astop"
+            ],
+            "source_references": [
+                "0.0.2"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:12+00:00"
         },
         "augeas": {
             "version": "7bc34a3",
@@ -1334,6 +1398,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T06:35:04+00:00"
+        },
+        "bz2_filter": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/bz2_filter-1.1.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:46+00:00"
         },
         "bzip3": {
             "version": "0.1.2",
@@ -3549,6 +3629,22 @@
             ],
             "generated_at": "2026-07-22T06:36:56+00:00"
         },
+        "couchbase": {
+            "version": "4.5.0",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/couchbase/couchbase-php-client"
+            ],
+            "source_references": [
+                "4.5.0"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:27:54+00:00"
+        },
         "courierauth": {
             "version": "f94a048",
             "functions": [
@@ -3589,6 +3685,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T06:49:47+00:00"
+        },
+        "crack_dll": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/crack_dll-0.4.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:28:19+00:00"
         },
         "crc_fast": {
             "version": "a4c5a88",
@@ -3663,6 +3775,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T06:50:13+00:00"
+        },
+        "crypto": {
+            "version": "8563537",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/bukka/php-crypto"
+            ],
+            "source_references": [
+                8563537
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:28:21+00:00"
         },
         "csv": {
             "version": "0.4.4",
@@ -4341,7 +4469,7 @@
             "generated_at": "2026-07-22T06:53:21+00:00"
         },
         "debug": {
-            "version": "v0.1.0",
+            "version": "0.1.0",
             "functions": [],
             "classes": {
                 "Parquet\\Column": {
@@ -4427,15 +4555,22 @@
                 }
             },
             "source_repositories": [
+                "https://github.com/jaapio/php-pagefind",
+                "https://github.com/ptondereau/biscuit-php",
                 "https://github.com/ptondereau/php-arrow-rs-ext"
             ],
             "source_references": [
-                "v0.1.0"
+                "0.1.0",
+                "v0.1.0",
+                "v0.5.1"
             ],
             "symbol_sources": [
                 "stub"
             ],
-            "generated_at": "2026-07-22T07:58:59+00:00"
+            "generated_at": "2026-07-22T08:36:01+00:00",
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0
         },
         "decimal": {
             "version": "8a682cb",
@@ -5477,6 +5612,38 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T06:55:40+00:00"
+        },
+        "env": {
+            "version": "de46380",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/beberlei/env"
+            ],
+            "source_references": [
+                "de46380"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:29:59+00:00"
+        },
+        "erased_generics": {
+            "version": "0e30946",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/moebrowne/erased-generics"
+            ],
+            "source_references": [
+                "0e30946"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:30:00+00:00"
         },
         "eventloop": {
             "version": "v1.1.0",
@@ -15458,6 +15625,22 @@
             ],
             "generated_at": "2026-07-22T06:57:28+00:00"
         },
+        "flow_php": {
+            "version": "5f1b343",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/flow-php/flow-php-ext"
+            ],
+            "source_references": [
+                "5f1b343"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:30:02+00:00"
+        },
         "fnbind": {
             "version": "b5f414c",
             "functions": [
@@ -18466,6 +18649,22 @@
             ],
             "generated_at": "2026-07-22T06:59:51+00:00"
         },
+        "graphql_accelerator": {
+            "version": "v0.1.4",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/er1z/graphql-php-accelerator"
+            ],
+            "source_references": [
+                "v0.1.4"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:30:32+00:00"
+        },
         "grpc": {
             "version": "39be77e",
             "functions": [
@@ -18943,6 +19142,22 @@
             ],
             "generated_at": "2026-07-22T07:00:25+00:00"
         },
+        "hello": {
+            "version": "4e3209a",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/masakielastic/php-ext-hello-rust"
+            ],
+            "source_references": [
+                "4e3209a"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:30:34+00:00"
+        },
         "hello_zig": {
             "version": "2c0859e",
             "functions": [
@@ -19022,6 +19237,23 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T07:00:53+00:00"
+        },
+        "horde_xxhash": {
+            "version": "v3.0.1RC1",
+            "functions": [
+                "horde_xxhash"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/horde/ext-xxhash"
+            ],
+            "source_references": [
+                "v3.0.1RC1"
+            ],
+            "symbol_sources": [
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:11+00:00"
         },
         "hprose": {
             "version": "v1.8.0",
@@ -19203,6 +19435,38 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T07:00:57+00:00"
+        },
+        "html_to_markdown": {
+            "version": "e8c78aa",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/xberg-io/html-to-markdown"
+            ],
+            "source_references": [
+                "e8c78aa"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:30:40+00:00"
+        },
+        "htscanner": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/htscanner-1.0.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:31:04+00:00"
         },
         "http_message": {
             "version": "v1.0.0",
@@ -19476,6 +19740,22 @@
                 "iconv_substr"
             ],
             "classes": []
+        },
+        "icu4x": {
+            "version": "v0.1.1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/masakielastic/php-ext-icu4x"
+            ],
+            "source_references": [
+                "v0.1.1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:31:09+00:00"
         },
         "id3": {
             "version": "a8d608f",
@@ -21393,6 +21673,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T07:04:54+00:00"
+        },
+        "json_post": {
+            "version": "479c81b",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/m6w6/ext-json_post"
+            ],
+            "source_references": [
+                "479c81b"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:31:13+00:00"
         },
         "jsonc": {
             "version": "1.3.10",
@@ -23535,6 +23831,22 @@
                 }
             }
         },
+        "liter_llm": {
+            "version": "678c1f1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/xberg-io/liter-llm"
+            ],
+            "source_references": [
+                "678c1f1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:04+00:00"
+        },
         "llama": {
             "version": "061eb2a",
             "functions": [],
@@ -24184,6 +24496,38 @@
             ],
             "classes": []
         },
+        "mcrypt": {
+            "version": "9f4289a",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/php/pecl-encryption-mcrypt"
+            ],
+            "source_references": [
+                "9f4289a"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:07+00:00"
+        },
+        "mcrypt_filter": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/mcrypt_filter-0.1.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:30+00:00"
+        },
         "mcve": {
             "version": "a8d608f",
             "functions": [
@@ -24669,6 +25013,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T07:10:02+00:00"
+        },
+        "memsession": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/memsession-1.0.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:53+00:00"
         },
         "memvector": {
             "version": "a5872db",
@@ -27664,6 +28024,38 @@
             "functions": [],
             "classes": []
         },
+        "mysqlnd_azure": {
+            "version": "9dca953",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/microsoft/mysqlnd_azure"
+            ],
+            "source_references": [
+                "9dca953"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:55+00:00"
+        },
+        "mysqlnd_ed25519": {
+            "version": "4af1f2f",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/mariadb-corporation/mysqlnd_ed25519"
+            ],
+            "source_references": [
+                "4af1f2f"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:57+00:00"
+        },
         "mysqlnd_ms": {
             "version": "a8d608f",
             "functions": [
@@ -27689,6 +28081,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T07:11:45+00:00"
+        },
+        "mysqlnd_parsec": {
+            "version": "1.0.2",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/mariadb-corporation/mysqlnd_parsec"
+            ],
+            "source_references": [
+                "1.0.2"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:34:58+00:00"
         },
         "mysqlnd_qc": {
             "version": "a8d608f",
@@ -28752,6 +29160,44 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T07:14:17+00:00"
+        },
+        "oggvorbis": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/oggvorbis-0.2.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:35:31+00:00"
+        },
+        "opcache": {
+            "version": "3b16ca5",
+            "functions": [
+                "opcache_compile_file",
+                "opcache_get_configuration",
+                "opcache_get_status",
+                "opcache_invalidate",
+                "opcache_is_script_cached",
+                "opcache_reset"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "http://github.com/zendtech/ZendOptimizerPlus"
+            ],
+            "source_references": [
+                "3b16ca5"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:57+00:00"
         },
         "openal": {
             "version": "6f78e95",
@@ -30277,6 +30723,38 @@
             ],
             "generated_at": "2026-07-22T07:15:25+00:00"
         },
+        "operator": {
+            "version": "991c987",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/jb-lopez/pecl-php-operator"
+            ],
+            "source_references": [
+                "991c987"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:35:33+00:00"
+        },
+        "optimizer": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/optimizer-0.1alpha1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:35:56+00:00"
+        },
         "oqs": {
             "version": "v0.4.1",
             "functions": [],
@@ -30540,6 +31018,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T07:15:55+00:00"
+        },
+        "otel": {
+            "version": "0.17.0",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/brettmc/otel-php-rust"
+            ],
+            "source_references": [
+                "0.17.0"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:35:59+00:00"
         },
         "pam": {
             "version": "67578b0",
@@ -30890,6 +31384,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T07:58:57+00:00"
+        },
+        "pcov": {
+            "version": "e8b16fa",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/krakjoe/pcov"
+            ],
+            "source_references": [
+                "e8b16fa"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:36:48+00:00"
         },
         "pcre": {
             "version": "8.2.32",
@@ -31252,6 +31762,38 @@
                 }
             }
         },
+        "pdo_clickhouse": {
+            "version": "v1.0.7",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/lucasacoutinho/ext-clickhouse-pdo"
+            ],
+            "source_references": [
+                "v1.0.7"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:37:13+00:00"
+        },
+        "pdo_dblib": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/PDO_DBLIB-1.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:37:36+00:00"
+        },
         "pdo_duckdb": {
             "version": "62890f8",
             "functions": [],
@@ -31305,6 +31847,38 @@
             ],
             "generated_at": "2026-07-22T08:00:23+00:00"
         },
+        "pdo_fbird": {
+            "version": "v13.0.3",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/satwareAG/pdo-fbird"
+            ],
+            "source_references": [
+                "v13.0.3"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:37:38+00:00"
+        },
+        "pdo_firebird": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/PDO_FIREBIRD-0.2.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:01+00:00"
+        },
         "pdo_ibm": {
             "version": "d7393b4",
             "functions": [],
@@ -31323,6 +31897,38 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T08:00:51+00:00"
+        },
+        "pdo_oci": {
+            "version": "bd0b37a",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/php/pecl-database-pdo_oci"
+            ],
+            "source_references": [
+                "bd0b37a"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:03+00:00"
+        },
+        "pdo_odbc": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/PDO_ODBC-1.0.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:26+00:00"
         },
         "pdo_pgsql": {
             "version": "a8d608f",
@@ -31421,6 +32027,22 @@
             ],
             "generated_at": "2026-07-22T08:02:11+00:00"
         },
+        "pdo_taos": {
+            "version": "1.0.3",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/bearlord/pdo_taos"
+            ],
+            "source_references": [
+                "1.0.3"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:28+00:00"
+        },
         "pdo_tsurugi": {
             "version": "b05038f",
             "functions": [],
@@ -31507,6 +32129,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T08:02:15+00:00"
+        },
+        "pecl_gen": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/PECL_Gen-0.9.9.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:51+00:00"
         },
         "pecl_http": {
             "version": "bacd369",
@@ -44452,6 +45090,22 @@
             ],
             "generated_at": "2026-07-22T08:04:08+00:00"
         },
+        "phpstan_turbo": {
+            "version": "6c42df1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/phpstan/turbo-ext"
+            ],
+            "source_references": [
+                "6c42df1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:38:53+00:00"
+        },
         "phpy": {
             "version": "25ce699",
             "functions": [],
@@ -45151,6 +45805,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T08:04:50+00:00"
+        },
+        "pqcrypto": {
+            "version": "v0.3.1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/paragonie/ext-pqcrypto"
+            ],
+            "source_references": [
+                "v0.3.1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:39:22+00:00"
         },
         "proctitle": {
             "version": "RELEASE_0_1_2",
@@ -46260,6 +46930,22 @@
             ],
             "generated_at": "2026-07-22T08:05:33+00:00"
         },
+        "rabbitmq_ext": {
+            "version": "1.0.0",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/jaapieaapie1/rabbitmq-ext"
+            ],
+            "source_references": [
+                "1.0.0"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:39:24+00:00"
+        },
         "radius": {
             "version": "52d36d1",
             "functions": [
@@ -46384,6 +47070,22 @@
                     ]
                 }
             }
+        },
+        "raphf": {
+            "version": "v2.0.2",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/m6w6/ext-raphf"
+            ],
+            "source_references": [
+                "v2.0.2"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:39:25+00:00"
         },
         "rar": {
             "version": "9c8fcd9",
@@ -47604,6 +48306,22 @@
             ],
             "generated_at": "2026-07-22T08:05:50+00:00"
         },
+        "relay": {
+            "version": "0502255",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/cachewerk/ext-relay"
+            ],
+            "source_references": [
+                "0502255"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:39:27+00:00"
+        },
         "request": {
             "version": "d55b408",
             "functions": [],
@@ -48806,6 +49524,22 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T08:08:11+00:00"
+        },
+        "scream": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/scream-0.1.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:40:37+00:00"
         },
         "scriptlite": {
             "version": "f5261a4",
@@ -51615,6 +52349,22 @@
                 }
             }
         },
+        "skywalking_agent": {
+            "version": "dc030e7",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/apache/skywalking-php"
+            ],
+            "source_references": [
+                "dc030e7"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:40:39+00:00"
+        },
         "smbclient": {
             "version": "1.2.0dev",
             "functions": [
@@ -52396,6 +53146,38 @@
                 "c_macros"
             ],
             "generated_at": "2026-07-22T08:09:59+00:00"
+        },
+        "spikard_php": {
+            "version": "b7ca450",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/Goldziher/spikard"
+            ],
+            "source_references": [
+                "b7ca450"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:40:50+00:00"
+        },
+        "spl_types": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/SPL_Types-0.4.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:41:15+00:00"
         },
         "spread": {
             "version": "a8d608f",
@@ -55246,6 +56028,22 @@
             ],
             "generated_at": "2026-07-22T08:12:20+00:00"
         },
+        "systemd": {
+            "version": "763b0c2",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/nerou42/php-ext-systemd"
+            ],
+            "source_references": [
+                "763b0c2"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:41:21+00:00"
+        },
         "ta_lib": {
             "version": "v1.0.1",
             "functions": [
@@ -57418,6 +58216,22 @@
             ],
             "generated_at": "2026-07-22T08:13:46+00:00"
         },
+        "timezonedb": {
+            "version": "2026.3",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/php/pecl-datetime-timezonedb"
+            ],
+            "source_references": [
+                "2026.3"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:41:46+00:00"
+        },
         "tokenizer": {
             "version": "8.2.32",
             "functions": [
@@ -57779,6 +58593,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T08:13:58+00:00"
+        },
+        "tree_sitter_language_pack": {
+            "version": "d619150",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/xberg-io/tree-sitter-language-pack"
+            ],
+            "source_references": [
+                "d619150"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:43:24+00:00"
         },
         "tui": {
             "version": "0.4.4",
@@ -58219,6 +59049,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T08:15:12+00:00"
+        },
+        "txforward": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/txforward-1.0.7.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:43:47+00:00"
         },
         "uart": {
             "version": "7146409",
@@ -60146,6 +60992,22 @@
             ],
             "generated_at": "2026-07-22T08:16:41+00:00"
         },
+        "vld": {
+            "version": "0.19.1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/derickr/vld"
+            ],
+            "source_references": [
+                "0.19.1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:44:20+00:00"
+        },
         "vulkan": {
             "version": "v0.5.3",
             "functions": [],
@@ -61221,6 +62083,22 @@
             ],
             "generated_at": "2026-07-22T08:17:48+00:00"
         },
+        "win32ps_dll": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/win32ps_dll-1.0.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:45:08+00:00"
+        },
         "win32service": {
             "version": "1.1.1beta6",
             "functions": [
@@ -61390,6 +62268,22 @@
                 "stub"
             ],
             "generated_at": "2026-07-22T08:02:17+00:00"
+        },
+        "xberg": {
+            "version": "0181189",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/xberg-io/xberg"
+            ],
+            "source_references": [
+                "0181189"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:45:18+00:00"
         },
         "xcom": {
             "version": "0f15e37",
@@ -62083,8 +62977,1233 @@
             ],
             "generated_at": "2026-07-22T08:20:23+00:00"
         },
+        "xrange": {
+            "version": "138dbc1",
+            "functions": [
+                "xrange"
+            ],
+            "classes": {
+                "PHP_XRANGE_EVENFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_NUMERICFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_ODDFILTERITERATOR_NAME": {
+                    "methods": [
+                        "accept"
+                    ]
+                },
+                "PHP_XRANGE_XRI_NAME": {
+                    "methods": [
+                        "count",
+                        "current",
+                        "key",
+                        "next",
+                        "rewind",
+                        "seek",
+                        "valid",
+                        "__construct",
+                        "__tostring"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://pecl.php.net/get/xrange-1.3.2.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:20:46+00:00"
+        },
+        "xslcache": {
+            "version": "138dbc1",
+            "functions": [
+                "getparameter",
+                "hasexsltsupport",
+                "importstylesheet",
+                "registerphpfunctions",
+                "removeparameter",
+                "setparameter",
+                "transformtodoc",
+                "transformtouri",
+                "transformtoxml"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/xslcache-0.7.2.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:09+00:00"
+        },
+        "xxtea": {
+            "version": "3f5888a",
+            "functions": [
+                "xxtea_decrypt",
+                "xxtea_encrypt",
+                "xxtea_info"
+            ],
+            "classes": {
+                "decrypt": {
+                    "methods": [
+                        "xxtea_decrypt"
+                    ]
+                },
+                "encrypt": {
+                    "methods": [
+                        "xxtea_encrypt"
+                    ]
+                },
+                "XXTEA": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/xxtea/xxtea-pecl"
+            ],
+            "source_references": [
+                "3f5888a"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:13+00:00"
+        },
+        "xz": {
+            "version": "1.2.2",
+            "functions": [
+                "xzclose",
+                "xzdecode",
+                "xzencode",
+                "xzopen",
+                "xzpassthru",
+                "xzread",
+                "xzwrite"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/codemasher/php-ext-xz"
+            ],
+            "source_references": [
+                "1.2.2"
+            ],
+            "symbol_sources": [
+                "arginfo",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:14+00:00",
+            "filtered_functions": [
+                "fclose",
+                "fpassthru",
+                "fread",
+                "fwrite"
+            ],
+            "filter_reason": "high-ambiguity repository-derived function names"
+        },
+        "yac": {
+            "version": "52dad3b",
+            "functions": [
+                "yac_add",
+                "yac_delete",
+                "yac_flush",
+                "yac_get",
+                "yac_info",
+                "yac_set"
+            ],
+            "classes": {
+                "yac": {
+                    "methods": [
+                        "add",
+                        "delete",
+                        "dump",
+                        "flush",
+                        "get",
+                        "info",
+                        "set",
+                        "__construct"
+                    ]
+                },
+                "Yac": {
+                    "methods": [
+                        "add",
+                        "delete",
+                        "dump",
+                        "flush",
+                        "get",
+                        "info",
+                        "set",
+                        "__construct"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://github.com/laruence/yac"
+            ],
+            "source_references": [
+                "52dad3b"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:16+00:00"
+        },
+        "yaconf": {
+            "version": "97b2414",
+            "functions": [],
+            "classes": {
+                "yaconf": {
+                    "methods": [
+                        "get",
+                        "has",
+                        "__debug_info"
+                    ]
+                },
+                "Yaconf": {
+                    "methods": [
+                        "get",
+                        "has",
+                        "__debug_info"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://github.com/laruence/yaconf"
+            ],
+            "source_references": [
+                "97b2414"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:18+00:00"
+        },
+        "yaf": {
+            "version": "8aba4a2",
+            "functions": [],
+            "classes": {
+                "NS_Yaf_Plugin_Abstract": {
+                    "methods": [
+                        "dispatchloopshutdown",
+                        "dispatchloopstartup",
+                        "postdispatch",
+                        "predispatch",
+                        "preresponse",
+                        "routershutdown",
+                        "routerstartup"
+                    ]
+                },
+                "yaf_action": {
+                    "methods": [
+                        "getcontroller",
+                        "getcontrollername"
+                    ]
+                },
+                "Yaf_Action_Abstract": {
+                    "methods": [
+                        "execute",
+                        "getcontroller",
+                        "getcontrollername"
+                    ]
+                },
+                "yaf_action_controller": {
+                    "methods": [
+                        "execute"
+                    ]
+                },
+                "yaf_application": {
+                    "methods": [
+                        "app",
+                        "bootstrap",
+                        "clearlasterror",
+                        "execute",
+                        "getappdirectory",
+                        "getconfig",
+                        "getdispatcher",
+                        "getinstance",
+                        "getlasterrormsg",
+                        "getlasterrorno",
+                        "getmodules",
+                        "run",
+                        "setappdirectory",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Application": {
+                    "methods": [
+                        "app",
+                        "bootstrap",
+                        "clearlasterror",
+                        "environ",
+                        "execute",
+                        "getappdirectory",
+                        "getconfig",
+                        "getdispatcher",
+                        "getlasterrormsg",
+                        "getlasterrorno",
+                        "getmodules",
+                        "run",
+                        "setappdirectory",
+                        "__construct"
+                    ]
+                },
+                "yaf_config": {
+                    "methods": [
+                        "count",
+                        "current",
+                        "get",
+                        "key",
+                        "next",
+                        "offsetexists",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "readonly",
+                        "rewind",
+                        "set",
+                        "toarray",
+                        "valid",
+                        "__get",
+                        "__isset"
+                    ]
+                },
+                "Yaf_Config_Abstract": {
+                    "methods": [
+                        "count",
+                        "current",
+                        "get",
+                        "key",
+                        "next",
+                        "offsetexists",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "readonly",
+                        "rewind",
+                        "set",
+                        "toarray",
+                        "valid",
+                        "__get",
+                        "__isset"
+                    ]
+                },
+                "yaf_config_ini": {
+                    "methods": [
+                        "get",
+                        "offsetget",
+                        "offsetset",
+                        "readonly",
+                        "set",
+                        "__construct",
+                        "__set"
+                    ]
+                },
+                "Yaf_Config_Ini": {
+                    "methods": [
+                        "get",
+                        "offsetget",
+                        "offsetset",
+                        "readonly",
+                        "set",
+                        "__construct",
+                        "__isset",
+                        "__set"
+                    ]
+                },
+                "yaf_config_simple": {
+                    "methods": [
+                        "offsetset",
+                        "offsetunset",
+                        "readonly",
+                        "set",
+                        "__construct",
+                        "__set"
+                    ]
+                },
+                "Yaf_Config_Simple": {
+                    "methods": [
+                        "get",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "readonly",
+                        "set",
+                        "__construct",
+                        "__isset",
+                        "__set"
+                    ]
+                },
+                "yaf_controller": {
+                    "methods": [
+                        "display",
+                        "forward",
+                        "getinvokearg",
+                        "getinvokeargs",
+                        "getmodulename",
+                        "getname",
+                        "getrequest",
+                        "getresponse",
+                        "getview",
+                        "getviewpath",
+                        "initview",
+                        "redirect",
+                        "render",
+                        "setviewpath",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Controller_Abstract": {
+                    "methods": [
+                        "forward",
+                        "getinvokearg",
+                        "getinvokeargs",
+                        "getmodulename",
+                        "getname",
+                        "getrequest",
+                        "getresponse",
+                        "getview",
+                        "getviewpath",
+                        "initview",
+                        "redirect",
+                        "setviewpath",
+                        "__construct"
+                    ]
+                },
+                "yaf_dispatcher": {
+                    "methods": [
+                        "autorender",
+                        "catchexception",
+                        "disableview",
+                        "dispatch",
+                        "enableview",
+                        "flushinstantly",
+                        "getapplication",
+                        "getdefaultaction",
+                        "getdefaultcontroller",
+                        "getdefaultmodule",
+                        "getinstance",
+                        "getrequest",
+                        "getresponse",
+                        "getrouter",
+                        "initview",
+                        "registerplugin",
+                        "returnresponse",
+                        "setdefaultaction",
+                        "setdefaultcontroller",
+                        "setdefaultmodule",
+                        "seterrorhandler",
+                        "setrequest",
+                        "setresponse",
+                        "setview",
+                        "throwexception",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Dispatcher": {
+                    "methods": [
+                        "autorender",
+                        "catchexception",
+                        "disableview",
+                        "dispatch",
+                        "enableview",
+                        "flushinstantly",
+                        "getapplication",
+                        "getdefaultaction",
+                        "getdefaultcontroller",
+                        "getdefaultmodule",
+                        "getinstance",
+                        "getrequest",
+                        "getresponse",
+                        "getrouter",
+                        "initview",
+                        "registerplugin",
+                        "returnresponse",
+                        "setdefaultaction",
+                        "setdefaultcontroller",
+                        "setdefaultmodule",
+                        "seterrorhandler",
+                        "setrequest",
+                        "setresponse",
+                        "setview",
+                        "throwexception"
+                    ]
+                },
+                "yaf_loader": {
+                    "methods": [
+                        "autoload",
+                        "clearlocalnamespace",
+                        "getinstance",
+                        "getlibrarypath",
+                        "getlocalnamespace",
+                        "getnamespacepath",
+                        "getnamespaces",
+                        "import",
+                        "islocalname",
+                        "registerlocalnamespace",
+                        "registernamespace",
+                        "setlibrarypath",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Loader": {
+                    "methods": [
+                        "autoload",
+                        "clearlocalnamespace",
+                        "getinstance",
+                        "getlibrarypath",
+                        "getlocalnamespace",
+                        "import",
+                        "islocalname",
+                        "registerlocalnamespace",
+                        "setlibrarypath"
+                    ]
+                },
+                "yaf_plugin": {
+                    "methods": [
+                        "dispatchloopshutdown",
+                        "dispatchloopstartup",
+                        "postdispatch",
+                        "predispatch",
+                        "preresponse",
+                        "routershutdown",
+                        "routerstartup"
+                    ]
+                },
+                "Yaf_Plugin_Abstract": {
+                    "methods": [
+                        "dispatchloopshutdown",
+                        "dispatchloopstartup",
+                        "postdispatch",
+                        "predispatch",
+                        "preresponse",
+                        "routershutdown",
+                        "routerstartup"
+                    ]
+                },
+                "yaf_registry": {
+                    "methods": [
+                        "del",
+                        "get",
+                        "has",
+                        "set",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Registry": {
+                    "methods": [
+                        "del",
+                        "get",
+                        "has",
+                        "set"
+                    ]
+                },
+                "yaf_request": {
+                    "methods": [
+                        "clearparams",
+                        "get",
+                        "getactionname",
+                        "getbaseuri",
+                        "getcontrollername",
+                        "getcookie",
+                        "getenv",
+                        "getexception",
+                        "getfiles",
+                        "getlanguage",
+                        "getmethod",
+                        "getmodulename",
+                        "getparam",
+                        "getparams",
+                        "getpost",
+                        "getquery",
+                        "getraw",
+                        "getrequest",
+                        "getrequesturi",
+                        "getserver",
+                        "iscli",
+                        "isdelete",
+                        "isdispatched",
+                        "isget",
+                        "ishead",
+                        "isoptions",
+                        "ispatch",
+                        "ispost",
+                        "isput",
+                        "isrouted",
+                        "isxmlhttprequest",
+                        "setactionname",
+                        "setbaseuri",
+                        "setcontrollername",
+                        "setdispatched",
+                        "setmodulename",
+                        "setparam",
+                        "setrequesturi",
+                        "setrouted"
+                    ]
+                },
+                "Yaf_Request_Abstract": {
+                    "methods": [
+                        "clearparams",
+                        "get",
+                        "getactionname",
+                        "getbaseuri",
+                        "getcontrollername",
+                        "getcookie",
+                        "getenv",
+                        "getexception",
+                        "getfiles",
+                        "getlanguage",
+                        "getmethod",
+                        "getmodulename",
+                        "getparam",
+                        "getparams",
+                        "getpost",
+                        "getquery",
+                        "getraw",
+                        "getrequest",
+                        "getrequesturi",
+                        "getserver",
+                        "iscli",
+                        "isdelete",
+                        "isdispatched",
+                        "isget",
+                        "ishead",
+                        "isoptions",
+                        "ispatch",
+                        "ispost",
+                        "isput",
+                        "isrouted",
+                        "isxmlhttprequest",
+                        "setactionname",
+                        "setbaseuri",
+                        "setcontrollername",
+                        "setdispatched",
+                        "setmodulename",
+                        "setparam",
+                        "setrequesturi",
+                        "setrouted"
+                    ]
+                },
+                "yaf_request_http": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "Yaf_Request_Http": {
+                    "methods": [
+                        "__construct"
+                    ]
+                },
+                "yaf_request_simple": {
+                    "methods": [
+                        "isxmlhttprequest",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Request_Simple": {
+                    "methods": [
+                        "isxmlhttprequest",
+                        "__construct"
+                    ]
+                },
+                "yaf_response": {
+                    "methods": [
+                        "appendbody",
+                        "clearbody",
+                        "getbody",
+                        "prependbody",
+                        "response",
+                        "setbody",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "Yaf_Response_Abstract": {
+                    "methods": [
+                        "appendbody",
+                        "clearbody",
+                        "getbody",
+                        "prependbody",
+                        "response",
+                        "setbody",
+                        "setredirect",
+                        "__construct",
+                        "__tostring"
+                    ]
+                },
+                "Yaf_Response_Cli": {
+                    "methods": []
+                },
+                "yaf_response_http": {
+                    "methods": [
+                        "clearheaders",
+                        "getheader",
+                        "response",
+                        "setallheaders",
+                        "setheader",
+                        "setredirect"
+                    ]
+                },
+                "Yaf_Response_Http": {
+                    "methods": [
+                        "clearheaders",
+                        "getheader",
+                        "response",
+                        "setheader",
+                        "setredirect"
+                    ]
+                },
+                "yaf_route": {
+                    "methods": [
+                        "assemble",
+                        "route"
+                    ]
+                },
+                "yaf_router": {
+                    "methods": [
+                        "addconfig",
+                        "addroute",
+                        "getcurrentroute",
+                        "getroute",
+                        "getroutes",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Router": {
+                    "methods": [
+                        "addconfig",
+                        "addroute",
+                        "getcurrentroute",
+                        "getroute",
+                        "getroutes",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Interface": {
+                    "methods": [
+                        "assemble",
+                        "route"
+                    ]
+                },
+                "yaf_route_map": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Map": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "yaf_route_regex": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Regex": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "yaf_route_rewrite": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Rewrite": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "yaf_route_simple": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Simple": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "yaf_route_static": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route"
+                    ]
+                },
+                "Yaf_Route_Static": {
+                    "methods": [
+                        "assemble",
+                        "match",
+                        "route"
+                    ]
+                },
+                "yaf_route_supervar": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "Yaf_Route_Supervar": {
+                    "methods": [
+                        "assemble",
+                        "route",
+                        "__construct"
+                    ]
+                },
+                "yaf_session": {
+                    "methods": [
+                        "clear",
+                        "count",
+                        "del",
+                        "get",
+                        "getinstance",
+                        "has",
+                        "offsetexists",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "set",
+                        "start",
+                        "__construct",
+                        "__get",
+                        "__isset",
+                        "__set",
+                        "__unset"
+                    ]
+                },
+                "Yaf_Session": {
+                    "methods": [
+                        "clear",
+                        "count",
+                        "current",
+                        "del",
+                        "get",
+                        "getinstance",
+                        "has",
+                        "key",
+                        "next",
+                        "offsetexists",
+                        "offsetget",
+                        "offsetset",
+                        "offsetunset",
+                        "rewind",
+                        "set",
+                        "start",
+                        "valid",
+                        "__get",
+                        "__isset",
+                        "__set",
+                        "__unset"
+                    ]
+                },
+                "yaf_view": {
+                    "methods": [
+                        "assign",
+                        "display",
+                        "getscriptpath",
+                        "render",
+                        "setscriptpath"
+                    ]
+                },
+                "Yaf_View_Interface": {
+                    "methods": [
+                        "assign",
+                        "display",
+                        "getscriptpath",
+                        "render",
+                        "setscriptpath"
+                    ]
+                },
+                "yaf_view_simple": {
+                    "methods": [
+                        "assign",
+                        "assignref",
+                        "clear",
+                        "display",
+                        "eval",
+                        "get",
+                        "getscriptpath",
+                        "render",
+                        "setscriptpath",
+                        "__construct",
+                        "__get",
+                        "__isset",
+                        "__set"
+                    ]
+                },
+                "Yaf_View_Simple": {
+                    "methods": [
+                        "assign",
+                        "assignref",
+                        "clear",
+                        "display",
+                        "eval",
+                        "get",
+                        "getscriptpath",
+                        "render",
+                        "setscriptpath",
+                        "__construct",
+                        "__get",
+                        "__isset",
+                        "__set"
+                    ]
+                }
+            },
+            "source_repositories": [
+                "https://github.com/laruence/yaf"
+            ],
+            "source_references": [
+                "8aba4a2"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:22+00:00"
+        },
+        "yami": {
+            "version": "138dbc1",
+            "functions": [
+                "yami_agent_create",
+                "yami_agent_destroy",
+                "yami_agent_domain_register",
+                "yami_agent_domain_unregister",
+                "yami_agent_get_info",
+                "yami_agent_object_register",
+                "yami_agent_object_unregister",
+                "yami_agent_receive",
+                "yami_agent_send",
+                "yami_agent_send_to",
+                "yami_get_default_policies",
+                "yami_get_error_string",
+                "yami_get_last_error",
+                "yami_message_consume",
+                "yami_message_destroy",
+                "yami_message_forward",
+                "yami_message_forward_to",
+                "yami_message_get_info",
+                "yami_message_get_request",
+                "yami_message_get_response",
+                "yami_message_get_status",
+                "yami_message_get_status_string",
+                "yami_message_get_type",
+                "yami_message_reject",
+                "yami_message_reply",
+                "yami_message_setup_timeout",
+                "yami_message_wait",
+                "yami_send_to"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/yami-1.0.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:45+00:00"
+        },
+        "yaml": {
+            "version": "688b2d6",
+            "functions": [
+                "yaml_emit",
+                "yaml_emit_file",
+                "yaml_parse",
+                "yaml_parse_file",
+                "yaml_parse_url"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/php/pecl-file_formats-yaml"
+            ],
+            "source_references": [
+                "688b2d6"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:47+00:00"
+        },
+        "yar": {
+            "version": "a9ca8d0",
+            "functions": [],
+            "classes": {
+                "Yar_Client": {
+                    "methods": [
+                        "call",
+                        "getopt",
+                        "setopt",
+                        "__call",
+                        "__construct"
+                    ]
+                },
+                "yar_client": {
+                    "methods": [
+                        "call",
+                        "getopt",
+                        "setopt",
+                        "__call",
+                        "__construct"
+                    ]
+                },
+                "Yar_Client_Exception": {
+                    "methods": [
+                        "gettype"
+                    ]
+                },
+                "Yar_Client_Packager_Exception": {
+                    "methods": []
+                },
+                "Yar_Client_Protocol_Exception": {
+                    "methods": []
+                },
+                "Yar_Client_Transport_Exception": {
+                    "methods": []
+                },
+                "Yar_Concurrent_Client": {
+                    "methods": [
+                        "call",
+                        "loop",
+                        "reset"
+                    ]
+                },
+                "yar_concurrent_client": {
+                    "methods": [
+                        "call",
+                        "loop",
+                        "reset"
+                    ]
+                },
+                "yar_exception_client": {
+                    "methods": [
+                        "gettype"
+                    ]
+                },
+                "yar_exception_server": {
+                    "methods": [
+                        "gettype"
+                    ]
+                },
+                "Yar_Server": {
+                    "methods": [
+                        "handle",
+                        "__construct"
+                    ]
+                },
+                "yar_server": {
+                    "methods": [
+                        "handle",
+                        "__construct"
+                    ]
+                },
+                "Yar_Server_Exception": {
+                    "methods": [
+                        "gettype"
+                    ]
+                },
+                "Yar_Server_Output_Exception": {
+                    "methods": []
+                },
+                "Yar_Server_Packager_Exception": {
+                    "methods": []
+                },
+                "Yar_Server_Protocol_Exception": {
+                    "methods": []
+                },
+                "Yar_Server_Request_Exception": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/laruence/yar"
+            ],
+            "source_references": [
+                "a9ca8d0"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:21:49+00:00"
+        },
+        "yaz": {
+            "version": "b8f0029",
+            "functions": [
+                "yaz_addinfo",
+                "yaz_ccl_conf",
+                "yaz_ccl_parse",
+                "yaz_close",
+                "yaz_connect",
+                "yaz_cql_conf",
+                "yaz_cql_parse",
+                "yaz_database",
+                "yaz_element",
+                "yaz_errno",
+                "yaz_error",
+                "yaz_es",
+                "yaz_es_result",
+                "yaz_get_option",
+                "yaz_hits",
+                "yaz_itemorder",
+                "yaz_present",
+                "yaz_range",
+                "yaz_record",
+                "yaz_scan",
+                "yaz_scan_result",
+                "yaz_schema",
+                "yaz_search",
+                "yaz_set_option",
+                "yaz_sort",
+                "yaz_syntax",
+                "yaz_wait"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/indexdata/phpyaz"
+            ],
+            "source_references": [
+                "b8f0029"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:51+00:00"
+        },
+        "zealphp": {
+            "version": "6c0ad49",
+            "functions": [
+                "zealphp_constants_clear",
+                "zealphp_coroutine_globals",
+                "zealphp_coroutine_globals_request_end",
+                "zealphp_coroutine_statics",
+                "zealphp_coroutine_superglobals",
+                "zealphp_cwd_isolation",
+                "zealphp_define_hook",
+                "zealphp_exit_hook",
+                "zealphp_globals_baseline_refresh",
+                "zealphp_globals_clean",
+                "zealphp_globals_snapshot",
+                "zealphp_include_isolation",
+                "zealphp_include_isolation_reset",
+                "zealphp_ini_restore",
+                "zealphp_libxml_isolation",
+                "zealphp_locale_isolation",
+                "zealphp_mbenc_isolation",
+                "zealphp_oparray_cache",
+                "zealphp_oparray_cache_full",
+                "zealphp_override",
+                "zealphp_process_state_clean",
+                "zealphp_process_state_snapshot",
+                "zealphp_protect_classes",
+                "zealphp_request_input_set",
+                "zealphp_require_global",
+                "zealphp_reset_request_class_statics",
+                "zealphp_reset_request_rtcaches",
+                "zealphp_reset_request_statics",
+                "zealphp_reset_request_statics_begin",
+                "zealphp_restore",
+                "zealphp_restore_all",
+                "zealphp_silent_redeclare",
+                "zealphp_superglobals_adopt",
+                "zealphp_superglobals_clear",
+                "zealphp_superglobals_owner",
+                "zealphp_superglobals_restore",
+                "zealphp_superglobals_save",
+                "zealphp_superglobals_set",
+                "zealphp_timezone_isolation",
+                "zealphp_umask_isolation"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/sibidharan/ext-zealphp"
+            ],
+            "source_references": [
+                "6c0ad49"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:53+00:00"
+        },
+        "zephir_parser": {
+            "version": "cf75aca",
+            "functions": [
+                "zephir_parse_file"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://github.com/zephir-lang/php-zephir-parser"
+            ],
+            "source_references": [
+                "cf75aca"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:21:59+00:00"
+        },
+        "zeroconf": {
+            "version": "138dbc1",
+            "functions": [
+                "zeroconf_browse_service",
+                "zeroconf_browse_session_create",
+                "zeroconf_browse_session_process",
+                "zeroconf_get_all_services",
+                "zeroconf_register_service"
+            ],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/zeroconf-1.0.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:22:24+00:00"
+        },
         "zip": {
-            "version": "1.21.1",
+            "version": "746fe2b",
             "functions": [
                 "zip_close",
                 "zip_entry_close",
@@ -62112,6 +64231,7 @@
                         "deletename",
                         "extractto",
                         "getarchivecomment",
+                        "getarchiveflag",
                         "getcommentindex",
                         "getcommentname",
                         "getexternalattributesindex",
@@ -62126,6 +64246,7 @@
                         "iscompressionmethodsupported",
                         "isencryptionmethodsupported",
                         "locatename",
+                        "name",
                         "open",
                         "registercancelcallback",
                         "registerprogresscallback",
@@ -62133,6 +64254,7 @@
                         "renamename",
                         "replacefile",
                         "setarchivecomment",
+                        "setarchiveflag",
                         "setcommentindex",
                         "setcommentname",
                         "setcompressionindex",
@@ -62152,7 +64274,18 @@
                         "unchangename"
                     ]
                 }
-            }
+            },
+            "source_repositories": [
+                "https://github.com/pierrejoye/php_zip"
+            ],
+            "source_references": [
+                "746fe2b"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:22:26+00:00"
         },
         "zlib": {
             "version": "8.2.32",
@@ -62196,6 +64329,213 @@
                     "methods": []
                 }
             }
+        },
+        "zlib_filter": {
+            "version": "138dbc1",
+            "functions": [],
+            "classes": [],
+            "source_repositories": [
+                "https://pecl.php.net/get/zlib_filter-1.1.tgz"
+            ],
+            "source_references": [
+                "138dbc1"
+            ],
+            "symbol_sources": [],
+            "has_userland_symbols": false,
+            "usage_detection": "declaration_or_configuration",
+            "method_count": 0,
+            "generated_at": "2026-07-22T08:46:30+00:00"
+        },
+        "zmq": {
+            "version": "4cdb293",
+            "functions": [],
+            "classes": {
+                "ZMQ": {
+                    "methods": [
+                        "clock",
+                        "curvekeypair",
+                        "z85decode",
+                        "z85encode"
+                    ]
+                },
+                "ZMQContext": {
+                    "methods": [
+                        "acquire",
+                        "getopt",
+                        "getsocket",
+                        "getsocketcount",
+                        "ispersistent",
+                        "setopt",
+                        "__construct"
+                    ]
+                },
+                "ZMQContextException": {
+                    "methods": []
+                },
+                "ZMQDevice": {
+                    "methods": [
+                        "getidletimeout",
+                        "gettimertimeout",
+                        "run",
+                        "setidlecallback",
+                        "setidletimeout",
+                        "settimercallback",
+                        "settimertimeout",
+                        "__construct"
+                    ]
+                },
+                "ZMQDeviceException": {
+                    "methods": []
+                },
+                "ZMQException": {
+                    "methods": []
+                },
+                "ZMQPoll": {
+                    "methods": [
+                        "add",
+                        "clear",
+                        "count",
+                        "getlasterrors",
+                        "items",
+                        "poll",
+                        "remove"
+                    ]
+                },
+                "ZMQPollException": {
+                    "methods": []
+                },
+                "ZMQSocket": {
+                    "methods": [
+                        "bind",
+                        "connect",
+                        "disconnect",
+                        "getendpoints",
+                        "getpersistentid",
+                        "getsockettype",
+                        "getsockopt",
+                        "ispersistent",
+                        "monitor",
+                        "recv",
+                        "recvevent",
+                        "recvmsg",
+                        "recvmulti",
+                        "send",
+                        "sendmsg",
+                        "sendmulti",
+                        "setsockopt",
+                        "unbind",
+                        "__construct"
+                    ]
+                },
+                "ZMQSocketException": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/chrisBirmingham/phpzmq"
+            ],
+            "source_references": [
+                "4cdb293"
+            ],
+            "symbol_sources": [
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:22:51+00:00"
+        },
+        "zookeeper": {
+            "version": "v1.3.0",
+            "functions": [
+                "zookeeper_dispatch"
+            ],
+            "classes": {
+                "Zookeeper": {
+                    "methods": [
+                        "name"
+                    ]
+                },
+                "ZookeeperAuthenticationException": {
+                    "methods": []
+                },
+                "ZookeeperConfig": {
+                    "methods": [
+                        "name"
+                    ]
+                },
+                "ZookeeperConnectionException": {
+                    "methods": []
+                },
+                "ZookeeperException": {
+                    "methods": []
+                },
+                "ZookeeperMarshallingException": {
+                    "methods": []
+                },
+                "ZookeeperNoNodeException": {
+                    "methods": []
+                },
+                "ZookeeperOperationTimeoutException": {
+                    "methods": []
+                },
+                "ZookeeperSessionException": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/php-zookeeper/php-zookeeper"
+            ],
+            "source_references": [
+                "v1.3.0"
+            ],
+            "symbol_sources": [
+                "c_macros"
+            ],
+            "generated_at": "2026-07-22T08:22:53+00:00"
+        },
+        "zstd": {
+            "version": "0.17.0",
+            "functions": [
+                "compress",
+                "compress_add",
+                "compress_dict",
+                "compress_init",
+                "ob_zstd_handler",
+                "uncompress",
+                "uncompress_add",
+                "uncompress_dict",
+                "uncompress_init",
+                "zstd_compress",
+                "zstd_compress_add",
+                "zstd_compress_dict",
+                "zstd_compress_init",
+                "zstd_compress_usingcdict",
+                "zstd_decompress",
+                "zstd_decompress_dict",
+                "zstd_decompress_usingcdict",
+                "zstd_uncompress",
+                "zstd_uncompress_add",
+                "zstd_uncompress_dict",
+                "zstd_uncompress_init",
+                "zstd_uncompress_usingcdict"
+            ],
+            "classes": {
+                "Zstd\\Compress\\Context": {
+                    "methods": []
+                },
+                "Zstd\\UnCompress\\Context": {
+                    "methods": []
+                }
+            },
+            "source_repositories": [
+                "https://github.com/kjdev/php-ext-zstd"
+            ],
+            "source_references": [
+                "0.17.0"
+            ],
+            "symbol_sources": [
+                "c_macros",
+                "stub"
+            ],
+            "generated_at": "2026-07-22T08:22:54+00:00"
         }
     }
 }
